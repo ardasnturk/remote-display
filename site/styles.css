@@ -559,6 +559,12 @@ h3 { font-size: 22px; line-height: 1.25; letter-spacing: -.015em; font-weight: 6
 .dl-card h3 { font-size: 24px; }
 .dl-head p { margin-top: 6px; }
 .dl-meta { font-size: 14px; }
+.qr-row { display: flex; gap: 22px; align-items: center; }
+.qr { flex: none; width: 152px; height: 152px; padding: 8px; background: #fff; border-radius: 16px; }
+.qr[hidden] { display: none; }
+.qr img, .qr canvas { width: 100% !important; height: 100% !important; }
+.qr-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.qr-side p { font-size: 15px; }
 .dl-label-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .dl-label { font-weight: 600; font-size: 15px; }
 .copy-btn { border: 1px solid var(--line); background: transparent; color: var(--text); font: 600 13px var(--sans); padding: 5px 11px; border-radius: 9px; cursor: pointer; }
@@ -619,6 +625,8 @@ h3 { font-size: 22px; line-height: 1.25; letter-spacing: -.015em; font-weight: 6
   .news { font-size: 13px; }
   .cta-row .btn { flex: 1 1 100%; }
   .rc-grid > :first-child { order: 2; }
+  .qr-row { flex-direction: column; align-items: stretch; }
+  .qr { align-self: center; }
 }
 @media (max-width: 420px) {
   .nav-inner { padding-left: 12px; gap: 10px; }

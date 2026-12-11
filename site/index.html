@@ -36,7 +36,7 @@
     "name": "Remote Display",
     "operatingSystem": "macOS 15, iOS 18, iPadOS 18",
     "applicationCategory": "UtilitiesApplication",
-    "softwareVersion": "0.1.4",
+    "softwareVersion": "0.1.6",
     "license": "https://opensource.org/licenses/MIT",
     "url": "https://remote-display.ardasnturk.com/",
     "downloadUrl": "https://github.com/ardasnturk/remote-display/releases/latest",
@@ -532,7 +532,7 @@
         <header class="section-head center rv">
           <img class="dl-icon" src="assets/icon-512.png" width="96" height="96" alt="">
           <h2 id="download-title" data-i18n="dl.title">Get Remote Display.</h2>
-          <p data-i18n="dl.lead">Free and open source, under the MIT license. Version 0.1.4.</p>
+          <p data-i18n="dl.lead">Free and open source, under the MIT license. Version 0.1.6.</p>
         </header>
         <div class="dl-grid">
           <div class="dl-card rv">
@@ -557,10 +557,16 @@ brew install --cask remote-display</code></pre></div>
               <h3 data-i18n="dl.ios.t">Remote Display for iPhone and iPad</h3>
               <p class="muted" data-i18n="dl.ios.req">iOS 18 or iPadOS 18 or later.</p>
             </div>
-            <a class="btn btn-ghost btn-block" href="https://testflight.apple.com/join/F4h9AK37" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true" class="i-line"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>
-              <span data-i18n="dl.ios.btn">Get on TestFlight</span>
-            </a>
+            <div class="qr-row">
+              <div class="qr" id="tf-qr" data-url="https://testflight.apple.com/join/F4h9AK37" role="img" aria-label="QR code for the TestFlight link" data-i18n-attr="aria-label:dl.ios.qrAlt"></div>
+              <div class="qr-side">
+                <p data-i18n="dl.ios.scan">Scan it with the camera of your iPhone or iPad, or open the link on the device:</p>
+                <a class="btn btn-ghost btn-block" href="https://testflight.apple.com/join/F4h9AK37" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="i-line"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>
+                  <span data-i18n="dl.ios.btn">Get on TestFlight</span>
+                </a>
+              </div>
+            </div>
             <p class="dl-meta muted" data-i18n="dl.ios.meta">In beta on TestFlight. Install Apple's TestFlight app first, then open the link on your iPhone or iPad.</p>
             <ul class="req-list">
               <li data-i18n="dl.req1">Your Mac and your device on the same network, or both on Tailscale</li>
@@ -632,6 +638,7 @@ brew install --cask remote-display</code></pre></div>
     </div>
   </footer>
 
+  <script src="vendor/qrcode.min.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

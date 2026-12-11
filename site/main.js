@@ -125,6 +125,22 @@
       .catch(function () { /* no label, the link still works */ });
   }
 
+  // ---- TestFlight QR -------------------------------------------------------
+  // The link next to it stays the way to join on the device itself.
+  var qrBox = document.getElementById('tf-qr');
+  if (qrBox && window.QRCode) {
+    new window.QRCode(qrBox, {
+      text: qrBox.getAttribute('data-url'), width: 256, height: 256,
+      colorDark: '#0b1220', colorLight: '#ffffff', correctLevel: window.QRCode.CorrectLevel.M
+    });
+    // The library adds a title tooltip; the container already has an aria-label.
+    qrBox.removeAttribute('title');
+    var qrImg = qrBox.querySelector('img');
+    if (qrImg) qrImg.alt = '';
+  } else if (qrBox) {
+    qrBox.hidden = true;
+  }
+
   // ---- Copy buttons --------------------------------------------------------
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
