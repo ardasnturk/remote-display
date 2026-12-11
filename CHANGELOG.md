@@ -3,6 +3,23 @@
 All notable changes to Remote Display are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.1] — 2026-12-11
+
+### Added
+- The whole screen: the overview starts with each of the Mac's displays, and the window menu lists them too.
+- Full screen: hides the bars so the Mac fills the device. Turning an iPhone on its side turns it on; a small button that you can drag anywhere brings the controls back.
+- Pinch to zoom, with two fingers to move around; a whole screen keeps enough detail to stay sharp when zoomed.
+- With a hardware keyboard connected, the edit bar steps aside.
+
+### Changed
+- With the software keyboard up, the picture moves so the place you tapped stays above the keyboard.
+- The local network always comes first. Tailscale is tried only when the Mac can't be reached locally, so a Mac on the same network is never reached through Tailscale's relays on the internet.
+- One finger scrolls; two fingers zoom.
+
+### Fixed
+- The QR scanner's picture turns with the device.
+- The Mac's pairing window no longer redraws the QR code every second, and its text is no longer cut short.
+
 ## [0.1.0] — 2026-12-11
 
 ### Added
