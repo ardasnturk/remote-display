@@ -48,7 +48,7 @@ brew install --cask remote-display
 
 Mac için Remote Display macOS 15 veya üstünü gerektirir ve menü çubuğunda çalışır.
 
-**iPhone ve iPad.** Remote Display TestFlight'ta; bağlantı [web sitesinde](https://remote-display.ardasnturk.com). iOS ya da iPadOS 18 veya üstünü gerektirir.
+**iPhone ve iPad.** [TestFlight betasına](https://testflight.apple.com/join/F4h9AK37) katılın. iOS ya da iPadOS 18 veya üstünü gerektirir.
 
 ## İlk ayar
 

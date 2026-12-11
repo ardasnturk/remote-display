@@ -48,8 +48,8 @@ brew install --cask remote-display
 
 Remote Display for Mac needs macOS 15 or newer. It lives in the menu bar.
 
-**iPhone and iPad.** Remote Display is on TestFlight; the link is on the
-[website](https://remote-display.ardasnturk.com). It needs iOS or iPadOS 18 or newer.
+**iPhone and iPad.** Join the [TestFlight beta](https://testflight.apple.com/join/F4h9AK37).
+It needs iOS or iPadOS 18 or newer.
 
 ## Setup
 
