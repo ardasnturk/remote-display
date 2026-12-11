@@ -83,6 +83,19 @@ public final class DisplayModel {
     /// Held for the next key or click, like mPad's edit bar.
     public var stickyModifiers: Modifiers = []
     public var lastError: String?
+    /// macOS refuses to show the Mac's windows although Screen Recording is on there, which a
+    /// restart of Remote Display on the Mac fixes. The overview says so instead of looking empty.
+    public var captureRefused: Bool {
+        switch windowsRefusal {
+        case .captureRefused: true
+        // A Mac before 0.1.6 reports the refusal as Screen Recording being off while its status,
+        // which may arrive later, says it's on.
+        case .screenRecordingRequired: status?.screenRecording == true
+        default: false
+        }
+    }
+    /// Why the Mac last refused the window list; nil once it sends one.
+    private var windowsRefusal: DisplayError.Code?
     /// Why the last connection attempt failed, when the Mac said so.
     public private(set) var failureCode: DisplayError.Code?
 
@@ -175,6 +188,7 @@ public final class DisplayModel {
         client?.close()
         client = nil
         streams.removeAll()
+        windowsRefusal = nil
         if state == .connected { state = .idle }
     }
 
@@ -213,6 +227,7 @@ public final class DisplayModel {
         case .accessibilityRequired: L("Turn on Accessibility for Remote Display on the Mac: System Settings → Privacy & Security → Accessibility.")
         case .notFound: L("It's no longer on the Mac.")
         case .captureFailed: L("The Mac couldn't show this window.")
+        case .captureRefused: L("The Mac isn't letting Remote Display see its screen. Quit Remote Display on the Mac and open it again.")
         default: error.message
         }
     }
@@ -257,10 +272,12 @@ public final class DisplayModel {
                 windows = list.windows
                 displays = list.displays
                 thumbnails = thumbnails.filter { id, _ in list.windows.contains { $0.id == id } }
+                windowsRefusal = nil
             }
-        } catch let error as DisplayError where error.code == .screenRecordingRequired {
+        } catch let error as DisplayError where error.code == .screenRecordingRequired || error.code == .captureRefused {
             windows = []
             displays = []
+            windowsRefusal = error.code
         } catch {
             lastError = Self.message(error)
         }

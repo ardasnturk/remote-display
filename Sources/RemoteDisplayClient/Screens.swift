@@ -122,6 +122,8 @@ public struct OverviewView: View {
             VStack(alignment: .leading, spacing: 24) {
                 if let status = model.status, !status.screenRecording || !status.accessibility {
                     PermissionBanner(status: status)
+                } else if model.captureRefused {
+                    CaptureRefusedBanner()
                 }
                 if let error = model.lastError {
                     Label(error, systemImage: "exclamationmark.triangle")
@@ -161,6 +163,10 @@ public struct OverviewView: View {
                         }
                     }
                 }
+                if model.windows.isEmpty, model.status?.screenRecording == true, !model.captureRefused, search.isEmpty {
+                    ContentUnavailableView(L("No windows"), systemImage: "macwindow", description: Text(L("Open an app below, or on the Mac.")))
+                        .frame(maxWidth: .infinity)
+                }
                 if !apps.isEmpty {
                     section(L("Apps"), count: apps.count) {
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 84), spacing: 10)], spacing: 16) {
@@ -187,11 +193,6 @@ public struct OverviewView: View {
         }
         .searchable(text: $search, prompt: L("Search windows and apps"))
         .refreshable { await model.refresh() }
-        .overlay {
-            if model.windows.isEmpty, model.status?.screenRecording == true, search.isEmpty {
-                ContentUnavailableView(L("No windows"), systemImage: "macwindow", description: Text(L("Open an app below, or on the Mac.")))
-            }
-        }
     }
 
     @ViewBuilder private func section<Content: View>(_ title: String, count: Int, @ViewBuilder content: () -> Content) -> some View {
@@ -280,6 +281,21 @@ struct PermissionBanner: View {
             if !status.accessibility {
                 Text(L("Accessibility, so you can click and type: System Settings → Privacy & Security → Accessibility."))
             }
+        }
+        .font(.subheadline)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(Color.orange.opacity(0.15), in: RoundedRectangle(cornerRadius: 14))
+    }
+}
+
+/// Screen Recording is on, but macOS refuses the running copy of Remote Display on the Mac.
+struct CaptureRefusedBanner: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Label(L("The Mac can't show its windows right now"), systemImage: "exclamationmark.triangle")
+                .font(.headline)
+            Text(L("Quit Remote Display on the Mac and open it again. macOS stops letting it see the screen when it was updated while running."))
         }
         .font(.subheadline)
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -27,6 +27,8 @@ public final class DisplayHost {
     public private(set) var listenerError: String?
     public private(set) var screenRecording = Permissions.screenRecording
     public private(set) var accessibility = Permissions.accessibility
+    /// macOS refuses screen capture although Screen Recording is on; a restart fixes it.
+    public private(set) var captureRefused = false
 
     let identity: IdentityKeyPair
     private var listener: NWListener?
@@ -54,6 +56,9 @@ public final class DisplayHost {
         startListener(DisplayProtocol.ports.lowerBound)
         clipboard = ClipboardWatcher { [weak self] text in
             Task { @MainActor in self?.sessions.values.forEach { $0.push(.clipboard(text)) } }
+        }
+        NotificationCenter.default.addObserver(forName: CaptureHealth.changed, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in self?.captureRefused = CaptureHealth.isRefused }
         }
         permissionTimer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.refreshPermissions() }

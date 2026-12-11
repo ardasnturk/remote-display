@@ -38,6 +38,7 @@ final class AppModel {
     let startError: String?
     let updater = AppUpdater()
     private var hub: Hub?
+    private var replacementWatch: ReplacementWatch?
     var launchesAtLogin = SMAppService.mainApp.status == .enabled
 
     init() {
@@ -59,6 +60,8 @@ final class AppModel {
         try? hub.start()
         self.hub = hub
         updater.startAutomaticChecks()
+        // A copy replaced on disk while it runs loses screen capture: open the new one instead.
+        replacementWatch = ReplacementWatch { [weak self] in self?.relaunch() }
         if !host.screenRecording || !host.accessibility {
             NSApp.activate()
         }
@@ -80,7 +83,9 @@ final class AppModel {
     func relaunch() {
         let task = Process()
         task.executableURL = URL(fileURLWithPath: "/bin/sh")
-        task.arguments = ["-c", "sleep 1; /usr/bin/open \"$0\"", Bundle.main.bundlePath]
+        // Opens the app only once this copy has gone, so `open` doesn't just bring it forward.
+        task.arguments = ["-c", "while /bin/kill -0 \"$1\" 2>/dev/null; do sleep 0.2; done; /usr/bin/open \"$0\"",
+                          Bundle.main.bundlePath, String(ProcessInfo.processInfo.processIdentifier)]
         try? task.run()
         quit()
     }
@@ -119,6 +124,8 @@ struct MenuPanel: View {
             if let host = model.host {
                 if !host.screenRecording || !host.accessibility {
                     PermissionsBox(host: host)
+                } else if host.captureRefused {
+                    CaptureRefusedBox { model.relaunch() }
                 }
                 Button {
                     openWindow(id: "pair")
@@ -168,6 +175,67 @@ struct MenuPanel: View {
         return host.listenerError == nil
             ? String(localized: "Starting…")
             : String(localized: "Remote Display can't open a network port. Quit other copies of it and try again.")
+    }
+}
+
+/// Screen Recording is on, but macOS refuses this running copy, as after an update in place.
+struct CaptureRefusedBox: View {
+    let restart: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label("macOS isn't letting Remote Display see the screen", systemImage: "exclamationmark.triangle")
+                .font(.subheadline.bold())
+            Text("This happens when Remote Display was updated or replaced while it was running. A restart fixes it.")
+                .font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Button("Restart Remote Display", action: restart).controlSize(.small)
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
+    }
+}
+
+/// Notices when the app's own executable is replaced on disk, by Homebrew, a copied DMG or a
+/// build, and asks for a relaunch once the new file has stopped changing.
+@MainActor
+final class ReplacementWatch {
+    private struct Stamp: Equatable {
+        var file: Int
+        var modified: Date
+        var size: Int
+    }
+
+    private let path: String
+    private let original: Stamp?
+    private var pending: Stamp?
+    private var timer: Timer?
+
+    init(onReplaced: @escaping @MainActor () -> Void) {
+        path = Bundle.main.executablePath ?? ""
+        original = Self.stamp(path)
+        guard original != nil else { return }
+        timer = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in
+            Task { @MainActor in
+                guard let self, let now = Self.stamp(self.path), now != self.original else { return }
+                // Wait for one quiet interval so a copy in progress is never launched half-written.
+                if now == self.pending {
+                    self.timer?.invalidate()
+                    onReplaced()
+                } else {
+                    self.pending = now
+                }
+            }
+        }
+    }
+
+    private static func stamp(_ path: String) -> Stamp? {
+        guard let attributes = try? FileManager.default.attributesOfItem(atPath: path),
+              let file = attributes[.systemFileNumber] as? Int,
+              let modified = attributes[.modificationDate] as? Date,
+              let size = attributes[.size] as? Int else { return nil }
+        return Stamp(file: file, modified: modified, size: size)
     }
 }
 

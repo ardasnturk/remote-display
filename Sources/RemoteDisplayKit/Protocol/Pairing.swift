@@ -31,6 +31,9 @@ public struct DisplayError: Error, Sendable, Hashable, Codable, CustomStringConv
         /// Accessibility is off for Remote Display on the Mac.
         public static let accessibilityRequired: Code = "accessibilityRequired"
         public static let captureFailed: Code = "captureFailed"
+        /// Screen Recording is on, but macOS refuses this running copy of Remote Display, usually
+        /// because the app was replaced while it ran. Quitting and opening it again fixes it.
+        public static let captureRefused: Code = "captureRefused"
         public static let `internal`: Code = "internal"
     }
 

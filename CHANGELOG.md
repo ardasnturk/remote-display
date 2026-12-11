@@ -3,6 +3,12 @@
 All notable changes to Remote Display are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.6] — 2026-12-11
+
+### Fixed
+- When Remote Display was updated or replaced on the Mac while it was running, macOS stopped letting the old copy see the screen while still reporting Screen Recording as on, so iPhone and iPad showed no windows and no displays. The Mac app now notices when its file is replaced and restarts itself. If macOS still refuses, the Mac menu offers a restart and the iPhone or iPad says what to do instead of showing an empty list.
+- "No windows" sits in the list above the apps instead of on top of them.
+
 ## [0.1.5] — 2026-12-11
 
 iPhone and iPad only; the Mac app stays at 0.1.4.

@@ -4190,6 +4190,65 @@
         }
       }
     },
+    "This happens when Remote Display was updated or replaced while it was running. A restart fixes it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das passiert, wenn Remote Display während der Ausführung aktualisiert oder ersetzt wurde. Ein Neustart behebt es."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocurre cuando Remote Display se actualizó o se reemplazó mientras estaba abierto. Reiniciarlo lo soluciona."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cela se produit quand Remote Display a été mis à jour ou remplacé pendant son exécution. Un redémarrage règle le problème."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Succede quando Remote Display è stato aggiornato o sostituito mentre era in esecuzione. Un riavvio risolve il problema."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Displayの実行中にアップデートや置き換えが行われると、この状態になります。再起動すると直ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display가 실행 중일 때 업데이트되거나 교체되면 이런 일이 생깁니다. 재시작하면 해결됩니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isso acontece quando o Remote Display foi atualizado ou substituído enquanto estava aberto. Reiniciar resolve."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu, Remote Display çalışırken güncellendiğinde veya değiştirildiğinde olur. Yeniden başlatmak sorunu çözer."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display 在运行时被更新或替换就会出现这种情况。重新启动即可解决。"
+          }
+        }
+      }
+    },
     "Three steps, all between this Mac and your device.": {
       "extractionState": "manual",
       "localizations": {
@@ -5366,6 +5425,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS 只会请你允许一次。Remote Display 仅在设备显示你的 Mac 时使用这些权限。"
+          }
+        }
+      }
+    },
+    "macOS isn't letting Remote Display see the screen": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS lässt Remote Display den Bildschirm nicht sehen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS no deja que Remote Display vea la pantalla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS empêche Remote Display de voir l’écran"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS non consente a Remote Display di vedere lo schermo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOSがRemote Displayに画面へのアクセスを許可していません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS가 Remote Display의 화면 접근을 허용하지 않습니다"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O macOS não está deixando o Remote Display ver a tela"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS, Remote Display'in ekranı görmesine izin vermiyor"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 不允许 Remote Display 查看屏幕"
           }
         }
       }

@@ -3,7 +3,26 @@ import AppKit
 import ScreenCaptureKit
 import ImageIO
 import UniformTypeIdentifiers
+import os
 import RemoteDisplayKit
+
+/// Whether macOS refused screen capture although Screen Recording is on. The Mac menu offers a
+/// restart while it does.
+public enum CaptureHealth {
+    public static let changed = Notification.Name("RemoteDisplayCaptureHealthChanged")
+    nonisolated(unsafe) private static var refused = false
+    private static let lock = NSLock()
+
+    public static var isRefused: Bool { lock.withLock { refused } }
+
+    static func report(refused value: Bool) {
+        let changed = lock.withLock { () -> Bool in
+            defer { refused = value }
+            return refused != value
+        }
+        if changed { NotificationCenter.default.post(name: Self.changed, object: nil) }
+    }
+}
 
 /// The Mac's windows, displays and apps.
 enum Catalog {
@@ -14,12 +33,29 @@ enum Catalog {
         "com.apple.Spotlight", "com.apple.systemuiserver", "com.apple.wallpaper.agent", "com.apple.TextInputMenuAgent",
     ]
 
+    static let log = Logger(subsystem: "com.ardasenturk.RemoteDisplay", category: "capture")
+
     static func content() async throws -> SCShareableContent {
-        do {
-            return try await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: false)
-        } catch {
+        var failure: (any Error)?
+        for attempt in 0..<2 {
+            do {
+                let content = try await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: false)
+                CaptureHealth.report(refused: false)
+                return content
+            } catch {
+                failure = error
+                if attempt == 0 { try? await Task.sleep(for: .milliseconds(300)) }
+            }
+        }
+        let error = failure.map { $0 as NSError }
+        log.error("ScreenCaptureKit refused the window list: \(error?.domain ?? "", privacy: .public) \(error?.code ?? 0) \(error?.localizedDescription ?? "", privacy: .public)")
+        guard Permissions.screenRecording else {
             throw DisplayError(.screenRecordingRequired, "Turn on Screen Recording for Remote Display on the Mac: System Settings → Privacy & Security → Screen & System Audio Recording.")
         }
+        // Screen Recording is on, yet macOS refuses: this running copy is no longer the one macOS
+        // trusts, which happens when the app is updated or replaced while it runs.
+        CaptureHealth.report(refused: true)
+        throw DisplayError(.captureRefused, "macOS isn't letting Remote Display see the screen. Quit Remote Display on the Mac and open it again.")
     }
 
     static func isListed(_ window: SCWindow) -> Bool {

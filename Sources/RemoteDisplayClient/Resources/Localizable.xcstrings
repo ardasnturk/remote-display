@@ -2538,6 +2538,65 @@
         }
       }
     },
+    "Quit Remote Display on the Mac and open it again. macOS stops letting it see the screen when it was updated while running.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beende Remote Display auf dem Mac und öffne es erneut. macOS sperrt den Bildschirm für Remote Display, wenn es während der Ausführung aktualisiert wurde."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cierra Remote Display en el Mac y vuelve a abrirlo. macOS deja de permitirle ver la pantalla si se actualizó mientras estaba abierto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quittez Remote Display sur le Mac, puis rouvrez-le. macOS l’empêche de voir l’écran s’il a été mis à jour pendant son exécution."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esci da Remote Display sul Mac e riaprilo. macOS gli impedisce di vedere lo schermo se è stato aggiornato mentre era in esecuzione."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacでRemote Displayを終了して、もう一度開いてください。実行中にアップデートされると、macOSは画面へのアクセスを止めます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac에서 Remote Display를 종료한 다음 다시 여십시오. 실행 중에 업데이트되면 macOS가 화면 접근을 막습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encerre o Remote Display no Mac e abra-o novamente. O macOS deixa de permitir que ele veja a tela quando é atualizado enquanto está aberto."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac'te Remote Display'den çıkıp yeniden açın. Remote Display çalışırken güncellendiyse macOS ekranı görmesine izin vermez."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在 Mac 上退出 Remote Display，然后重新打开。如果它在运行时被更新，macOS 会停止允许它查看屏幕。"
+          }
+        }
+      }
+    },
     "Redo": {
       "extractionState": "manual",
       "localizations": {
@@ -3364,6 +3423,65 @@
         }
       }
     },
+    "The Mac can't show its windows right now": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Mac kann seine Fenster gerade nicht zeigen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El Mac no puede mostrar sus ventanas ahora mismo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le Mac ne peut pas afficher ses fenêtres pour le moment"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il Mac non può mostrare le sue finestre in questo momento"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macは現在ウインドウを表示できません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac이 지금 윈도우를 표시할 수 없습니다"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Mac não consegue mostrar as janelas agora"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac şu anda pencerelerini gösteremiyor"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac 目前无法显示其窗口"
+          }
+        }
+      }
+    },
     "The Mac couldn't show this window.": {
       "extractionState": "manual",
       "localizations": {
@@ -3478,6 +3596,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mac 未及时响应。"
+          }
+        }
+      }
+    },
+    "The Mac isn't letting Remote Display see its screen. Quit Remote Display on the Mac and open it again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Mac lässt Remote Display seinen Bildschirm nicht sehen. Beende Remote Display auf dem Mac und öffne es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El Mac no deja que Remote Display vea su pantalla. Cierra Remote Display en el Mac y vuelve a abrirlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le Mac empêche Remote Display de voir son écran. Quittez Remote Display sur le Mac, puis rouvrez-le."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il Mac non consente a Remote Display di vedere lo schermo. Esci da Remote Display sul Mac e riaprilo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacがRemote Displayに画面へのアクセスを許可していません。MacでRemote Displayを終了して、もう一度開いてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac이 Remote Display의 화면 접근을 허용하지 않습니다. Mac에서 Remote Display를 종료한 다음 다시 여십시오."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Mac não está deixando o Remote Display ver a tela. Encerre o Remote Display no Mac e abra-o novamente."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac, Remote Display'in ekranını görmesine izin vermiyor. Mac'te Remote Display'den çıkıp yeniden açın."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac 不允许 Remote Display 查看其屏幕。请在 Mac 上退出 Remote Display，然后重新打开。"
           }
         }
       }
