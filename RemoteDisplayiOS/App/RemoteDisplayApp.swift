@@ -33,7 +33,9 @@ struct RootView: View {
 
     var body: some View {
         Group {
-            if model.mac == nil {
+            if model.mac == nil, macs.isEmpty {
+                PhoneOnboarding(scan: { scanning = true }, error: pairingError, busy: model.state == .connecting)
+            } else if model.mac == nil {
                 WelcomeView(macs: macs, scan: { scanning = true }, choose: { mac in Task { await model.connect(mac) } }, error: pairingError, busy: model.state == .connecting)
             } else {
                 DisplayRootView(

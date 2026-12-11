@@ -1,6 +1,65 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "A window fills your screen and is resized to fit it. Turn your iPhone on its side for full screen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Fenster füllt deinen Bildschirm und wird passend skaliert. Dreh dein iPhone quer für den Vollbildmodus."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una ventana ocupa toda tu pantalla y se ajusta a su tamaño. Gira el iPhone en horizontal para verla a pantalla completa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une fenêtre occupe tout votre écran et s’adapte à sa taille. Tournez votre iPhone à l’horizontale pour passer en plein écran."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una finestra riempie lo schermo e si adatta alle sue dimensioni. Ruota l’iPhone in orizzontale per la modalità a tutto schermo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウインドウは画面いっぱいに表示され、サイズも合わせて調整されます。iPhoneを横向きにするとフルスクリーンになります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "윈도우가 화면을 가득 채우고 크기도 맞춰집니다. iPhone을 가로로 돌리면 전체 화면이 됩니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma janela ocupa toda a tela e é redimensionada para caber nela. Gire o iPhone na horizontal para usar a tela cheia."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir pencere ekranınızı doldurur ve ona göre yeniden boyutlanır. Tam ekran için iPhone'unuzu yan çevirin."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窗口会占满你的屏幕并调整为合适的大小。将 iPhone 横过来即可全屏。"
+          }
+        }
+      }
+    },
     "Allow the camera in Settings to scan the pairing code.": {
       "extractionState": "manual",
       "localizations": {
@@ -355,6 +414,65 @@
         }
       }
     },
+    "Continue": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continua"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "続ける"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계속"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devam"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续"
+          }
+        }
+      }
+    },
     "Data Saver": {
       "extractionState": "manual",
       "localizations": {
@@ -469,6 +587,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "完成"
+          }
+        }
+      }
+    },
+    "Download it from remote-display.ardasnturk.com. With Remote Code, add it from Settings → Extensions instead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade es von remote-display.ardasnturk.com. Mit Remote Code fügst du es stattdessen unter „Einstellungen“ → „Erweiterungen“ hinzu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descárgalo de remote-display.ardasnturk.com. Si usas Remote Code, añádelo desde Ajustes → Extensiones."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargez-le sur remote-display.ardasnturk.com. Avec Remote Code, ajoutez-le plutôt depuis Réglages → Extensions."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scaricalo da remote-display.ardasnturk.com. Con Remote Code, aggiungilo invece da Impostazioni → Estensioni."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "remote-display.ardasnturk.comからダウンロードしてください。Remote Codeを使っている場合は、「設定」→「拡張機能」から追加します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "remote-display.ardasnturk.com에서 다운로드하십시오. Remote Code를 사용한다면 설정 → 확장 프로그램에서 추가하십시오."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixe em remote-display.ardasnturk.com. Com o Remote Code, adicione-o em Ajustes → Extensões."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "remote-display.ardasnturk.com adresinden indirin. Remote Code kullanıyorsanız onun yerine Ayarlar → Eklentiler bölümünden ekleyin."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 remote-display.ardasnturk.com 下载。如果使用 Remote Code，请改为在“设置”→“扩展”中添加。"
           }
         }
       }
@@ -591,6 +768,65 @@
         }
       }
     },
+    "Follow its setup guide": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folge der Einrichtung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sigue su guía de configuración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivez son guide de configuration"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segui la guida alla configurazione"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定ガイドに従う"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정 가이드 따르기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siga o guia de configuração"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurulum rehberini izleyin"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按照设置指南操作"
+          }
+        }
+      }
+    },
     "Frame Rate": {
       "extractionState": "manual",
       "localizations": {
@@ -646,6 +882,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "帧率"
+          }
+        }
+      }
+    },
+    "Get your Mac ready": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac vorbereiten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prepara tu Mac"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Préparez votre Mac"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prepara il Mac"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macを準備"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac 준비하기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prepare seu Mac"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac'inizi hazırlayın"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "准备好你的 Mac"
           }
         }
       }
@@ -709,6 +1004,65 @@
         }
       }
     },
+    "Install Remote Display on your Mac": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installiere Remote Display auf deinem Mac"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instala Remote Display en tu Mac"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installez Remote Display sur votre Mac"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installa Remote Display sul Mac"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacにRemote Displayをインストール"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac에 Remote Display 설치"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instale o Remote Display no seu Mac"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display'i Mac'inize kurun"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Mac 上安装 Remote Display"
+          }
+        }
+      }
+    },
     "Install Remote Display on your Mac from remote-display.ardasnturk.com, open its menu and choose Pair iPhone or iPad. Then scan the code.": {
       "extractionState": "manual",
       "localizations": {
@@ -764,6 +1118,183 @@
           "stringUnit": {
             "state": "translated",
             "value": "从 remote-display.ardasnturk.com 在你的 Mac 上安装 Remote Display，打开它的菜单并选取“配对 iPhone 或 iPad”。然后扫描代码。"
+          }
+        }
+      }
+    },
+    "It asks for Screen Recording and Accessibility, so you can see and use the Mac from here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie fragt nach Bildschirmaufnahme und Bedienungshilfen, damit du den Mac von hier aus sehen und bedienen kannst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te pedirá Grabación de pantalla y Accesibilidad para que puedas ver y usar el Mac desde aquí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il demande l’Enregistrement de l’écran et l’Accessibilité, pour que vous puissiez voir et utiliser le Mac d’ici."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiede la registrazione schermo e l’accessibilità, così puoi vedere e usare il Mac da qui."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面収録とアクセシビリティの許可を求められます。これで、ここからMacを表示して操作できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면 기록과 손쉬운 사용 권한을 요청합니다. 그래야 여기에서 Mac을 보고 사용할 수 있습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ele pede a Gravação de Tela e a Acessibilidade, para que você possa ver e usar o Mac daqui."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekran Kaydı ve Erişilebilirlik izni ister; böylece Mac'i buradan görüp kullanabilirsiniz."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "它会请求录屏和辅助功能权限，这样你就能在这里查看和使用 Mac。"
+          }
+        }
+      }
+    },
+    "Keep the pairing code on screen": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lass den Kopplungscode angezeigt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deja el código de enlace en pantalla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gardez le code de jumelage à l’écran"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tieni il codice di abbinamento sullo schermo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ペアリングコードを表示したままにする"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "페어링 코드를 화면에 띄워 두기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deixe o código de emparelhamento na tela"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşleştirme kodunu ekranda tutun"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让配对码保持显示"
+          }
+        }
+      }
+    },
+    "One window, or the whole screen": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Fenster oder der ganze Bildschirm"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una ventana o toda la pantalla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une fenêtre ou tout l’écran"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una finestra o tutto lo schermo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ひとつのウインドウ、または画面全体"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하나의 윈도우 또는 화면 전체"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma janela ou a tela inteira"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tek pencere ya da tüm ekran"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "单个窗口或整个屏幕"
           }
         }
       }
@@ -1063,6 +1594,183 @@
         }
       }
     },
+    "Point your camera at the code on your Mac. You pair once; after that this device finds your Mac by itself.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Richte die Kamera auf den Code auf deinem Mac. Du koppelst nur einmal, danach findet dieses Gerät deinen Mac von selbst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apunta la cámara al código de tu Mac. Solo tienes que enlazarlo una vez; después, este dispositivo encontrará tu Mac solo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pointez l’appareil photo vers le code affiché sur votre Mac. Le jumelage ne se fait qu’une fois : ensuite, cet appareil trouve votre Mac tout seul."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inquadra con la fotocamera il codice sul Mac. L’abbinamento si fa una sola volta: poi questo dispositivo troverà il Mac da solo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macに表示されたコードにカメラを向けてください。ペアリングは一度だけで、その後はこのデバイスがMacを自動的に見つけます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac에 표시된 코드에 카메라를 향하십시오. 한 번만 페어링하면 이후에는 이 기기가 Mac을 자동으로 찾습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aponte a câmera para o código no seu Mac. Você emparelha uma vez; depois, este dispositivo encontra seu Mac sozinho."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kameranızı Mac'inizdeki koda tutun. Yalnızca bir kez eşleştirirsiniz; sonra bu aygıt Mac'inizi kendisi bulur."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将相机对准 Mac 上的代码。只需配对一次，之后此设备会自动找到你的 Mac。"
+          }
+        }
+      }
+    },
+    "Private by design": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privat durch Design"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privado desde el diseño"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confidentiel par conception"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privato per natura"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プライバシーを最優先"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설계부터 개인 정보 보호"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privado por padrão"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasarımı gereği gizli"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以隐私为本"
+          }
+        }
+      }
+    },
+    "Remote Display has a small free app for the Mac. It sits in the menu bar.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für den Mac gibt es eine kleine kostenlose App von Remote Display. Sie sitzt in der Menüleiste."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display tiene una pequeña app gratuita para Mac que vive en la barra de menús."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display propose une petite app gratuite pour Mac, qui se loge dans la barre des menus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display ha una piccola app gratuita per Mac che si trova nella barra dei menu."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Displayには、Mac用の小さな無料アプリがあります。メニューバーに常駐します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display에는 Mac용 작은 무료 앱이 있습니다. 메뉴 막대에 있습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Remote Display tem um pequeno app gratuito para Mac. Ele fica na barra de menus."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display'in Mac için küçük, ücretsiz bir uygulaması var. Menü çubuğunda durur."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display 有一个小巧的免费 Mac App，它位于菜单栏中。"
+          }
+        }
+      }
+    },
     "Remote Display works on your local network or through Tailscale. Nothing goes through a server.": {
       "extractionState": "manual",
       "localizations": {
@@ -1177,6 +1885,124 @@
           "stringUnit": {
             "state": "translated",
             "value": "扫描配对码"
+          }
+        }
+      }
+    },
+    "Scan the code": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code scannen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escanea el código"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scannez le code"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scansiona il codice"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードをスキャン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드 스캔"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escaneie o código"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kodu tarayın"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扫描代码"
+          }
+        }
+      }
+    },
+    "Send the Link to Your Mac": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link an deinen Mac senden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar el enlace a tu Mac"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer le lien à votre Mac"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia il link al Mac"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リンクをMacに送信"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac으로 링크 보내기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar o Link para o Mac"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantıyı Mac'inize Gönder"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将链接发送到你的 Mac"
           }
         }
       }
@@ -1299,6 +2125,124 @@
         }
       }
     },
+    "Straight to your Mac, end-to-end encrypted. No account and no server.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direkt zu deinem Mac, Ende-zu-Ende-verschlüsselt. Kein Account und kein Server."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Directo a tu Mac, con cifrado de extremo a extremo. Sin cuenta y sin servidor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Directement vers votre Mac, chiffré de bout en bout. Sans compte ni serveur."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direttamente al Mac, con crittografia end-to-end. Nessun account e nessun server."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macへ直接、エンドツーエンドで暗号化。アカウントもサーバも不要です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac으로 직접, 종단 간 암호화. 계정도 서버도 필요 없습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direto para o seu Mac, com criptografia de ponta a ponta. Sem conta e sem servidor."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrudan Mac'inize, uçtan uca şifreli. Hesap yok, sunucu yok."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接连接你的 Mac，端到端加密。无需账户，也不经过服务器。"
+          }
+        }
+      }
+    },
+    "Tap to click, scroll, drag and type. With a keyboard it works like the Mac's own.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen zum Klicken, Scrollen, Ziehen und Schreiben. Mit einer Tastatur funktioniert es wie am Mac selbst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca para hacer clic, desplázate, arrastra y escribe. Con un teclado funciona como en el propio Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez pour cliquer, faites défiler, glissez et saisissez du texte. Avec un clavier, c’est comme sur le Mac."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca per fare clic, scorri, trascina e scrivi. Con una tastiera funziona come sul Mac."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タップでクリック、スクロール、ドラッグ、入力ができます。キーボードを使えば、Macそのもののように操作できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "탭하여 클릭하고, 스크롤하고, 드래그하고, 입력하십시오. 키보드를 사용하면 Mac에서처럼 작동합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque para clicar, role, arraste e digite. Com um teclado, funciona como no próprio Mac."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tıklamak için dokunun; kaydırın, sürükleyin ve yazın. Klavyeyle tıpkı Mac'teki gibi çalışır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻点即可点按，还能滚动、拖移和输入。使用键盘时，就像在 Mac 上一样。"
+          }
+        }
+      }
+    },
     "That isn't a Remote Display pairing code. Open the Remote Display menu on your Mac and choose Pair iPhone or iPad.": {
       "extractionState": "manual",
       "localizations": {
@@ -1354,6 +2298,183 @@
           "stringUnit": {
             "state": "translated",
             "value": "这不是 Remote Display 配对码。请在 Mac 上打开 Remote Display 菜单，然后选取“配对 iPhone 或 iPad”。"
+          }
+        }
+      }
+    },
+    "The guide ends with a QR code. You'll scan it on the next page.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am Ende der Einrichtung steht ein QR-Code. Du scannst ihn auf der nächsten Seite."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La guía termina con un código QR. Lo escanearás en la página siguiente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le guide se termine par un code QR. Vous le scannerez à la page suivante."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La guida termina con un codice QR. Lo scansionerai nella pagina successiva."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ガイドの最後にQRコードが表示されます。次のページでスキャンします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가이드의 마지막에 QR 코드가 표시됩니다. 다음 페이지에서 스캔합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O guia termina com um código QR. Você vai escaneá-lo na próxima página."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rehber bir QR koduyla biter. Onu sonraki sayfada tarayacaksınız."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "指南最后会显示一个二维码，你将在下一页扫描它。"
+          }
+        }
+      }
+    },
+    "Touch, trackpad and keyboard": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touch, Trackpad und Tastatur"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Táctil, trackpad y teclado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toucher, trackpad et clavier"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocco, trackpad e tastiera"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タッチ、トラックパッド、キーボード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "터치, 트랙패드 및 키보드"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque, trackpad e teclado"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokunma, trackpad ve klavye"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "触控、触控板和键盘"
+          }
+        }
+      }
+    },
+    "Use your Mac's windows, or its whole screen, from your iPhone or iPad as if you were sitting at the Mac.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutze die Fenster deines Mac oder seinen ganzen Bildschirm auf deinem iPhone oder iPad, als würdest du am Mac sitzen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa las ventanas de tu Mac, o toda su pantalla, desde tu iPhone o iPad como si estuvieras frente al Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez les fenêtres de votre Mac, ou tout son écran, depuis votre iPhone ou iPad comme si vous étiez devant le Mac."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa le finestre del Mac, o tutto lo schermo, da iPhone o iPad come se fossi davanti al Mac."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacのウインドウやMacの画面全体を、Macの前に座っているかのようにiPhoneやiPadから使えます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac의 윈도우나 화면 전체를 Mac 앞에 앉아 있는 것처럼 iPhone이나 iPad에서 사용하십시오."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use as janelas do seu Mac, ou a tela inteira, no iPhone ou iPad como se estivesse diante do Mac."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac'inizin pencerelerini ya da tüm ekranını, Mac'in başındaymış gibi iPhone veya iPad'inizden kullanın."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 iPhone 或 iPad 上使用 Mac 的窗口或整个屏幕，就像坐在 Mac 前一样。"
           }
         }
       }
@@ -1531,6 +2652,124 @@
           "stringUnit": {
             "state": "translated",
             "value": "你的 Mac 窗口，就在这里"
+          }
+        }
+      }
+    },
+    "Your Mac, in your hand": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Mac in deiner Hand"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu Mac, en tu mano"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre Mac, dans votre main"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo Mac, in mano"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macを手のひらに"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "손 안의 Mac"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu Mac na palma da mão"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac'iniz avucunuzda"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "掌中的 Mac"
+          }
+        }
+      }
+    },
+    "Your iPhone or iPad and your Mac need to be on the same network, or on the same Tailscale network.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein iPhone oder iPad und dein Mac müssen im selben Netzwerk oder im selben Tailscale-Netzwerk sein."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu iPhone o iPad y tu Mac deben estar en la misma red o en la misma red de Tailscale."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre iPhone ou iPad et votre Mac doivent être sur le même réseau, ou sur le même réseau Tailscale."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone o iPad e il Mac devono essere sulla stessa rete o sulla stessa rete Tailscale."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhoneまたはiPadとMacは、同じネットワーク、または同じTailscaleネットワークに接続している必要があります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 또는 iPad와 Mac이 같은 네트워크 또는 같은 Tailscale 네트워크에 있어야 합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu iPhone ou iPad e seu Mac precisam estar na mesma rede, ou na mesma rede Tailscale."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone veya iPad'iniz ile Mac'iniz aynı ağda ya da aynı Tailscale ağında olmalı."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的 iPhone 或 iPad 与 Mac 需要位于同一网络，或同一 Tailscale 网络。"
           }
         }
       }

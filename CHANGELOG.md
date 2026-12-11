@@ -3,6 +3,13 @@
 All notable changes to Remote Display are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.2] — 2026-12-11
+
+### Added
+- A setup guide on the Mac's first launch: what Remote Display does and how, the two permissions with their live state, and pairing an iPhone or iPad, with a QR code for the iOS app on TestFlight. When macOS quits and reopens the app after a permission is turned on, the guide comes back where it was. The menu opens it again with Setup Guide….
+- A Restart Remote Display button, since macOS turns Screen Recording on only after a restart.
+- A first launch on iPhone and iPad that explains the app, how to get the Mac ready, and how to pair, with a button that sends the download link to the Mac.
+
 ## [0.1.1] — 2026-12-11
 
 ### Added

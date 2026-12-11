@@ -22,6 +22,13 @@ struct RemoteDisplayApp: App {
         }
         .windowResizability(.contentSize)
         .defaultLaunchBehavior(.suppressed)
+
+        Window("Welcome to Remote Display", id: "welcome") {
+            OnboardingWindow().environment(model)
+        }
+        .windowStyle(.hiddenTitleBar)
+        .windowResizability(.contentSize)
+        .defaultLaunchBehavior(.suppressed)
     }
 }
 
@@ -68,14 +75,31 @@ final class AppModel {
         hub?.stop()
         NSApp.terminate(nil)
     }
+
+    /// Quits and opens again, which macOS needs before Screen Recording takes effect.
+    func relaunch() {
+        let task = Process()
+        task.executableURL = URL(fileURLWithPath: "/bin/sh")
+        task.arguments = ["-c", "sleep 1; /usr/bin/open \"$0\"", Bundle.main.bundlePath]
+        try? task.run()
+        quit()
+    }
 }
 
 struct MenuBarLabel: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         Image(systemName: (model.host?.connected.isEmpty ?? true) ? "macwindow.on.rectangle" : "macwindow.badge.plus")
-            .task { model.launch() }
+            .task {
+                model.launch()
+                // A menu bar app opens no window by itself: the guide is opened here on first launch.
+                if Onboarding.shouldPresent {
+                    openWindow(id: "welcome")
+                    NSApp.activate()
+                }
+            }
     }
 }
 
@@ -106,6 +130,14 @@ struct MenuPanel: View {
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 DevicesList(host: host)
+                Button {
+                    openWindow(id: "welcome")
+                    NSApp.activate()
+                } label: {
+                    Label("Setup Guide…", systemImage: "sparkles")
+                }
+                .buttonStyle(.link)
+                .font(.callout)
             } else if let error = model.startError {
                 Text(error).foregroundStyle(.red).font(.callout)
             }
@@ -226,12 +258,7 @@ struct UpdateRow: View {
 }
 
 /// The QR code for pairing: a new one-time code every five minutes.
-/// The image is made once per code; only the countdown below it ticks.
 struct PairingWindow: View {
-    @Environment(AppModel.self) private var model
-    @State private var pairing: PairingPayload?
-    @State private var image: NSImage?
-
     var body: some View {
         VStack(spacing: 18) {
             Text("Pair iPhone or iPad").font(.title2.bold())
@@ -240,17 +267,7 @@ struct PairingWindow: View {
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: 360)
                 .fixedSize(horizontal: false, vertical: true)
-            if let pairing, let image {
-                Image(nsImage: image)
-                    .interpolation(.none)
-                    .resizable()
-                    .frame(width: 260, height: 260)
-                    .padding(14)
-                    .background(.white, in: RoundedRectangle(cornerRadius: 16))
-                PairingCountdown(expiresAt: pairing.expiresAt, onExpire: refresh)
-            } else {
-                ProgressView().frame(width: 288, height: 288)
-            }
+            PairingCode(side: 260)
             Text("Your iPhone or iPad needs to be on the same network as this Mac, or on the same Tailscale network.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -259,32 +276,6 @@ struct PairingWindow: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(28)
-        .onAppear(perform: refresh)
-    }
-
-    private func refresh() {
-        let next = model.host?.makePairing()
-        pairing = next
-        image = next?.url.flatMap { QRCode.image($0.absoluteString) }
-    }
-}
-
-/// "Valid for 4:59", redrawn every second on its own.
-private struct PairingCountdown: View {
-    let expiresAt: Date
-    let onExpire: () -> Void
-
-    var body: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { context in
-            let left = max(0, Int(expiresAt.timeIntervalSince(context.date)))
-            let time = String(format: "%d:%02d", left / 60, left % 60)
-            Text("Valid for \(time)")
-                .font(.callout.monospacedDigit())
-                .foregroundStyle(.secondary)
-                .onChange(of: left == 0) { _, expired in
-                    if expired { onExpire() }
-                }
-        }
     }
 }
 

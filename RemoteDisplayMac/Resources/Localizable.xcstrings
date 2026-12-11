@@ -60,6 +60,65 @@
         }
       }
     },
+    "%@ is paired": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ist gekoppelt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ está enlazado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ est jumelé"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ è abbinato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@をペアリングしました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 페어링됨"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ está emparelhado"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ eşleştirildi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 已配对"
+          }
+        }
+      }
+    },
     "1 device connected": {
       "extractionState": "manual",
       "localizations": {
@@ -115,6 +174,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "已连接 1 台设备"
+          }
+        }
+      }
+    },
+    "A window fills your device and is resized to fit it. Full screen and pinch to zoom work too.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Fenster füllt dein Gerät und wird passend skaliert. Vollbild und Zoomen mit zwei Fingern funktionieren auch."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una ventana ocupa todo tu dispositivo y se ajusta a su tamaño. También puedes usar pantalla completa y pellizcar para ampliar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une fenêtre occupe tout votre appareil et s’adapte à sa taille. Le plein écran et le pincement pour zoomer fonctionnent aussi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una finestra riempie il dispositivo e si adatta alle sue dimensioni. Funzionano anche la modalità a tutto schermo e lo zoom con due dita."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウインドウはデバイスの画面いっぱいに表示され、サイズも合わせて調整されます。フルスクリーンやピンチでの拡大縮小も使えます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "윈도우가 기기 화면을 가득 채우고 크기도 맞춰집니다. 전체 화면과 핀치 확대/축소도 사용할 수 있습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma janela ocupa todo o dispositivo e é redimensionada para caber nele. Tela cheia e pinçar para ampliar também funcionam."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir pencere aygıtınızı doldurur ve ona göre yeniden boyutlanır. Tam ekran ve iki parmakla yakınlaştırma da çalışır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窗口会占满你的设备并调整为合适的大小。也支持全屏和双指缩放。"
           }
         }
       }
@@ -178,6 +296,65 @@
         }
       }
     },
+    "Add Remote Display from Remote Code's Settings → Extensions. Its Display tab pairs by itself, so you can skip this step.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge Remote Display in Remote Code unter „Einstellungen“ → „Erweiterungen“ hinzu. Der Tab „Display“ koppelt sich von selbst, du kannst diesen Schritt also überspringen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade Remote Display desde Ajustes → Extensiones en Remote Code. Su pestaña Pantalla se enlaza sola, así que puedes saltarte este paso."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez Remote Display depuis Réglages → Extensions dans Remote Code. Son onglet Écran se jumelle tout seul : vous pouvez ignorer cette étape."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi Remote Display da Impostazioni → Estensioni in Remote Code. La sua scheda Schermo si abbina da sola, quindi puoi saltare questo passaggio."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Codeの「設定」→「拡張機能」からRemote Displayを追加してください。「ディスプレイ」タブは自動的にペアリングされるので、この手順は省略できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Code의 설정 → 확장 프로그램에서 Remote Display를 추가하십시오. 디스플레이 탭은 자동으로 페어링되므로 이 단계를 건너뛸 수 있습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicione o Remote Display em Ajustes → Extensões no Remote Code. A aba Tela é emparelhada automaticamente, então você pode pular esta etapa."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display'i Remote Code'un Ayarlar → Eklentiler bölümünden ekleyin. Ekran sekmesi kendiliğinden eşleşir, bu adımı atlayabilirsiniz."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Remote Code 的“设置”→“扩展”中添加 Remote Display。它的“显示器”标签页会自动配对，因此可以跳过这一步。"
+          }
+        }
+      }
+    },
     "After turning Screen Recording on, quit and reopen Remote Display.": {
       "extractionState": "manual",
       "localizations": {
@@ -237,6 +414,124 @@
         }
       }
     },
+    "All set. You can continue.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles erledigt. Du kannst fortfahren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo listo. Puedes continuar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout est prêt. Vous pouvez continuer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutto pronto. Puoi continuare."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "準備ができました。続けてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모두 완료되었습니다. 계속할 수 있습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tudo pronto. Você pode continuar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hepsi tamam. Devam edebilirsiniz."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部就绪，可以继续了。"
+          }
+        }
+      }
+    },
+    "Allowed": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaubt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisé"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consentito"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "許可済み"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "허용됨"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitido"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin verildi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已允许"
+          }
+        }
+      }
+    },
     "Allow…": {
       "extractionState": "manual",
       "localizations": {
@@ -292,6 +587,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "允许…"
+          }
+        }
+      }
+    },
+    "Back": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurück"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atrás"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retour"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indietro"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "戻る"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "뒤로"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voltar"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "返回"
           }
         }
       }
@@ -414,6 +768,124 @@
         }
       }
     },
+    "Connect your iPhone or iPad": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinde dein iPhone oder iPad"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecta tu iPhone o iPad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connectez votre iPhone ou iPad"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collega iPhone o iPad"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhoneまたはiPadを接続"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 또는 iPad 연결"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecte seu iPhone ou iPad"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone veya iPad'inizi bağlayın"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接你的 iPhone 或 iPad"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continua"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "続ける"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계속"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devam"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续"
+          }
+        }
+      }
+    },
     "Couldn't reach GitHub to check for updates. Check your internet connection and try again.": {
       "extractionState": "manual",
       "localizations": {
@@ -469,6 +941,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法连接 GitHub 检查更新。请检查你的互联网连接，然后重试。"
+          }
+        }
+      }
+    },
+    "Get the app": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hol dir die App"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consigue la app"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obtenez l’app"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica l’app"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリを入手"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱 받기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obtenha o app"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamayı edinin"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "获取 App"
           }
         }
       }
@@ -587,6 +1118,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "下载更新时 GitHub 返回错误。请稍后再试。"
+          }
+        }
+      }
+    },
+    "How it works": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So funktioniert’s"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo funciona"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment ça marche"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Come funziona"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仕組み"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작동 방식"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como funciona"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasıl çalışır"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工作原理"
           }
         }
       }
@@ -768,6 +1358,65 @@
         }
       }
     },
+    "Look for %@ at the top of your screen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achte oben auf dem Bildschirm auf %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Busca %@ en la parte superior de la pantalla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cherchez %@ en haut de l’écran."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca %@ nella parte superiore dello schermo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面上部の%@を探してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면 상단에서 %@ 아이콘을 찾으십시오."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procure %@ na parte superior da tela."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekranınızın üst kısmında %@ simgesini arayın."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在屏幕顶部找到 %@。"
+          }
+        }
+      }
+    },
     "Not running": {
       "extractionState": "manual",
       "localizations": {
@@ -823,6 +1472,183 @@
           "stringUnit": {
             "state": "translated",
             "value": "未运行"
+          }
+        }
+      }
+    },
+    "One window, or the whole screen": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Fenster oder der ganze Bildschirm"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una ventana o toda la pantalla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une fenêtre ou tout l’écran"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una finestra o tutto lo schermo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ひとつのウインドウ、または画面全体"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하나의 윈도우 또는 화면 전체"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma janela ou a tela inteira"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tek pencere ya da tüm ekran"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "单个窗口或整个屏幕"
+          }
+        }
+      }
+    },
+    "Open Remote Display at login": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display bei der Anmeldung öffnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Remote Display al iniciar sesión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir Remote Display à l’ouverture de session"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri Remote Display al login"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログイン時にRemote Displayを開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로그인 시 Remote Display 열기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir o Remote Display ao iniciar sessão"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display'i girişte aç"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登录时打开 Remote Display"
+          }
+        }
+      }
+    },
+    "Open Remote Display on it whenever you want to use this Mac.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne darauf Remote Display, wann immer du diesen Mac nutzen möchtest."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre Remote Display en él cuando quieras usar este Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez Remote Display sur cet appareil chaque fois que vous voulez utiliser ce Mac."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri Remote Display sul dispositivo ogni volta che vuoi usare questo Mac."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このMacを使いたいときは、そのデバイスでRemote Displayを開いてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 Mac을 사용하고 싶을 때마다 해당 기기에서 Remote Display를 여십시오."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra o Remote Display nele sempre que quiser usar este Mac."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Mac'i kullanmak istediğinizde onda Remote Display'i açmanız yeterli."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "想使用这台 Mac 时，在该设备上打开 Remote Display 即可。"
           }
         }
       }
@@ -1063,6 +1889,65 @@
         }
       }
     },
+    "Pair once; after that your device finds this Mac by itself.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einmal koppeln, danach findet dein Gerät diesen Mac von selbst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enlázalo una vez; después, tu dispositivo encontrará este Mac solo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumelez une seule fois : ensuite, votre appareil trouve ce Mac tout seul."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbina una volta sola: poi il dispositivo troverà questo Mac da solo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ペアリングは一度だけ。その後はデバイスがこのMacを自動的に見つけます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 번만 페어링하면 이후에는 기기가 이 Mac을 자동으로 찾습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparelhe uma vez; depois, seu dispositivo encontra este Mac sozinho."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir kez eşleştirin; sonra aygıtınız bu Mac'i kendisi bulur."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只需配对一次，之后你的设备会自动找到这台 Mac。"
+          }
+        }
+      }
+    },
     "Paired devices": {
       "extractionState": "manual",
       "localizations": {
@@ -1118,6 +2003,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "已配对的设备"
+          }
+        }
+      }
+    },
+    "Private by design": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privat durch Design"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privado desde el diseño"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confidentiel par conception"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privato per natura"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プライバシーを最優先"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설계부터 개인 정보 보호"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privado por padrão"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasarımı gereği gizli"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以隐私为本"
           }
         }
       }
@@ -1358,6 +2302,65 @@
         }
       }
     },
+    "Remote Display captures only what you choose, with the screen capture built into macOS.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display nimmt nur auf, was du auswählst – mit der in macOS integrierten Bildschirmaufnahme."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display solo captura lo que eliges, con la captura de pantalla integrada en macOS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display ne capture que ce que vous choisissez, avec la capture d’écran intégrée à macOS."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display cattura solo ciò che scegli, con la cattura dello schermo integrata in macOS."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Displayは、macOSに組み込まれた画面キャプチャ機能を使って、選んだものだけをキャプチャします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display는 macOS에 내장된 화면 캡처 기능으로 선택한 것만 캡처합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Remote Display captura apenas o que você escolhe, com a captura de tela integrada ao macOS."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display, macOS'teki yerleşik ekran yakalamayla yalnızca seçtiğiniz şeyi yakalar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display 使用 macOS 内置的屏幕捕获功能，只捕获你选择的内容。"
+          }
+        }
+      }
+    },
     "Remote Display needs two permissions": {
       "extractionState": "manual",
       "localizations": {
@@ -1413,6 +2416,124 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remote Display 需要两项权限"
+          }
+        }
+      }
+    },
+    "Remote Display puts your Mac's windows, or its whole screen, on your iPhone and iPad, and lets you use them as if you were sitting at the Mac.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display bringt die Fenster deines Mac oder seinen ganzen Bildschirm auf dein iPhone und iPad – und du bedienst sie, als würdest du am Mac sitzen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display lleva las ventanas de tu Mac, o toda su pantalla, a tu iPhone y iPad, y te permite usarlas como si estuvieras frente al Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display affiche les fenêtres de votre Mac, ou tout son écran, sur votre iPhone et votre iPad, et vous permet de les utiliser comme si vous étiez devant le Mac."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display porta le finestre del Mac, o tutto lo schermo, su iPhone e iPad e ti permette di usarle come se fossi davanti al Mac."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Displayは、MacのウインドウやMacの画面全体をiPhoneやiPadに映し、Macの前に座っているかのように操作できるようにします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display는 Mac의 윈도우나 화면 전체를 iPhone과 iPad에 띄우고, Mac 앞에 앉아 있는 것처럼 사용할 수 있게 해 줍니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Remote Display leva as janelas do seu Mac, ou a tela inteira, para o iPhone e o iPad, e permite usá-las como se você estivesse diante do Mac."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display, Mac'inizin pencerelerini ya da tüm ekranını iPhone ve iPad'inize taşır ve onları Mac'in başındaymış gibi kullanmanızı sağlar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display 将 Mac 的窗口或整个屏幕带到你的 iPhone 和 iPad 上，让你像坐在 Mac 前一样使用它们。"
+          }
+        }
+      }
+    },
+    "Remote Display waits in the menu bar. Click its icon to pair another device, check the permissions, or quit.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display wartet in der Menüleiste. Klicke auf das Symbol, um ein weiteres Gerät zu koppeln, die Berechtigungen zu prüfen oder die App zu beenden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display espera en la barra de menús. Haz clic en su icono para enlazar otro dispositivo, revisar los permisos o salir."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display vous attend dans la barre des menus. Cliquez sur son icône pour jumeler un autre appareil, vérifier les autorisations ou quitter."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display ti aspetta nella barra dei menu. Fai clic sulla sua icona per abbinare un altro dispositivo, controllare le autorizzazioni o uscire."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Displayはメニューバーで待機しています。アイコンをクリックすると、別のデバイスのペアリング、許可の確認、終了ができます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display는 메뉴 막대에서 대기합니다. 아이콘을 클릭하여 다른 기기를 페어링하거나, 권한을 확인하거나, 종료할 수 있습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Remote Display fica na barra de menus. Clique no ícone para emparelhar outro dispositivo, verificar as permissões ou encerrar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display menü çubuğunda bekler. Başka bir aygıt eşleştirmek, izinleri denetlemek ya da çıkmak için simgesine tıklayın."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display 会在菜单栏中待命。点按它的图标即可配对其他设备、检查权限或退出。"
           }
         }
       }
@@ -1476,6 +2597,183 @@
         }
       }
     },
+    "Restart Remote Display": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display neu starten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reiniciar Remote Display"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redémarrer Remote Display"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riavvia Remote Display"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Displayを再起動"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display 재시작"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reiniciar o Remote Display"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display'i Yeniden Başlat"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新启动 Remote Display"
+          }
+        }
+      }
+    },
+    "Scan this code in the app": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanne diesen Code in der App"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escanea este código en la app"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scannez ce code dans l’app"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scansiona questo codice nell’app"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリでこのコードをスキャン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱에서 이 코드 스캔"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escaneie este código no app"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kodu uygulamada tarayın"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 App 中扫描此代码"
+          }
+        }
+      }
+    },
+    "Scan with the Camera on your iPhone or iPad to install it from TestFlight.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanne ihn mit der Kamera deines iPhone oder iPad, um die App über TestFlight zu installieren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escanéalo con la Cámara de tu iPhone o iPad para instalarla desde TestFlight."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scannez-le avec l’app Appareil photo de votre iPhone ou iPad pour l’installer depuis TestFlight."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scansionalo con la Fotocamera di iPhone o iPad per installarla da TestFlight."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhoneまたはiPadのカメラでスキャンすると、TestFlightからインストールできます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 또는 iPad의 카메라로 스캔하여 TestFlight에서 설치하십시오."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escaneie com a Câmera do iPhone ou iPad para instalar pelo TestFlight."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TestFlight'tan kurmak için iPhone veya iPad'inizin Kamera'sıyla tarayın."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用 iPhone 或 iPad 的相机扫描，即可从 TestFlight 安装。"
+          }
+        }
+      }
+    },
     "Screen Recording": {
       "extractionState": "manual",
       "localizations": {
@@ -1535,6 +2833,242 @@
         }
       }
     },
+    "Setup Guide…": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einrichtungshilfe…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guía de configuración…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guide de configuration…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guida alla configurazione…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定ガイド…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정 가이드…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guia de Configuração…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurulum Rehberi…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置指南…"
+          }
+        }
+      }
+    },
+    "So your device can see the windows and screens you pick.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Damit dein Gerät die Fenster und Bildschirme sieht, die du auswählst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para que tu dispositivo vea las ventanas y pantallas que elijas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour que votre appareil voie les fenêtres et les écrans que vous choisissez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per permettere al dispositivo di vedere le finestre e gli schermi che scegli."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選んだウインドウや画面をデバイスに表示するため。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 윈도우와 화면을 기기에서 볼 수 있도록 합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para que seu dispositivo veja as janelas e telas que você escolher."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aygıtınız seçtiğiniz pencereleri ve ekranları görebilsin diye."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让你的设备能看到你选择的窗口和屏幕。"
+          }
+        }
+      }
+    },
+    "So your taps and keys can click and type on the Mac, and windows can be resized to fit.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Damit deine Tipps und Tasten auf dem Mac klicken und schreiben und Fenster passend skaliert werden können."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para que tus toques y teclas hagan clic y escriban en el Mac, y las ventanas se ajusten al tamaño."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour que vos touchers et vos touches cliquent et saisissent sur le Mac, et que les fenêtres puissent s’adapter."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per permettere a tocchi e tasti di fare clic e scrivere sul Mac e alle finestre di adattarsi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タップやキー入力でMacをクリック・入力し、ウインドウのサイズを合わせるため。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "탭과 키 입력으로 Mac에서 클릭하고 입력하며, 윈도우 크기를 맞출 수 있도록 합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para que seus toques e teclas cliquem e digitem no Mac, e as janelas possam ser redimensionadas."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokunuşlarınız ve tuşlarınız Mac'te tıklayıp yazabilsin, pencereler de sığacak şekilde boyutlanabilsin diye."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让你的轻点和按键能在 Mac 上点按和输入，并能调整窗口大小以适应屏幕。"
+          }
+        }
+      }
+    },
+    "Start Using Remote Display": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display verwenden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empezar a usar Remote Display"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencer à utiliser Remote Display"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inizia a usare Remote Display"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Displayを使い始める"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display 사용 시작"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Começar a usar o Remote Display"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display'i Kullanmaya Başla"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始使用 Remote Display"
+          }
+        }
+      }
+    },
     "Starting…": {
       "extractionState": "manual",
       "localizations": {
@@ -1590,6 +3124,183 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在启动…"
+          }
+        }
+      }
+    },
+    "Tap to click, scroll, drag and type. Connect a keyboard and it works like the Mac's own.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen zum Klicken, Scrollen, Ziehen und Schreiben. Schließ eine Tastatur an und sie funktioniert wie die des Mac."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca para hacer clic, desplázate, arrastra y escribe. Conecta un teclado y funcionará como el del Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez pour cliquer, faites défiler, glissez et saisissez du texte. Connectez un clavier : il fonctionne comme celui du Mac."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca per fare clic, scorri, trascina e scrivi. Collega una tastiera e funziona come quella del Mac."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タップでクリック、スクロール、ドラッグ、入力ができます。キーボードをつなげば、Mac本体のキーボードと同じように使えます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "탭하여 클릭하고, 스크롤하고, 드래그하고, 입력하십시오. 키보드를 연결하면 Mac의 키보드처럼 작동합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque para clicar, role, arraste e digite. Conecte um teclado e ele funciona como o do próprio Mac."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tıklamak için dokunun; kaydırın, sürükleyin ve yazın. Bir klavye bağlarsanız Mac'in kendi klavyesi gibi çalışır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻点即可点按，还能滚动、拖移和输入。连接键盘后，用起来就像 Mac 自己的键盘。"
+          }
+        }
+      }
+    },
+    "Taps, scrolls and keys reach the Mac as real clicks and keystrokes. A window you fit to your device gets its size back when you leave.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipps, Scrollbewegungen und Tasten kommen auf dem Mac als echte Klicks und Tastenanschläge an. Ein Fenster, das du an dein Gerät angepasst hast, bekommt seine Größe zurück, wenn du gehst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los toques, desplazamientos y teclas llegan al Mac como clics y pulsaciones reales. Una ventana que ajustes a tu dispositivo recupera su tamaño cuando terminas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchers, défilements et touches arrivent sur le Mac comme de vrais clics et frappes au clavier. Une fenêtre adaptée à votre appareil retrouve sa taille quand vous la quittez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocchi, scorrimenti e tasti arrivano al Mac come veri clic e battute. Una finestra adattata al dispositivo torna alle sue dimensioni quando esci."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タップ、スクロール、キー入力は、本物のクリックやキー操作としてMacに届きます。デバイスに合わせたウインドウは、終了すると元のサイズに戻ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "탭, 스크롤, 키 입력은 실제 클릭과 키 입력으로 Mac에 전달됩니다. 기기에 맞춘 윈도우는 나갈 때 원래 크기로 돌아갑니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toques, rolagens e teclas chegam ao Mac como cliques e digitação reais. Uma janela ajustada ao seu dispositivo volta ao tamanho original quando você sai."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokunuşlar, kaydırmalar ve tuşlar Mac'e gerçek tıklamalar ve tuş vuruşları olarak ulaşır. Aygıtınıza sığdırdığınız pencere, ayrıldığınızda eski boyutuna döner."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻点、滚动和按键会以真实的点按和键入传到 Mac。适配到设备的窗口会在你离开时恢复原来的大小。"
+          }
+        }
+      }
+    },
+    "The Mac sends it straight to your device": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Mac sendet es direkt an dein Gerät"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El Mac lo envía directamente a tu dispositivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le Mac l’envoie directement à votre appareil"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il Mac lo invia direttamente al dispositivo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macからデバイスへ直接送信"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac이 기기로 직접 전송"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Mac envia direto para o seu dispositivo"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac onu doğrudan aygıtınıza gönderir"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac 将画面直接发送到你的设备"
           }
         }
       }
@@ -1767,6 +3478,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "最新版本尚未包含 Mac 下载。"
+          }
+        }
+      }
+    },
+    "The picture is compressed in hardware and encrypted end to end. It travels over your local network, or over Tailscale when you are away.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Bild wird per Hardware komprimiert und Ende-zu-Ende verschlüsselt. Es geht über dein lokales Netzwerk oder, wenn du unterwegs bist, über Tailscale."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La imagen se comprime por hardware y se cifra de extremo a extremo. Viaja por tu red local, o por Tailscale cuando estás fuera."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’image est compressée par le matériel et chiffrée de bout en bout. Elle passe par votre réseau local, ou par Tailscale quand vous êtes ailleurs."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’immagine è compressa in hardware e crittografata end-to-end. Viaggia sulla rete locale, oppure su Tailscale quando sei fuori."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "映像はハードウェアで圧縮され、エンドツーエンドで暗号化されます。ローカルネットワーク経由で、外出先ではTailscale経由で届きます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면은 하드웨어로 압축되고 종단 간 암호화됩니다. 로컬 네트워크를 통해, 외부에 있을 때는 Tailscale을 통해 전송됩니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A imagem é comprimida por hardware e criptografada de ponta a ponta. Ela passa pela sua rede local, ou pelo Tailscale quando você está fora."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görüntü donanımla sıkıştırılır ve uçtan uca şifrelenir. Yerel ağınız üzerinden, uzaktayken de Tailscale üzerinden iletilir."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面由硬件压缩并经端到端加密，通过你的本地网络传输；不在附近时则通过 Tailscale。"
           }
         }
       }
@@ -2184,6 +3954,65 @@
         }
       }
     },
+    "This Mac": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Mac"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este Mac"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce Mac"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo Mac"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このMac"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 Mac"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este Mac"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Mac"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这台 Mac"
+          }
+        }
+      }
+    },
     "This copy of Remote Display isn't signed with a Developer ID, so it can't update itself.": {
       "extractionState": "manual",
       "localizations": {
@@ -2239,6 +4068,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "此 Remote Display 副本未使用 Developer ID 签名，因此无法自行更新。"
+          }
+        }
+      }
+    },
+    "Three steps, all between this Mac and your device.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drei Schritte, alles zwischen diesem Mac und deinem Gerät."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tres pasos, todo entre este Mac y tu dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trois étapes, entièrement entre ce Mac et votre appareil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tre passaggi, tutto tra questo Mac e il dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3つのステップ。すべてこのMacとデバイスの間で行われます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "세 단계, 모두 이 Mac과 기기 사이에서 이루어집니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Três etapas, tudo entre este Mac e o seu dispositivo."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üç adım; hepsi bu Mac ile aygıtınız arasında."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "三个步骤，全部在这台 Mac 与你的设备之间完成。"
           }
         }
       }
@@ -2357,6 +4245,183 @@
           "stringUnit": {
             "state": "translated",
             "value": "用于显示你的窗口"
+          }
+        }
+      }
+    },
+    "Touch, trackpad and keyboard": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touch, Trackpad und Tastatur"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Táctil, trackpad y teclado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toucher, trackpad et clavier"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocco, trackpad e tastiera"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タッチ、トラックパッド、キーボード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "터치, 트랙패드 및 키보드"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque, trackpad e teclado"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokunma, trackpad ve klavye"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "触控、触控板和键盘"
+          }
+        }
+      }
+    },
+    "Two permissions": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwei Berechtigungen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dos permisos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux autorisations"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due autorizzazioni"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2つの許可"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "두 가지 권한"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duas permissões"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İki izin"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "两项权限"
+          }
+        }
+      }
+    },
+    "Using Remote Code?": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutzt du Remote Code?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Usas Remote Code?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous utilisez Remote Code ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usi Remote Code?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Codeをお使いですか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Code를 사용하십니까?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa o Remote Code?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Code mu kullanıyorsunuz?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在使用 Remote Code？"
           }
         }
       }
@@ -2597,6 +4662,301 @@
         }
       }
     },
+    "Welcome to Remote Display": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Willkommen bei Remote Display"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te damos la bienvenida a Remote Display"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bienvenue dans Remote Display"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benvenuto in Remote Display"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Displayへようこそ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display에 오신 것을 환영합니다"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boas-vindas ao Remote Display"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display'e hoş geldiniz"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "欢迎使用 Remote Display"
+          }
+        }
+      }
+    },
+    "You pick a window or a screen": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du wählst ein Fenster oder einen Bildschirm"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliges una ventana o una pantalla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous choisissez une fenêtre ou un écran"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli una finestra o uno schermo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウインドウまたは画面を選ぶ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "윈도우 또는 화면 선택"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você escolhe uma janela ou uma tela"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir pencere ya da ekran seçersiniz"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你选择一个窗口或屏幕"
+          }
+        }
+      }
+    },
+    "You're all set": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles bereit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo listo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout est prêt"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutto pronto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "準備完了"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 준비 완료"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tudo pronto"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her şey hazır"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一切就绪"
+          }
+        }
+      }
+    },
+    "Your Mac, on your iPhone and iPad": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Mac auf deinem iPhone und iPad"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu Mac, en tu iPhone y iPad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre Mac, sur votre iPhone et iPad"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo Mac, su iPhone e iPad"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacをiPhoneとiPadで"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone과 iPad에서 Mac을"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu Mac no iPhone e no iPad"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac'iniz, iPhone ve iPad'inizde"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的 Mac，在 iPhone 和 iPad 上"
+          }
+        }
+      }
+    },
+    "Your devices connect straight to this Mac, end-to-end encrypted. No account and no server.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Geräte verbinden sich direkt mit diesem Mac, Ende-zu-Ende-verschlüsselt. Kein Account und kein Server."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus dispositivos se conectan directamente a este Mac, con cifrado de extremo a extremo. Sin cuenta y sin servidor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos appareils se connectent directement à ce Mac, avec un chiffrement de bout en bout. Sans compte ni serveur."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi dispositivi si collegano direttamente a questo Mac, con crittografia end-to-end. Nessun account e nessun server."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デバイスはこのMacに直接接続し、エンドツーエンドで暗号化されます。アカウントもサーバも不要です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기가 이 Mac에 직접 연결되며 종단 간 암호화됩니다. 계정도 서버도 필요 없습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus dispositivos se conectam direto a este Mac, com criptografia de ponta a ponta. Sem conta e sem servidor."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aygıtlarınız doğrudan bu Mac'e, uçtan uca şifreli olarak bağlanır. Hesap yok, sunucu yok."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的设备直接连接到这台 Mac，端到端加密。无需账户，也不经过服务器。"
+          }
+        }
+      }
+    },
     "Your iPhone or iPad needs to be on the same network as this Mac, or on the same Tailscale network.": {
       "extractionState": "manual",
       "localizations": {
@@ -2656,6 +5016,124 @@
         }
       }
     },
+    "Your touches come back as clicks": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Berührungen werden zu Klicks"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus toques vuelven como clics"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos touchers deviennent des clics"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi tocchi diventano clic"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タッチがクリックとして返る"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "터치가 클릭으로 전달됨"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus toques viram cliques"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokunuşlarınız tıklama olarak geri döner"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的触摸会变成点按"
+          }
+        }
+      }
+    },
+    "iPhone or iPad": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone oder iPad"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone o iPad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone ou iPad"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone o iPad"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhoneまたはiPad"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 또는 iPad"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone ou iPad"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone veya iPad"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 或 iPad"
+          }
+        }
+      }
+    },
     "macOS Gatekeeper rejected the update. Nothing was installed.": {
       "extractionState": "manual",
       "localizations": {
@@ -2711,6 +5189,124 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS Gatekeeper 拒绝了此更新。未安装任何内容。"
+          }
+        }
+      }
+    },
+    "macOS asks you to allow these once. Remote Display uses them only while a device is showing your Mac.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS fragt einmalig danach. Remote Display nutzt sie nur, während ein Gerät deinen Mac anzeigt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS te pedirá que los permitas una vez. Remote Display solo los usa mientras un dispositivo muestra tu Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS vous demande de les autoriser une seule fois. Remote Display ne s’en sert que lorsqu’un appareil affiche votre Mac."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS ti chiede di consentirle una volta sola. Remote Display le usa solo mentre un dispositivo mostra il Mac."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOSで一度だけ許可してください。Remote Displayがこれらを使うのは、デバイスにMacを表示している間だけです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS에서 한 번만 허용하면 됩니다. Remote Display는 기기에 Mac을 표시하는 동안에만 이 권한을 사용합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O macOS pede para permitir uma única vez. O Remote Display só as usa enquanto um dispositivo está mostrando o seu Mac."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS bunlar için bir kez izin ister. Remote Display onları yalnızca bir aygıt Mac'inizi gösterirken kullanır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 只会请你允许一次。Remote Display 仅在设备显示你的 Mac 时使用这些权限。"
+          }
+        }
+      }
+    },
+    "macOS turns Screen Recording on after Remote Display restarts. Once you've switched it on in System Settings, restart here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS aktiviert die Bildschirmaufnahme erst nach einem Neustart von Remote Display. Wenn du sie in den Systemeinstellungen eingeschaltet hast, starte hier neu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS activa Grabación de pantalla después de reiniciar Remote Display. Cuando la hayas activado en Ajustes del Sistema, reinicia aquí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS active l’Enregistrement de l’écran après le redémarrage de Remote Display. Une fois l’option activée dans Réglages Système, redémarrez ici."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS attiva la registrazione schermo dopo il riavvio di Remote Display. Dopo averla attivata in Impostazioni di Sistema, riavvia da qui."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面収録は、Remote Displayを再起動したあとで有効になります。システム設定でオンにしたら、ここから再起動してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면 기록은 Remote Display를 재시작한 후에 켜집니다. 시스템 설정에서 켠 다음 여기에서 재시작하십시오."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O macOS ativa a Gravação de Tela depois que o Remote Display é reiniciado. Depois de ativá-la nos Ajustes do Sistema, reinicie aqui."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS, Ekran Kaydı'nı Remote Display yeniden başladıktan sonra etkinleştirir. Sistem Ayarları'nda açtıktan sonra buradan yeniden başlatın."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "录屏会在 Remote Display 重新启动后生效。在“系统设置”中打开后，请在这里重新启动。"
           }
         }
       }
