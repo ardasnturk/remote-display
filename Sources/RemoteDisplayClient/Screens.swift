@@ -1,4 +1,5 @@
 #if os(iOS)
+import GameController
 import SwiftUI
 import RemoteDisplayKit
 
@@ -273,13 +274,21 @@ struct DisplayCard: View {
 }
 
 /// One Mac window, full size, with the edit bar and window switching.
+///
+/// Full screen hides the bars, so the Mac fills the device; turning an iPhone on its side turns it on.
+/// A small floating button (which can be dragged anywhere) brings the controls back.
+/// With a hardware keyboard the edit bar steps aside, since every key and shortcut goes to the Mac.
 public struct StreamScreen: View {
     @Bindable var model: DisplayModel
     @State private var controller: StreamController
     @State private var showsKeyboard = false
-    @State private var showsEditBar = true
+    @State private var showsEditBar = GCKeyboard.coalesced == nil
     @State private var zoomed = false
     @State private var resetZoom = 0
+    @State private var fullScreen = false
+    /// Full screen came from turning the iPhone, so turning it back ends it.
+    @State private var fullScreenFromRotation = false
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     var switchTo: (StreamTarget) -> Void
 
     public init(model: DisplayModel, target: StreamTarget, switchTo: @escaping (StreamTarget) -> Void) {
@@ -302,22 +311,46 @@ public struct StreamScreen: View {
                 },
                 onZoomChange: { zoomed = $0 }
             )
-            .ignoresSafeArea(.keyboard)
+            .ignoresSafeArea(fullScreen ? .all : .keyboard)
             .opacity(controller.showsPicture ? 1 : 0)
             overlay
             VStack {
                 Spacer()
-                if showsEditBar { EditBar(model: model) }
+                if showsEditBar, !fullScreen || showsKeyboard { EditBar(model: model) }
+            }
+            if fullScreen {
+                FullScreenButton(
+                    zoomed: zoomed, showsKeyboard: showsKeyboard,
+                    exit: { setFullScreen(false) },
+                    toggleKeyboard: { showsKeyboard.toggle() },
+                    fit: { resetZoom += 1 }
+                )
             }
         }
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.visible, for: .navigationBar)
+        .toolbar(fullScreen ? .hidden : .automatic, for: .navigationBar)
+        .toolbar(fullScreen ? .hidden : .automatic, for: .tabBar)
+        .animation(.easeInOut(duration: 0.2), value: fullScreen)
+        .onAppear {
+            if verticalSizeClass == .compact { setFullScreen(true, fromRotation: true) }
+        }
+        .onChange(of: verticalSizeClass) { _, size in
+            if size == .compact, !fullScreen {
+                setFullScreen(true, fromRotation: true)
+            } else if size != .compact, fullScreenFromRotation {
+                setFullScreen(false)
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .GCKeyboardDidConnect)) { _ in showsEditBar = false }
+        .onReceive(NotificationCenter.default.publisher(for: .GCKeyboardDidDisconnect)) { _ in showsEditBar = true }
         .toolbar {
             ToolbarItem(placement: .principal) { switcher }
             ToolbarItemGroup(placement: .topBarTrailing) {
                 if zoomed {
                     Button(L("Fit to Screen"), systemImage: "arrow.down.right.and.arrow.up.left") { resetZoom += 1 }
                 }
+                Button(L("Full Screen"), systemImage: "arrow.up.left.and.arrow.down.right") { setFullScreen(true) }
                 Button(showsKeyboard ? L("Hide Keyboard") : L("Show Keyboard"), systemImage: showsKeyboard ? "keyboard.chevron.compact.down" : "keyboard") {
                     showsKeyboard.toggle()
                 }
@@ -367,6 +400,11 @@ public struct StreamScreen: View {
         }
     }
 
+    private func setFullScreen(_ on: Bool, fromRotation: Bool = false) {
+        fullScreen = on
+        fullScreenFromRotation = on && fromRotation
+    }
+
     private var switcher: some View {
         Menu {
             if !model.displays.isEmpty {
@@ -391,6 +429,53 @@ public struct StreamScreen: View {
             }
         }
         .task { await model.refreshWindows() }
+    }
+}
+
+/// The one control left in full screen: a small button to drag out of the way, with the controls in its menu.
+struct FullScreenButton: View {
+    var zoomed: Bool
+    var showsKeyboard: Bool
+    var exit: () -> Void
+    var toggleKeyboard: () -> Void
+    var fit: () -> Void
+    @AppStorage("remoteDisplay.fullScreenButton.x") private var x = 0.94
+    @AppStorage("remoteDisplay.fullScreenButton.y") private var y = 0.12
+    @State private var drag: CGSize = .zero
+
+    var body: some View {
+        GeometryReader { proxy in
+            Menu {
+                Button(L("Exit Full Screen"), systemImage: "arrow.down.right.and.arrow.up.left", action: exit)
+                Button(showsKeyboard ? L("Hide Keyboard") : L("Show Keyboard"),
+                       systemImage: showsKeyboard ? "keyboard.chevron.compact.down" : "keyboard", action: toggleKeyboard)
+                if zoomed {
+                    Button(L("Fit to Screen"), systemImage: "rectangle.arrowtriangle.2.inward", action: fit)
+                }
+            } label: {
+                Image(systemName: "ellipsis")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(.white)
+                    .frame(width: 36, height: 36)
+                    .background(.black.opacity(0.45), in: Circle())
+                    .overlay(Circle().strokeBorder(.white.opacity(0.25)))
+                    .contentShape(Circle())
+            }
+            .accessibilityLabel(L("Full Screen"))
+            .opacity(drag == .zero ? 0.55 : 0.9)
+            .position(x: x * proxy.size.width + drag.width, y: y * proxy.size.height + drag.height)
+            .simultaneousGesture(
+                DragGesture(minimumDistance: 8)
+                    .onChanged { drag = $0.translation }
+                    .onEnded { value in
+                        let size = proxy.size
+                        x = min(0.97, max(0.03, x + value.translation.width / max(1, size.width)))
+                        y = min(0.97, max(0.03, y + value.translation.height / max(1, size.height)))
+                        drag = .zero
+                    }
+            )
+        }
+        .ignoresSafeArea()
     }
 }
 
