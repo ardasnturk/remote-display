@@ -68,9 +68,17 @@ enum InputInjector {
 
     static func key(_ input: KeyInput) {
         guard let event = CGEvent(keyboardEventSource: source, virtualKey: input.keyCode, keyDown: input.down) else { return }
-        event.flags = flags(input.modifiers)
+        var flags = flags(input.modifiers)
+        // A Mac keyboard marks these keys with Fn (and the arrows as keypad keys). The system
+        // shortcuts on them, such as ⌃← and ⌃→ for Spaces, only answer with those flags set.
+        if arrowKeys.contains(input.keyCode) { flags.formUnion([.maskSecondaryFn, .maskNumericPad]) }
+        if functionKeys.contains(input.keyCode) { flags.insert(.maskSecondaryFn) }
+        event.flags = flags
         event.post(tap: .cghidEventTap)
     }
+
+    private static let arrowKeys: Set<UInt16> = [MacKey.left, MacKey.right, MacKey.down, MacKey.up]
+    private static let functionKeys: Set<UInt16> = [MacKey.home, MacKey.end, MacKey.pageUp, MacKey.pageDown, MacKey.forwardDelete]
 
     /// Types text as Unicode, whatever keyboard layout the Mac uses.
     static func type(_ text: String) {

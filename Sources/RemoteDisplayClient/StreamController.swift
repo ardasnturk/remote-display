@@ -70,9 +70,14 @@ public final class StreamController {
 
     public let target: StreamTarget
     public private(set) var state: State = .opening
-    public private(set) var info: StreamInfo?
+    public private(set) var info: StreamInfo? {
+        // The picture's place depends on its size.
+        didSet { view?.setNeedsLayout() }
+    }
     public private(set) var showsPicture = false
     let renderer = VideoRenderer()
+    /// The view showing the picture, for zooming from the hold menu.
+    @ObservationIgnored weak var view: StreamUIView?
     private weak var model: DisplayModel?
     private var viewSize = CGSize.zero
     private var scale = 2.0

@@ -307,6 +307,22 @@ public final class DisplayModel {
         client?.send(.key(KeyInput(keyCode: keyCode, down: false, modifiers: all)))
     }
 
+    /// Moves between the Mac's desktops and full-screen apps with Mission Control's own shortcuts
+    /// (⌃← and ⌃→), or shows them all (⌃↑). Held modifiers are left for the next key.
+    ///
+    /// The arrows go with Fn, as a Mac keyboard sends them: macOS ignores those shortcuts
+    /// without it. Sending it from here makes them work with older Remote Display versions too.
+    public func moveSpace(_ move: SpaceMove) {
+        let key = switch move {
+        case .previous: MacKey.left
+        case .next: MacKey.right
+        case .overview: MacKey.up
+        }
+        let modifiers: Modifiers = [.control, .function]
+        client?.send(.key(KeyInput(keyCode: key, down: true, modifiers: modifiers)))
+        client?.send(.key(KeyInput(keyCode: key, down: false, modifiers: modifiers)))
+    }
+
     /// Paste: this device's clipboard goes to the Mac first.
     public func paste() {
         if let text = UIPasteboard.general.string { client?.send(.clipboard(text)) }
@@ -355,5 +371,12 @@ public final class DisplayModel {
     func updated(_ info: StreamInfo) {
         controllers[info.streamId]?.value?.updated(info)
     }
+}
+
+/// A move between the Mac's Spaces: its desktops and full-screen apps.
+public enum SpaceMove: Sendable {
+    case previous, next
+    /// Mission Control: every Space and window at once.
+    case overview
 }
 #endif

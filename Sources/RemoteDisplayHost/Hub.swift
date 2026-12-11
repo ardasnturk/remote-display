@@ -1,4 +1,5 @@
 #if os(macOS)
+import AppKit
 import Foundation
 import Network
 import RemoteDisplayKit
@@ -30,6 +31,8 @@ public final class Hub: @unchecked Sendable {
     private let token: String
     private let queue = DispatchQueue(label: "remotedisplay.hub")
     private var listener: NWListener?
+    private var port: Int?
+    private var claimTimer: DispatchSourceTimer?
     private let controlFile = DisplayHost.supportFolder.appendingPathComponent("control.json")
 
     @MainActor public init(host: DisplayHost) {
@@ -50,16 +53,46 @@ public final class Hub: @unchecked Sendable {
         }
         listener.stateUpdateHandler = { [weak self] state in
             guard let self, case .ready = state, let port = listener.port?.rawValue else { return }
-            self.writeControl(port: Int(port))
+            self.port = Int(port)
+            self.claimControl()
         }
         listener.start(queue: queue)
         self.listener = listener
+        // Another copy of Remote Display (a second install, or the old one while an update
+        // relaunches) may own control.json; take it over once that copy has quit.
+        let timer = DispatchSource.makeTimerSource(queue: queue)
+        timer.schedule(deadline: .now() + 5, repeating: 5)
+        timer.setEventHandler { [weak self] in self?.claimControl() }
+        timer.resume()
+        claimTimer = timer
     }
 
     public func stop() {
+        claimTimer?.cancel()
+        claimTimer = nil
         listener?.cancel()
         listener = nil
-        try? FileManager.default.removeItem(at: controlFile)
+        if controlOwner() == getpid() { try? FileManager.default.removeItem(at: controlFile) }
+    }
+
+    /// The process that wrote control.json, if the file is there.
+    private func controlOwner() -> Int32? {
+        guard let data = try? Data(contentsOf: controlFile),
+              let control = try? JSONDecoder().decode(Control.self, from: data) else { return nil }
+        return control.pid
+    }
+
+    /// Writes control.json, unless it is already ours or another running copy owns it.
+    private func claimControl() {
+        guard let port else { return }
+        if let owner = controlOwner(), owner == getpid() || Self.isRemoteDisplay(owner) { return }
+        writeControl(port: port)
+    }
+
+    /// True while `pid` is a running copy of Remote Display (not a later process with its number).
+    private static func isRemoteDisplay(_ pid: Int32) -> Bool {
+        guard let app = NSRunningApplication(processIdentifier: pid), !app.isTerminated else { return false }
+        return app.bundleIdentifier == Bundle.main.bundleIdentifier
     }
 
     private func writeControl(port: Int) {

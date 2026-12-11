@@ -109,7 +109,7 @@ window.PH_STRINGS["ja"] = {
   "rc.p3.d": "Remote Displayは単体で動作します。Remote Codeがなくても使えます。",
   "rc.more": "Remote Codeについて見る",
   "dl.title": "Remote Displayを入手。",
-  "dl.lead": "MITライセンスの無料のオープンソースです。バージョン0.1.3。",
+  "dl.lead": "MITライセンスの無料のオープンソースです。バージョン0.1.4。",
   "dl.mac.t": "Remote Display for Mac",
   "dl.mac.req": "macOS 15 Sequoia以降に対応したメニューバーAppです。Appleシリコン、Intelの両方で動作します。",
   "dl.mac.btn": "Mac版をダウンロード",

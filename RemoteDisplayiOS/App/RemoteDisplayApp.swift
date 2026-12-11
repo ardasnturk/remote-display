@@ -149,13 +149,12 @@ struct WelcomeView: View {
 /// A Mac window in its own iPad window.
 struct StreamWindow: View {
     @Bindable var model: DisplayModel
-    @State var target: StreamTarget
+    let target: StreamTarget
 
     var body: some View {
         NavigationStack {
             if model.isConnected {
-                StreamScreen(model: model, target: target) { target = $0 }
-                    .id(target)
+                StreamScreen(model: model, target: target)
             } else {
                 ProgressView(String(localized: "Connecting…"))
                     .task { await model.reconnect() }

@@ -3,6 +3,20 @@
 All notable changes to Remote Display are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.4] — 2026-12-11
+
+### Added
+- Hold a finger on the picture to open a ring of actions around it: Clicks (right, double and triple click), Edit (copy, paste, cut, select all, undo, redo), Spaces, View (zoom in where you hold, fit, keyboard, full screen) and Windows. Slide onto an action and lift, or lift and tap. Holding and moving right away still drags on the Mac. Each step has its own haptic feedback.
+- Several windows at once: Add Window shows up to four windows or displays side by side, stacked on a tall screen. The one touched last takes the keyboard and the title menu; each has its own close button. Replace Window and Close Pane are in the hold menu and the More menu.
+- The Mac's desktops and full-screen apps: drag three or four fingers left or right to move between them, or up for Mission Control. The same moves are in the More menu and the full-screen menu.
+- A keyboard button at the start of the edit bar shows and hides the keyboard; swiping the bar down hides it too.
+
+### Changed
+- The window's name is the screen's title, with the list of windows and displays under it, so it no longer slides under the buttons.
+
+### Fixed
+- A second copy of Remote Display on the Mac no longer takes over the file that Remote Code uses to reach it.
+
 ## [0.1.3] — 2026-12-11
 
 ### Added

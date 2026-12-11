@@ -10,7 +10,10 @@ import RemoteDisplayKit
 /// * One finger: scroll, with momentum. Trackpad and mouse wheel: scroll.
 /// * Pinch: zoom the picture; move two fingers to move around in it.
 /// * With the software keyboard up, the picture moves up so the last tap stays above it.
-/// * Long press, then move: drag. With a pointer: press and move to drag, hover to move.
+/// * Long press, then move: drag. Long press and hold still: the hold menu (`onHold`).
+///   With a pointer: press and move to drag, hover to move.
+/// * Three or four fingers left or right: the next or previous Space (desktop or full-screen app),
+///   as on a Mac trackpad. Up: Mission Control.
 /// * Hardware keyboard: every key and shortcut. Software keyboard: text.
 final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPointerInteractionDelegate {
     var controller: StreamController?
@@ -23,6 +26,12 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
     }
     var onSwitch: ((Int) -> Void)?
     var onCycle: ((Int) -> Void)?
+    /// Only the active pane takes the keyboard.
+    var isActive = true
+    /// A finger or pointer went down on this pane.
+    var onActivate: (() -> Void)?
+    /// The hold menu: opened, followed by the finger, and let go.
+    var onHold: ((HoldEvent) -> Void)?
     /// Called with true when the picture is zoomed in, false when it fits again.
     var onZoomChange: ((Bool) -> Void)?
     /// Room the edit bar takes above the keyboard.
@@ -47,6 +56,8 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
     private var momentumPoint = CGPoint.zero
     private var lastHover = Date.distantPast
     private var dragging = false
+    private var hold = HoldState.none
+    private var holdTimer: Task<Void, Never>?
     private let emptyInput = UIView(frame: .zero)
 
     override init(frame: CGRect) {
@@ -67,6 +78,7 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
         guard self.controller !== controller else { return }
         videoLayer?.removeFromSuperlayer()
         self.controller = controller
+        controller.view = self
         let layer = controller.renderer.layer
         self.layer.addSublayer(layer)
         videoLayer = layer
@@ -85,7 +97,7 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
 
     override func didMoveToWindow() {
         super.didMoveToWindow()
-        if window != nil { DispatchQueue.main.async { self.becomeFirstResponder() } }
+        if window != nil, isActive { DispatchQueue.main.async { self.becomeFirstResponder() } }
     }
 
     // MARK: Geometry
@@ -146,11 +158,33 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
         onZoomChange?(false)
     }
 
+    /// Zooms in with the point `content` (0…1 in the picture) in the middle of the view.
+    func zoomIn(at content: CGPoint) {
+        let fitted = fittedRect
+        let newZoom = min(Self.maximumZoom, max(2.5, zoom * 2))
+        let width = fitted.width * newZoom
+        let height = fitted.height * newZoom
+        zoom = newZoom
+        pan = CGPoint(x: bounds.midX - content.x * width - fitted.midX + width / 2,
+                      y: bounds.midY - content.y * height - fitted.midY + height / 2)
+        applyViewport(animated: true)
+        onZoomChange?(true)
+    }
+
     /// The Mac's width in points, so a finger moves content by the distance it moves on screen.
     private var macWidth: Double? {
         if let window = controller?.window { return window.frame.width }
         if case .display(let id)? = controller?.target { return model?.displays.first { $0.id == id }?.frame.width }
         return nil
+    }
+
+    /// The point of the picture nearest to `point`, 0…1.
+    private func nearest(_ point: CGPoint) -> (Double, Double)? {
+        let rect = videoRect
+        guard rect.width > 0, rect.height > 0 else { return nil }
+        let x = min(max((point.x - rect.minX) / rect.width, 0), 1)
+        let y = min(max((point.y - rect.minY) / rect.height, 0), 1)
+        return (Double(x), Double(y))
     }
 
     private func normalized(_ point: CGPoint) -> (Double, Double)? {
@@ -204,20 +238,75 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
         pointerDrag.allowedTouchTypes = [NSNumber(value: UITouch.TouchType.indirectPointer.rawValue)]
         addGestureRecognizer(pointerDrag)
 
-        let press = UILongPressGestureRecognizer(target: self, action: #selector(dragged(_:)))
+        let press = UILongPressGestureRecognizer(target: self, action: #selector(held(_:)))
         press.allowedTouchTypes = [NSNumber(value: UITouch.TouchType.direct.rawValue)]
-        press.minimumPressDuration = 0.35
+        press.minimumPressDuration = 0.3
+        press.allowableMovement = 14
         addGestureRecognizer(press)
 
         addGestureRecognizer(UIHoverGestureRecognizer(target: self, action: #selector(hovered(_:))))
+
+        // Spaces, like the Mac trackpad: three or four fingers moved left, right or up, slowly
+        // or quickly. iPadOS keeps four-finger swipes for itself when its multitasking gestures
+        // are on, so three fingers do the same.
+        let spaces = UIPanGestureRecognizer(target: self, action: #selector(spaceDragged(_:)))
+        spaces.allowedTouchTypes = [NSNumber(value: UITouch.TouchType.direct.rawValue)]
+        spaces.minimumNumberOfTouches = 3
+        spaces.maximumNumberOfTouches = 5
+        addGestureRecognizer(spaces)
+        pinch.delegate = self
     }
 
     func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {
         false
     }
 
+    override func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+        // Three or more fingers mean a Space swipe, not a pinch.
+        if gestureRecognizer is UIPinchGestureRecognizer { return gestureRecognizer.numberOfTouches <= 2 }
+        // One-finger scrolling waits if more fingers are already down.
+        if let pan = gestureRecognizer as? UIPanGestureRecognizer, pan.maximumNumberOfTouches == 1 { return pan.numberOfTouches <= 1 }
+        return super.gestureRecognizerShouldBegin(gestureRecognizer)
+    }
+
+    /// The system's three-finger undo and redo would take the Space swipes.
+    override var editingInteractionConfiguration: UIEditingInteractionConfiguration { .none }
+
+    /// One Space move per gesture, as soon as the fingers have gone far enough one way.
+    private var spaceMoved = false
+
+    @objc private func spaceDragged(_ recognizer: UIPanGestureRecognizer) {
+        switch recognizer.state {
+        case .began:
+            stopMomentum()
+            spaceMoved = false
+        case .changed:
+            guard !spaceMoved else { return }
+            let t = recognizer.translation(in: self)
+            let move: SpaceMove
+            if abs(t.x) > 50, abs(t.x) > abs(t.y) * 1.2 {
+                // Fingers to the left bring in the Space on the right, as on the Mac.
+                move = t.x < 0 ? .next : .previous
+            } else if t.y < -50, abs(t.y) > abs(t.x) * 1.2 {
+                move = .overview
+            } else {
+                return
+            }
+            spaceMoved = true
+            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            model?.moveSpace(move)
+        default:
+            break
+        }
+    }
+
     private func send(_ message: ClientMessage) {
         model?.send(message)
+    }
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        onActivate?()
+        super.touchesBegan(touches, with: event)
     }
 
     @objc private func tapped(_ recognizer: UITapGestureRecognizer) {
@@ -283,9 +372,6 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
             stopMomentum()
             dragging = true
             let modifiers = model?.takeModifiers() ?? []
-            if recognizer is UILongPressGestureRecognizer {
-                UIImpactFeedbackGenerator(style: .light).impactOccurred()
-            }
             send(.pointer(PointerInput(streamId: id, action: .move, x: x, y: y, modifiers: modifiers)))
             send(.pointer(PointerInput(streamId: id, action: .down, x: x, y: y, modifiers: modifiers)))
         case .changed:
@@ -296,6 +382,74 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
         default:
             break
         }
+    }
+
+    // MARK: Hold
+
+    /// A long press waits to see what it is: moving starts a drag where the finger went down,
+    /// holding still a moment longer (or letting go) opens the hold menu there.
+    @objc private func held(_ recognizer: UILongPressGestureRecognizer) {
+        let point = recognizer.location(in: self)
+        switch recognizer.state {
+        case .began:
+            stopMomentum()
+            onActivate?()
+            // Outside the picture the menu still opens, for the nearest point of it.
+            guard let (x, y) = normalized(point) ?? nearest(point) else { return }
+            hold = .waiting(start: point, content: CGPoint(x: x, y: y))
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            holdTimer = Task { [weak self] in
+                try? await Task.sleep(for: .milliseconds(250))
+                guard !Task.isCancelled else { return }
+                self?.openHoldMenu()
+            }
+        case .changed:
+            switch hold {
+            case .waiting(let start, let content):
+                guard hypot(point.x - start.x, point.y - start.y) > 10, let id = controller?.streamId else { return }
+                holdTimer?.cancel()
+                hold = .dragging
+                dragging = true
+                let modifiers = model?.takeModifiers() ?? []
+                send(.pointer(PointerInput(streamId: id, action: .move, x: content.x, y: content.y, modifiers: modifiers)))
+                send(.pointer(PointerInput(streamId: id, action: .down, x: content.x, y: content.y, modifiers: modifiers)))
+                if let (x, y) = normalized(point) { send(.pointer(PointerInput(streamId: id, action: .drag, x: x, y: y))) }
+            case .dragging:
+                guard let id = controller?.streamId, let (x, y) = normalized(point) else { return }
+                send(.pointer(PointerInput(streamId: id, action: .drag, x: x, y: y)))
+            case .menu:
+                onHold?(.moved(convert(point, to: nil)))
+            case .none:
+                break
+            }
+        case .ended, .cancelled, .failed:
+            holdTimer?.cancel()
+            switch hold {
+            case .waiting:
+                openHoldMenu()
+                onHold?(.ended(nil))
+            case .dragging:
+                dragging = false
+                if let id = controller?.streamId {
+                    let (x, y) = normalized(point) ?? (0.5, 0.5)
+                    send(.pointer(PointerInput(streamId: id, action: .up, x: x, y: y)))
+                }
+            case .menu:
+                onHold?(.ended(recognizer.state == .ended ? convert(point, to: nil) : nil))
+            case .none:
+                break
+            }
+            hold = .none
+        default:
+            break
+        }
+    }
+
+    private func openHoldMenu() {
+        guard case .waiting(let start, let content) = hold else { return }
+        hold = .menu
+        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        onHold?(.began(location: convert(start, to: nil), content: content))
     }
 
     @objc private func hovered(_ recognizer: UIHoverGestureRecognizer) {
@@ -492,6 +646,22 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
     }
 }
 
+/// What a hold on the picture does, for the hold menu. Locations are in window coordinates.
+enum HoldEvent {
+    /// The menu opens at `location`, for the point `content` (0…1) of the picture.
+    case began(location: CGPoint, content: CGPoint)
+    case moved(CGPoint)
+    /// The finger lifted, at a location when it might be over an item.
+    case ended(CGPoint?)
+}
+
+private enum HoldState {
+    case none
+    case waiting(start: CGPoint, content: CGPoint)
+    case dragging
+    case menu
+}
+
 extension Modifiers {
     init(_ flags: UIKeyModifierFlags) {
         self = []
@@ -528,16 +698,12 @@ struct StreamRepresentable: UIViewRepresentable {
     let model: DisplayModel
     var showsKeyboard: Bool
     var showsEditBar: Bool
-    var resetZoom: Int
+    var isActive: Bool
+    var onActivate: () -> Void
+    var onHold: (HoldEvent) -> Void
     var onSwitch: (Int) -> Void
     var onCycle: (Int) -> Void
     var onZoomChange: (Bool) -> Void
-
-    final class Coordinator {
-        var resetZoom = 0
-    }
-
-    func makeCoordinator() -> Coordinator { Coordinator() }
 
     func makeUIView(context: Context) -> StreamUIView {
         let view = StreamUIView()
@@ -549,16 +715,15 @@ struct StreamRepresentable: UIViewRepresentable {
     func updateUIView(_ view: StreamUIView, context: Context) {
         view.model = model
         view.attach(controller)
+        view.isActive = isActive
         view.showsKeyboard = showsKeyboard
+        view.onActivate = onActivate
+        view.onHold = onHold
         view.onSwitch = onSwitch
         view.onCycle = onCycle
         view.onZoomChange = onZoomChange
         view.bottomBar = showsEditBar ? 56 : 0
-        if context.coordinator.resetZoom != resetZoom {
-            context.coordinator.resetZoom = resetZoom
-            view.resetZoom()
-        }
-        if !view.isFirstResponder, view.window != nil { view.becomeFirstResponder() }
+        if isActive, !view.isFirstResponder, view.window != nil { view.becomeFirstResponder() }
     }
 }
 #endif
