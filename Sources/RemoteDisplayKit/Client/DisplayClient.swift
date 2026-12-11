@@ -80,38 +80,46 @@ public final class DisplayClient: Sendable {
         let port = UInt16(clamping: mac.port)
         var seen = Set<String>()
         let candidates = mac.addresses.map(\.host).filter { seen.insert($0).inserted }
-        let lastError = Mutex<Error?>(nil)
-        let winner: (TCPFrameTransport, String)? = await withTaskGroup(of: (TCPFrameTransport, String)?.self) { group in
+        // Each attempt answers a transport or its error; no state is shared between them.
+        enum Attempt: Sendable {
+            case connected(TCPFrameTransport, String)
+            case failed((any Error)?)
+        }
+        let (winner, lastError) = await withTaskGroup(of: Attempt.self) { group -> ((TCPFrameTransport, String)?, (any Error)?) in
             for (index, host) in candidates.enumerated() {
                 group.addTask {
                     try? await Task.sleep(for: .milliseconds(120 * index))
                     do {
-                        return (try await TCPFrameTransport.connect(host: host, port: port, timeout: 5), host)
+                        return .connected(try await TCPFrameTransport.connect(host: host, port: port, timeout: 5), host)
                     } catch {
-                        lastError.withLock { $0 = error }
-                        return nil
+                        return .failed(error)
                     }
                 }
             }
             group.addTask {
-                guard let endpoint = await BonjourLookup.find(macId: mac.id, timeout: 3) else { return nil }
-                guard let transport = try? await TCPFrameTransport.connect(to: endpoint, timeout: 5) else { return nil }
-                return (transport, "Bonjour")
+                guard let endpoint = await BonjourLookup.find(macId: mac.id, timeout: 3),
+                      let transport = try? await TCPFrameTransport.connect(to: endpoint, timeout: 5) else { return .failed(nil) }
+                return .connected(transport, "Bonjour")
             }
             var found: (TCPFrameTransport, String)?
-            for await result in group {
-                guard let result else { continue }
-                if found == nil {
-                    found = result
-                    group.cancelAll()
-                } else {
-                    result.0.close()
+            var lastError: (any Error)?
+            for await attempt in group {
+                switch attempt {
+                case .failed(let error):
+                    if let error { lastError = error }
+                case .connected(let transport, let host):
+                    if found == nil {
+                        found = (transport, host)
+                        group.cancelAll()
+                    } else {
+                        transport.close()
+                    }
                 }
             }
-            return found
+            return (found, lastError)
         }
         guard let (transport, host) = winner else {
-            throw lastError.withLock { $0 } ?? TransportError.failed("\(mac.name) can't be reached. Make sure Remote Display is open on the Mac and both are on the same network or Tailscale.")
+            throw lastError ?? TransportError.failed("\(mac.name) can't be reached. Make sure Remote Display is open on the Mac and both are on the same network or Tailscale.")
         }
         let hello = ClientHello(mode: mode, pairingToken: token, deviceName: device.name, platform: device.platform, appVersion: device.appVersion)
         let (channel, server) = try await SecureHandshake.initiate(over: transport, identity: identity, macPublicKey: mac.publicKey, hello: hello)
