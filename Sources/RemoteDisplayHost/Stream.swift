@@ -120,12 +120,14 @@ final class WindowStream: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked
     }
 
     /// Pixels to code: the window at the Mac's scale, no larger than the view on the device, at most 4K, even sides.
+    /// A whole display may be up to 2.5 times the view, so it stays sharp when the device zooms in.
     private func pixelSize(for frame: CGRect) -> CGSize {
         let macScale = WindowControl.scale(containing: frame)
         var width = frame.width * macScale
         var height = frame.height * macScale
-        let viewWidth = request.viewWidth * request.scale
-        let viewHeight = request.viewHeight * request.scale
+        let zoomRoom: Double = if case .display = target { 2.5 } else { 1 }
+        let viewWidth = request.viewWidth * request.scale * zoomRoom
+        let viewHeight = request.viewHeight * request.scale * zoomRoom
         if viewWidth > 0, viewHeight > 0 {
             let fit = min(1, viewWidth / width, viewHeight / height)
             // Keep at least the device's pixels when the window is smaller than the view.

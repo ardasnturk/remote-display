@@ -7,7 +7,9 @@ import RemoteDisplayKit
 /// The picture of a Mac window, and every way of using it: touch, trackpad, mouse and keyboard.
 ///
 /// * Tap: click (a quick second tap is a double click). Two-finger tap or secondary click: right click.
-/// * One or two fingers: scroll, with momentum. Trackpad and mouse wheel: scroll.
+/// * One finger: scroll, with momentum. Trackpad and mouse wheel: scroll.
+/// * Pinch: zoom the picture; move two fingers to move around in it.
+/// * With the software keyboard up, the picture moves up so the last tap stays above it.
 /// * Long press, then move: drag. With a pointer: press and move to drag, hover to move.
 /// * Hardware keyboard: every key and shortcut. Software keyboard: text.
 final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPointerInteractionDelegate {
@@ -21,6 +23,21 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
     }
     var onSwitch: ((Int) -> Void)?
     var onCycle: ((Int) -> Void)?
+    /// Called with true when the picture is zoomed in, false when it fits again.
+    var onZoomChange: ((Bool) -> Void)?
+    /// Room the edit bar takes above the keyboard.
+    var bottomBar: CGFloat = 0
+
+    /// 1 fits the picture in the view; larger zooms in.
+    private(set) var zoom: CGFloat = 1
+    /// How far the picture is moved from the middle, in points.
+    private var pan = CGPoint.zero
+    /// How much of the view the software keyboard (and the edit bar on it) covers.
+    private var keyboardInset: CGFloat = 0
+    private var pinchStart: (zoom: CGFloat, content: CGPoint)?
+    /// The last place tapped, 0…1 in the picture, kept in sight when the keyboard comes up.
+    private var lastTapContent: CGPoint?
+    static let maximumZoom: CGFloat = 6
 
     private var videoLayer: AVSampleBufferDisplayLayer?
     private var lastTap: (time: Date, point: CGPoint, count: Int)?
@@ -36,8 +53,12 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
         super.init(frame: frame)
         backgroundColor = .black
         isMultipleTouchEnabled = true
+        clipsToBounds = true
         installGestures()
         addInteraction(UIPointerInteraction(delegate: self))
+        let center = NotificationCenter.default
+        center.addObserver(self, selector: #selector(keyboardChanged(_:)), name: UIResponder.keyboardWillChangeFrameNotification, object: nil)
+        center.addObserver(self, selector: #selector(keyboardChanged(_:)), name: UIResponder.keyboardWillHideNotification, object: nil)
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
@@ -49,15 +70,16 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
         let layer = controller.renderer.layer
         self.layer.addSublayer(layer)
         videoLayer = layer
+        zoom = 1
+        pan = .zero
+        lastTapContent = nil
+        onZoomChange?(false)
         setNeedsLayout()
     }
 
     override func layoutSubviews() {
         super.layoutSubviews()
-        CATransaction.begin()
-        CATransaction.setDisableActions(true)
-        videoLayer?.frame = bounds
-        CATransaction.commit()
+        applyViewport(animated: false)
         controller?.viewSizeChanged(bounds.size, scale: Double(window?.screen.scale ?? traitCollection.displayScale))
     }
 
@@ -68,10 +90,67 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
 
     // MARK: Geometry
 
-    /// Where the picture is inside the view.
-    private var videoRect: CGRect {
+    /// Where the picture is when it fits the view.
+    private var fittedRect: CGRect {
         guard let info = controller?.info, info.width > 0, info.height > 0 else { return bounds }
         return AVMakeRect(aspectRatio: CGSize(width: info.width, height: info.height), insideRect: bounds)
+    }
+
+    /// Where the picture is inside the view, zoomed and moved.
+    private var videoRect: CGRect { rect(zoom: zoom, pan: pan) }
+
+    private func rect(zoom: CGFloat, pan: CGPoint) -> CGRect {
+        let fitted = fittedRect
+        let size = CGSize(width: fitted.width * zoom, height: fitted.height * zoom)
+        return CGRect(x: fitted.midX - size.width / 2 + pan.x, y: fitted.midY - size.height / 2 + pan.y, width: size.width, height: size.height)
+    }
+
+    /// Keeps the picture filling the view where it can, and above the keyboard.
+    private func clamped(_ pan: CGPoint, zoom: CGFloat) -> CGPoint {
+        var frame = rect(zoom: zoom, pan: pan)
+        let centered = rect(zoom: zoom, pan: .zero)
+        let visibleHeight = max(1, bounds.height - keyboardInset)
+        if frame.width <= bounds.width {
+            frame.origin.x = centered.minX
+        } else {
+            frame.origin.x = min(0, max(bounds.width - frame.width, frame.minX))
+        }
+        if frame.height <= visibleHeight {
+            // Centred, unless the keyboard would cover it: then just above the keyboard.
+            frame.origin.y = min(centered.minY, visibleHeight - frame.height)
+        } else {
+            frame.origin.y = min(0, max(visibleHeight - frame.height, frame.minY))
+        }
+        return CGPoint(x: frame.minX - centered.minX, y: frame.minY - centered.minY)
+    }
+
+    private func applyViewport(animated: Bool, duration: TimeInterval = 0.25) {
+        pan = clamped(pan, zoom: zoom)
+        let frame = videoRect
+        CATransaction.begin()
+        if animated {
+            CATransaction.setAnimationDuration(duration)
+        } else {
+            CATransaction.setDisableActions(true)
+        }
+        videoLayer?.frame = frame
+        CATransaction.commit()
+    }
+
+    /// Back to the whole picture.
+    func resetZoom() {
+        guard zoom != 1 || pan != .zero else { return }
+        zoom = 1
+        pan = .zero
+        applyViewport(animated: true)
+        onZoomChange?(false)
+    }
+
+    /// The Mac's width in points, so a finger moves content by the distance it moves on screen.
+    private var macWidth: Double? {
+        if let window = controller?.window { return window.frame.width }
+        if case .display(let id)? = controller?.target { return model?.displays.first { $0.id == id }?.frame.width }
+        return nil
     }
 
     private func normalized(_ point: CGPoint) -> (Double, Double)? {
@@ -85,8 +164,8 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
 
     /// Mac points per point on screen, so a finger moves content by the same distance.
     private var macPointsPerPoint: Double {
-        guard let window = controller?.window, videoRect.width > 0 else { return 1 }
-        return window.frame.width / Double(videoRect.width)
+        guard let macWidth, videoRect.width > 0 else { return 1 }
+        return macWidth / Double(videoRect.width)
     }
 
     // MARK: Gestures
@@ -108,9 +187,13 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
 
         let touchScroll = UIPanGestureRecognizer(target: self, action: #selector(scrolled(_:)))
         touchScroll.allowedTouchTypes = [NSNumber(value: UITouch.TouchType.direct.rawValue)]
-        touchScroll.maximumNumberOfTouches = 2
+        touchScroll.maximumNumberOfTouches = 1
         touchScroll.delegate = self
         addGestureRecognizer(touchScroll)
+
+        let pinch = UIPinchGestureRecognizer(target: self, action: #selector(pinched(_:)))
+        pinch.allowedTouchTypes = [NSNumber(value: UITouch.TouchType.direct.rawValue)]
+        addGestureRecognizer(pinch)
 
         let wheelScroll = UIPanGestureRecognizer(target: self, action: #selector(scrolled(_:)))
         wheelScroll.allowedTouchTypes = []
@@ -142,6 +225,7 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
         becomeFirstResponder()
         let point = recognizer.location(in: self)
         guard let id = controller?.streamId, let (x, y) = normalized(point) else { return }
+        lastTapContent = CGPoint(x: x, y: y)
         var count = 1
         if let last = lastTap, Date().timeIntervalSince(last.time) < 0.4, hypot(last.point.x - point.x, last.point.y - point.y) < 24 {
             count = min(last.count + 1, 3)
@@ -219,6 +303,61 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
               let id = controller?.streamId, let (x, y) = normalized(recognizer.location(in: self)) else { return }
         lastHover = Date()
         send(.pointer(PointerInput(streamId: id, action: .move, x: x, y: y)))
+    }
+
+    // MARK: Zoom
+
+    @objc private func pinched(_ recognizer: UIPinchGestureRecognizer) {
+        let location = recognizer.location(in: self)
+        switch recognizer.state {
+        case .began:
+            stopMomentum()
+            let frame = videoRect
+            guard frame.width > 0, frame.height > 0 else { return }
+            pinchStart = (zoom, CGPoint(x: (location.x - frame.minX) / frame.width, y: (location.y - frame.minY) / frame.height))
+        case .changed:
+            guard let start = pinchStart, recognizer.numberOfTouches >= 2 else { return }
+            let newZoom = min(Self.maximumZoom, max(1, start.zoom * recognizer.scale))
+            // Keep the point between the fingers under the fingers.
+            let fitted = fittedRect
+            let width = fitted.width * newZoom
+            let height = fitted.height * newZoom
+            zoom = newZoom
+            pan = CGPoint(x: location.x - start.content.x * width - fitted.midX + width / 2,
+                          y: location.y - start.content.y * height - fitted.midY + height / 2)
+            applyViewport(animated: false)
+        case .ended, .cancelled, .failed:
+            pinchStart = nil
+            if zoom < 1.05 {
+                resetZoom()
+            } else {
+                onZoomChange?(true)
+            }
+        default:
+            break
+        }
+    }
+
+    // MARK: Software keyboard
+
+    @objc private func keyboardChanged(_ notification: Notification) {
+        guard let window, let info = notification.userInfo else { return }
+        let duration = (info[UIResponder.keyboardAnimationDurationUserInfoKey] as? Double) ?? 0.25
+        var covered: CGFloat = 0
+        if notification.name != UIResponder.keyboardWillHideNotification,
+           let end = (info[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue {
+            let frame = convert(window.convert(end, from: window.screen.coordinateSpace), from: window)
+            covered = max(0, bounds.maxY - frame.minY)
+        }
+        // A hardware keyboard leaves only its shortcut bar: nothing to make room for.
+        keyboardInset = covered > 120 ? covered + bottomBar : 0
+        if keyboardInset > 0, let tap = lastTapContent {
+            let frame = videoRect
+            let y = frame.minY + tap.y * frame.height
+            let limit = bounds.height - keyboardInset - 24
+            if y > limit { pan.y -= y - limit }
+        }
+        applyViewport(animated: true, duration: duration)
     }
 
     // MARK: Momentum
@@ -388,8 +527,17 @@ struct StreamRepresentable: UIViewRepresentable {
     let controller: StreamController
     let model: DisplayModel
     var showsKeyboard: Bool
+    var showsEditBar: Bool
+    var resetZoom: Int
     var onSwitch: (Int) -> Void
     var onCycle: (Int) -> Void
+    var onZoomChange: (Bool) -> Void
+
+    final class Coordinator {
+        var resetZoom = 0
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
 
     func makeUIView(context: Context) -> StreamUIView {
         let view = StreamUIView()
@@ -404,6 +552,12 @@ struct StreamRepresentable: UIViewRepresentable {
         view.showsKeyboard = showsKeyboard
         view.onSwitch = onSwitch
         view.onCycle = onCycle
+        view.onZoomChange = onZoomChange
+        view.bottomBar = showsEditBar ? 56 : 0
+        if context.coordinator.resetZoom != resetZoom {
+            context.coordinator.resetZoom = resetZoom
+            view.resetZoom()
+        }
         if !view.isFirstResponder, view.window != nil { view.becomeFirstResponder() }
     }
 }

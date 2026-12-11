@@ -260,12 +260,16 @@ final class ScannerController: UIViewController, AVCaptureMetadataOutputObjectsD
     var found: ((String) -> Void)?
     private let session = AVCaptureSession()
     private var preview: AVCaptureVideoPreviewLayer?
+    /// Turns the picture with the device, so it moves the way the camera moves in any orientation.
+    private var rotation: AVCaptureDevice.RotationCoordinator?
+    private var rotationObservation: NSKeyValueObservation?
     private var done = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .black
-        guard let device = AVCaptureDevice.default(for: .video), let input = try? AVCaptureDeviceInput(device: device),
+        guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back) ?? AVCaptureDevice.default(for: .video),
+              let input = try? AVCaptureDeviceInput(device: device),
               session.canAddInput(input) else { return }
         session.addInput(input)
         let output = AVCaptureMetadataOutput()
@@ -277,6 +281,13 @@ final class ScannerController: UIViewController, AVCaptureMetadataOutputObjectsD
         preview.videoGravity = .resizeAspectFill
         view.layer.addSublayer(preview)
         self.preview = preview
+        let rotation = AVCaptureDevice.RotationCoordinator(device: device, previewLayer: preview)
+        preview.connection?.videoRotationAngle = rotation.videoRotationAngleForHorizonLevelPreview
+        rotationObservation = rotation.observe(\.videoRotationAngleForHorizonLevelPreview, options: [.new]) { [weak self] _, change in
+            guard let angle = change.newValue else { return }
+            Task { @MainActor in self?.preview?.connection?.videoRotationAngle = angle }
+        }
+        self.rotation = rotation
         let session = self.session
         DispatchQueue.global(qos: .userInitiated).async { session.startRunning() }
     }

@@ -73,22 +73,36 @@ public final class DisplayClient: Sendable {
         return try await connect(to: mac, identity: identity, device: device, mode: .pair, token: pairing.token)
     }
 
-    /// Connects to an already paired Mac: every known address at once, plus Bonjour, first answer wins.
+    /// How long the local network gets before Tailscale is tried. A Tailscale connection can go through
+    /// Tailscale's relays on the internet, so the local network always wins when the Mac is on it.
+    static let tailscaleDelay: Duration = .milliseconds(1500)
+
+    /// When to try each address: local ones (and Bonjour) at once, a little apart; Tailscale after `tailscaleDelay`.
+    static func schedule(_ addresses: [HostAddress]) -> [(host: String, delay: Duration)] {
+        var seen = Set<String>()
+        let unique = addresses.filter { seen.insert($0.host).inserted }
+        let local = unique.filter { $0.kind == .local || $0.kind == .hint }
+        let remote = unique.filter { $0.kind == .tailscale || $0.kind == .magicDNS }
+        return local.enumerated().map { ($1.host, .milliseconds(120 * $0)) }
+            + remote.enumerated().map { ($1.host, tailscaleDelay + .milliseconds(120 * $0)) }
+    }
+
+    /// Connects to an already paired Mac: local addresses and Bonjour first, then Tailscale; first answer wins.
     public static func connect(
         to mac: PairedMac, identity: IdentityKeyPair, device: DeviceInfo, mode: ClientHello.Mode = .connect, token: String? = nil
     ) async throws -> DisplayClient {
         let port = UInt16(clamping: mac.port)
-        var seen = Set<String>()
-        let candidates = mac.addresses.map(\.host).filter { seen.insert($0).inserted }
+        let candidates = schedule(mac.addresses)
         // Each attempt answers a transport or its error; no state is shared between them.
         enum Attempt: Sendable {
             case connected(TCPFrameTransport, String)
             case failed((any Error)?)
         }
         let (winner, lastError) = await withTaskGroup(of: Attempt.self) { group -> ((TCPFrameTransport, String)?, (any Error)?) in
-            for (index, host) in candidates.enumerated() {
+            for (host, delay) in candidates {
                 group.addTask {
-                    try? await Task.sleep(for: .milliseconds(120 * index))
+                    if delay > .zero { try? await Task.sleep(for: delay) }
+                    guard !Task.isCancelled else { return .failed(nil) }
                     do {
                         return .connected(try await TCPFrameTransport.connect(host: host, port: port, timeout: 5), host)
                     } catch {

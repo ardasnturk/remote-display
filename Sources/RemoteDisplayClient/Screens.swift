@@ -94,6 +94,24 @@ public struct OverviewView: View {
                         .foregroundStyle(.secondary)
                         .onTapGesture { model.lastError = nil }
                 }
+                if search.isEmpty, !model.displays.isEmpty {
+                    section(L("Whole Screen"), count: model.displays.count) {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: sizeClass == .regular ? 230 : 160), spacing: 14)], spacing: 14) {
+                            ForEach(model.displays) { display in
+                                Button { open(.display(display.id)) } label: {
+                                    DisplayCard(display: display)
+                                }
+                                .buttonStyle(.plain)
+                                .contextMenu {
+                                    Button(L("Open"), systemImage: "display") { open(.display(display.id)) }
+                                    if let openInNewWindow {
+                                        Button(L("Open in New Window"), systemImage: "rectangle.badge.plus") { openInNewWindow(.display(display.id)) }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
                 section(L("Windows"), count: windows.count) {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: sizeClass == .regular ? 230 : 160), spacing: 14)], spacing: 18) {
                         ForEach(Array(windows.enumerated()), id: \.element.id) { index, window in
@@ -105,19 +123,6 @@ public struct OverviewView: View {
                                         Button(L("Open in New Window"), systemImage: "rectangle.badge.plus") { openInNewWindow(.window(window.id)) }
                                     }
                                 }
-                        }
-                    }
-                }
-                if search.isEmpty, !model.displays.isEmpty {
-                    section(L("Displays"), count: model.displays.count) {
-                        ForEach(model.displays) { display in
-                            Button { open(.display(display.id)) } label: {
-                                Label(display.name, systemImage: "display")
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .padding(14)
-                                    .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 14))
-                            }
-                            .buttonStyle(.plain)
                         }
                     }
                 }
@@ -244,12 +249,37 @@ struct PermissionBanner: View {
     }
 }
 
+/// A whole Mac display: everything on it, the menu bar and Dock included.
+struct DisplayCard: View {
+    let display: MacDisplay
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 12)
+                    .fill(LinearGradient(colors: [.blue.opacity(0.55), .indigo.opacity(0.75)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                Image(systemName: "menubar.dock.rectangle")
+                    .font(.system(size: 38, weight: .light))
+                    .foregroundStyle(.white)
+            }
+            .aspectRatio(max(1, display.frame.width) / max(1, display.frame.height), contentMode: .fit)
+            Text(display.name).font(.subheadline.weight(.medium)).lineLimit(1)
+            Text(verbatim: "\(Int(display.frame.width)) × \(Int(display.frame.height))")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .contentShape(Rectangle())
+    }
+}
+
 /// One Mac window, full size, with the edit bar and window switching.
 public struct StreamScreen: View {
     @Bindable var model: DisplayModel
     @State private var controller: StreamController
     @State private var showsKeyboard = false
     @State private var showsEditBar = true
+    @State private var zoomed = false
+    @State private var resetZoom = 0
     var switchTo: (StreamTarget) -> Void
 
     public init(model: DisplayModel, target: StreamTarget, switchTo: @escaping (StreamTarget) -> Void) {
@@ -263,12 +293,14 @@ public struct StreamScreen: View {
             Color.black.ignoresSafeArea()
             StreamRepresentable(
                 controller: controller, model: model, showsKeyboard: showsKeyboard,
+                showsEditBar: showsEditBar, resetZoom: resetZoom,
                 onSwitch: { index in
                     if model.windows.indices.contains(index) { switchTo(.window(model.windows[index].id)) }
                 },
                 onCycle: { offset in
                     if let next = model.window(after: controller.window, offset: offset) { switchTo(.window(next.id)) }
-                }
+                },
+                onZoomChange: { zoomed = $0 }
             )
             .ignoresSafeArea(.keyboard)
             .opacity(controller.showsPicture ? 1 : 0)
@@ -283,6 +315,9 @@ public struct StreamScreen: View {
         .toolbar {
             ToolbarItem(placement: .principal) { switcher }
             ToolbarItemGroup(placement: .topBarTrailing) {
+                if zoomed {
+                    Button(L("Fit to Screen"), systemImage: "arrow.down.right.and.arrow.up.left") { resetZoom += 1 }
+                }
                 Button(showsKeyboard ? L("Hide Keyboard") : L("Show Keyboard"), systemImage: showsKeyboard ? "keyboard.chevron.compact.down" : "keyboard") {
                     showsKeyboard.toggle()
                 }
@@ -334,6 +369,13 @@ public struct StreamScreen: View {
 
     private var switcher: some View {
         Menu {
+            if !model.displays.isEmpty {
+                Section {
+                    ForEach(model.displays) { display in
+                        Button(display.name, systemImage: "display") { switchTo(.display(display.id)) }
+                    }
+                }
+            }
             ForEach(Array(model.windows.prefix(30).enumerated()), id: \.element.id) { index, window in
                 Button {
                     switchTo(.window(window.id))

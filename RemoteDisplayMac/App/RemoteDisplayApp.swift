@@ -226,11 +226,11 @@ struct UpdateRow: View {
 }
 
 /// The QR code for pairing: a new one-time code every five minutes.
+/// The image is made once per code; only the countdown below it ticks.
 struct PairingWindow: View {
     @Environment(AppModel.self) private var model
     @State private var pairing: PairingPayload?
-    @State private var now = Date()
-    private let tick = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+    @State private var image: NSImage?
 
     var body: some View {
         VStack(spacing: 18) {
@@ -239,18 +239,15 @@ struct PairingWindow: View {
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: 360)
-            if let pairing, let url = pairing.url, let image = QRCode.image(url.absoluteString) {
+                .fixedSize(horizontal: false, vertical: true)
+            if let pairing, let image {
                 Image(nsImage: image)
                     .interpolation(.none)
                     .resizable()
                     .frame(width: 260, height: 260)
                     .padding(14)
                     .background(.white, in: RoundedRectangle(cornerRadius: 16))
-                let left = max(0, Int(pairing.expiresAt.timeIntervalSince(now)))
-                let time = String(format: "%d:%02d", left / 60, left % 60)
-                Text("Valid for \(time)")
-                    .font(.callout.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                PairingCountdown(expiresAt: pairing.expiresAt, onExpire: refresh)
             } else {
                 ProgressView().frame(width: 288, height: 288)
             }
@@ -259,17 +256,35 @@ struct PairingWindow: View {
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: 360)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(28)
         .onAppear(perform: refresh)
-        .onReceive(tick) { date in
-            now = date
-            if let pairing, pairing.isExpired(at: date) { refresh() }
-        }
     }
 
     private func refresh() {
-        pairing = model.host?.makePairing()
+        let next = model.host?.makePairing()
+        pairing = next
+        image = next?.url.flatMap { QRCode.image($0.absoluteString) }
+    }
+}
+
+/// "Valid for 4:59", redrawn every second on its own.
+private struct PairingCountdown: View {
+    let expiresAt: Date
+    let onExpire: () -> Void
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { context in
+            let left = max(0, Int(expiresAt.timeIntervalSince(context.date)))
+            let time = String(format: "%d:%02d", left / 60, left % 60)
+            Text("Valid for \(time)")
+                .font(.callout.monospacedDigit())
+                .foregroundStyle(.secondary)
+                .onChange(of: left == 0) { _, expired in
+                    if expired { onExpire() }
+                }
+        }
     }
 }
 

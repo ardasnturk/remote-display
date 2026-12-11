@@ -85,7 +85,8 @@ T = {
 
 # Window and app list
 "Windows": ("Fenster", "Ventanas", "Fenêtres", "Finestre", "ウインドウ", "윈도우", "Janelas", "Pencereler", "窗口"),
-"Displays": ("Displays", "Pantallas", "Moniteurs", "Monitor", "ディスプレイ", "디스플레이", "Telas", "Ekranlar", "显示器"),
+"Whole Screen": ("Ganzer Bildschirm", "Pantalla completa", "Écran entier", "Schermo intero", "画面全体", "전체 화면", "Tela inteira", "Tüm Ekran", "整个屏幕"),
+"Fit to Screen": ("An Bildschirm anpassen", "Ajustar a la pantalla", "Adapter à l’écran", "Adatta allo schermo", "画面に合わせる", "화면에 맞추기", "Ajustar à tela", "Ekrana Sığdır", "适合屏幕"),
 "Display": ("Display", "Pantalla", "Moniteur", "Monitor", "ディスプレイ", "디스플레이", "Tela", "Ekran", "显示器"),
 "Apps": ("Apps", "Apps", "Apps", "App", "アプリ", "앱", "Apps", "Uygulamalar", "应用"),
 "Open": ("Öffnen", "Abrir", "Ouvrir", "Apri", "開く", "열기", "Abrir", "Aç", "打开"),
