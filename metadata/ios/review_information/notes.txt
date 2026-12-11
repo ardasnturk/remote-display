@@ -2,7 +2,10 @@ HOW TO REVIEW REMOTE DISPLAY
 
 Remote Display is a remote desktop client for the user's own Mac (guideline 4.2.7). It shows windows of a Mac the user owns, on the same local network, and sends touch, trackpad and keyboard input back to it. Every app the user sees runs on, and is rendered by, the Mac; the iPhone/iPad app only displays the stream. There is no store, no account and no cloud service.
 
-Setup (about three minutes):
+Quick look without a Mac:
+On the first screen, tap "Try It Without a Mac". It opens a built-in demo: a pretend Mac named "MacBook Pro" with six sample windows drawn by the app itself (code, a poster, a budget, notes, a terminal and photos). Every feature below works in it, and nothing leaves the device. "Leave the Demo" in the Mac menu at the top of the overview returns to the start. The App Store screenshots were taken in this demo.
+
+To see the real thing with a Mac (about three minutes):
 1. On a Mac with macOS 15 or newer, download the free Mac app: https://github.com/ardasnturk/remote-display/releases/latest (notarized DMG). Open it; it lives in the menu bar.
 2. The Mac app asks for Screen Recording and Accessibility (System Settings → Privacy & Security). Both are needed: one to see a window, the other to deliver taps and keys.
 3. Put the Mac and the iPhone/iPad on the same Wi-Fi network.

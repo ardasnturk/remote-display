@@ -88,7 +88,7 @@ public final class DisplayModel {
 
     public let store: PairingStore
     public let device: DeviceInfo
-    @ObservationIgnored private(set) var client: DisplayClient?
+    @ObservationIgnored private(set) var client: (any DisplayConnection)?
     @ObservationIgnored private var listening: Task<Void, Never>?
     @ObservationIgnored private var iconRequests = Set<String>()
     @ObservationIgnored private var thumbnailRequests = Set<UInt32>()
@@ -105,6 +105,9 @@ public final class DisplayModel {
 
     public var isConnected: Bool { state == .connected && client?.isClosed == false }
 
+    /// The pretend Mac inside the app, for trying Remote Display without one.
+    public var isDemo: Bool { mac?.id == DemoConnection.macId }
+
     // MARK: Connecting
 
     public func pair(_ pairing: PairingPayload, hints: [String] = []) async {
@@ -115,7 +118,22 @@ public final class DisplayModel {
         }
     }
 
+    /// Connects to the demo Mac: sample windows, a desktop and apps, drawn on this device.
+    /// It is never saved with the paired Macs.
+    public func startDemo() async {
+        await run { DemoConnection(version: self.device.appVersion) }
+    }
+
+    /// Back to the start, as if no Mac were connected.
+    public func leaveDemo() {
+        guard isDemo else { return }
+        disconnect()
+        mac = nil
+        state = .idle
+    }
+
     public func connect(_ mac: PairedMac) async {
+        if mac.id == DemoConnection.macId { return await startDemo() }
         if self.mac?.id == mac.id, isConnected { return }
         self.mac = mac
         await run {
@@ -131,7 +149,7 @@ public final class DisplayModel {
         await connect(mac)
     }
 
-    private func run(_ connect: @escaping @MainActor () async throws -> DisplayClient) async {
+    private func run(_ connect: @escaping @MainActor () async throws -> any DisplayConnection) async {
         disconnect()
         state = .connecting
         failureCode = nil
@@ -199,7 +217,7 @@ public final class DisplayModel {
         }
     }
 
-    private func listen(_ client: DisplayClient) {
+    private func listen(_ client: any DisplayConnection) {
         listening = Task { [weak self] in
             for await message in client.events {
                 guard let self else { return }

@@ -3,6 +3,8 @@ import SwiftUI
 /// First launch on the phone, with no Mac paired yet: what Remote Display does, getting the Mac ready, scanning the code.
 struct PhoneOnboarding: View {
     let scan: () -> Void
+    /// Opens the demo Mac, for trying the app without a Mac.
+    let demo: () -> Void
     let error: String?
     var busy = false
     @State private var page = 0
@@ -37,6 +39,11 @@ struct PhoneOnboarding: View {
             .controlSize(.large)
             .frame(maxWidth: 480)
             .padding(.horizontal, 24)
+            Button(action: demo) {
+                Text("Try It Without a Mac").font(.subheadline.weight(.medium))
+            }
+            .disabled(busy)
+            .padding(.top, 10)
             .padding(.bottom, 12)
         }
         .background(PhoneOnboardingBackground())

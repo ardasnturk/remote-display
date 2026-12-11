@@ -34,9 +34,10 @@ struct RootView: View {
     var body: some View {
         Group {
             if model.mac == nil, macs.isEmpty {
-                PhoneOnboarding(scan: { scanning = true }, error: pairingError, busy: model.state == .connecting)
+                PhoneOnboarding(scan: { scanning = true }, demo: startDemo, error: pairingError, busy: model.state == .connecting)
             } else if model.mac == nil {
-                WelcomeView(macs: macs, scan: { scanning = true }, choose: { mac in Task { await model.connect(mac) } }, error: pairingError, busy: model.state == .connecting)
+                WelcomeView(macs: macs, scan: { scanning = true }, demo: startDemo, choose: { mac in Task { await model.connect(mac) } },
+                            error: pairingError, busy: model.state == .connecting)
             } else {
                 DisplayRootView(
                     model: model,
@@ -74,15 +75,24 @@ struct RootView: View {
                     Label(mac.name, systemImage: mac.id == model.mac?.id ? "checkmark" : "desktopcomputer")
                 }
             }
+            if model.isDemo {
+                Button(String(localized: "Leave the Demo"), systemImage: "xmark.circle") { model.leaveDemo() }
+            }
             Divider()
-            Button(String(localized: "Pair Another Mac…"), systemImage: "qrcode.viewfinder") { scanning = true }
+            Button(model.isDemo ? String(localized: "Pair a Mac…") : String(localized: "Pair Another Mac…"), systemImage: "qrcode.viewfinder") { scanning = true }
             Button(String(localized: "Settings"), systemImage: "gearshape") { showsSettings = true }
         } label: {
             Image(systemName: "desktopcomputer")
         }
     }
 
+    private func startDemo() {
+        pairingError = nil
+        Task { await model.startDemo() }
+    }
+
     private func handle(_ code: String) {
+        if code == "remotedisplay://demo" { return startDemo() }
         do {
             let pairing = try PairingPayload.parse(code)
             pairingError = nil
@@ -96,6 +106,7 @@ struct RootView: View {
 struct WelcomeView: View {
     let macs: [PairedMac]
     let scan: () -> Void
+    let demo: () -> Void
     let choose: (PairedMac) -> Void
     let error: String?
     var busy = false
@@ -118,6 +129,9 @@ struct WelcomeView: View {
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .disabled(busy)
+                Button("Try It Without a Mac", action: demo)
+                    .font(.subheadline.weight(.medium))
+                    .disabled(busy)
                 if busy {
                     ProgressView(String(localized: "Connecting to your Mac…"))
                 } else if let error {

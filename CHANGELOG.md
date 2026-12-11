@@ -3,6 +3,13 @@
 All notable changes to Remote Display are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.5] — 2026-12-11
+
+iPhone and iPad only; the Mac app stays at 0.1.4.
+
+### Added
+- Try It Without a Mac: a demo with a pretend Mac and six sample windows (code, a poster, a budget, notes, a terminal and photos). Every part of the app works in it: the overview, whole screen, several windows, the hold menu, typing into the notes. Nothing leaves the phone and the demo Mac is never saved. Leave it from the Mac menu at the top of the overview.
+
 ## [0.1.4] — 2026-12-11
 
 ### Added
