@@ -124,12 +124,12 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <a class="news rv" href="#download">
-            <span class="news-tag">0.1</span>
-            <span data-i18n="hero.newText">First release, for Mac, iPhone and iPad</span>
+            <span class="news-tag">0.1.4</span>
+            <span data-i18n="hero.newText">New: a hold menu, several windows at once and your desktops</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <h1 data-split data-i18n="hero.title">Your Mac's windows, <em>full screen</em> on iPhone and iPad.</h1>
-          <p class="lead rv" data-i18n="hero.lead">Remote Display streams <b>one window at a time</b>, so each window fills your screen, or the whole screen when you need it. Use it by touch, trackpad and keyboard.</p>
+          <p class="lead rv" data-i18n="hero.lead">Remote Display streams <b>single windows</b>, so each one fills your screen, up to four side by side, or the whole screen when you need it. Use it by touch, trackpad and keyboard.</p>
           <div class="cta-row rv">
             <a class="btn btn-primary btn-large" href="https://github.com/ardasnturk/remote-display/releases/latest" id="hero-mac">
               <svg viewBox="0 0 24 24" aria-hidden="true" class="i-apple"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></svg>
@@ -242,8 +242,8 @@
       <div class="wrap">
         <header class="section-head rv">
           <p class="kicker" data-i18n="f.kicker">Features</p>
-          <h2 id="features-title" data-i18n="f.title">One window at a time, and everything around it.</h2>
-          <p data-i18n="f.lead">Find a window, use it, switch to the next. This is what version 0.1 does.</p>
+          <h2 id="features-title" data-i18n="f.title">Every window, and everything around it.</h2>
+          <p data-i18n="f.lead">Find a window, use it, put another beside it, switch to the next. This is what version 0.1.4 does.</p>
         </header>
         <div class="bento">
           <article class="tile tile-2 rv" data-spot>
@@ -272,6 +272,27 @@
             </div>
           </article>
 
+          <article class="tile tile-2 rv" data-spot>
+            <h3 data-i18n="f.hold.t">A hold menu</h3>
+            <p data-i18n="f.hold.d">Hold a finger on the picture and a ring of actions springs out around it: right, double and triple click, copy and paste, undo, Spaces, zoom and windows. Slide onto one and lift. Every step has its own haptic tap.</p>
+            <div class="viz ring" aria-hidden="true">
+              <span class="ring-c"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+              <span class="ring-i r1"><svg viewBox="0 0 24 24"><path d="M7 4l10 7.5-4.6.9 2.6 5.3-2.2 1.1-2.6-5.3L7 17z"/></svg></span>
+              <span class="ring-i r2"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span>
+              <span class="ring-i r3 on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="7" height="6" rx="1.5"/><rect x="3" y="13" width="7" height="6" rx="1.5"/><rect x="12" y="5" width="9" height="14" rx="1.5"/></svg></span>
+              <span class="ring-i r4"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4M11 8.5v5M8.5 11h5"/></svg></span>
+              <span class="ring-i r5"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="10" rx="2"/><path d="M8 19h11a2 2 0 0 0 2-2V9"/></svg></span>
+            </div>
+          </article>
+          <article class="tile rv" data-spot>
+            <h3 data-i18n="f.spaces.t">Your desktops, by swipe</h3>
+            <p data-i18n="f.spaces.d">Drag three or four fingers left or right to move between the Mac's desktops and full-screen apps, or up for Mission Control.</p>
+            <div class="viz spaces" aria-hidden="true">
+              <div><i></i><i class="on"></i><i></i></div>
+              <svg viewBox="0 0 120 20"><path d="M10 10h100M20 4l-10 6 10 6M100 4l10 6-10 6"/></svg>
+            </div>
+          </article>
+
           <article class="tile rv" data-spot>
             <h3 data-i18n="f.fit.t">Fit to window</h3>
             <p data-i18n="f.fit.d">The Mac window is resized to your iPad's shape, so there are no black bars. When you leave, it goes back to its old size.</p>
@@ -281,20 +302,39 @@
             </div>
           </article>
           <article class="tile tile-2 rv" data-spot>
+            <h3 data-i18n="f.multi.t">Several windows at once</h3>
+            <p data-i18n="f.multi.d">Add Window puts up to four windows or displays on the screen together: side by side on a wide screen, stacked on a tall one. The one you touched last takes the keyboard.</p>
+            <div class="viz multi" aria-hidden="true">
+              <i class="on"><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i>
+            </div>
+          </article>
+
+          <article class="tile tile-2 rv" data-spot>
             <h3 data-i18n="f.input.t">Touch, trackpad and keyboard</h3>
             <p data-i18n="f.input.d">A trackpad or mouse gets a pointer, and a hardware keyboard sends every shortcut. The software keyboard works too. With touch alone:</p>
             <ul class="viz gestures">
               <li><b data-i18n="g.tap">Tap</b><span data-i18n="g.tapDo">Click</span></li>
               <li><b data-i18n="g.two">Two-finger tap</b><span data-i18n="g.twoDo">Right-click</span></li>
               <li><b data-i18n="g.swipe">Swipe</b><span data-i18n="g.swipeDo">Scroll with momentum</span></li>
-              <li><b data-i18n="g.hold">Long press</b><span data-i18n="g.holdDo">Drag</span></li>
+              <li><b data-i18n="g.hold">Long press</b><span data-i18n="g.holdDo">Drag, or open the hold menu</span></li>
+              <li><b data-i18n="g.three">Three-finger drag</b><span data-i18n="g.threeDo">Switch desktops</span></li>
             </ul>
+          </article>
+
+          <article class="tile rv" data-spot>
+            <h3 data-i18n="f.zoom.t">Full screen and zoom</h3>
+            <p data-i18n="f.zoom.d">Turn an iPhone on its side and the Mac fills it. Pinch to zoom; the picture keeps enough detail to stay sharp.</p>
+            <div class="viz zoom" aria-hidden="true">
+              <span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4M11 8.5v5M8.5 11h5"/></svg></span>
+              <span><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span>
+            </div>
           </article>
 
           <article class="tile tile-2 rv" data-spot>
             <h3 data-i18n="f.edit.t">An edit bar for touch</h3>
-            <p data-i18n="f.edit.d">Undo, cut, copy, paste, select all, Esc, Tab and the arrow keys, one tap away. ⌘ ⌥ ⌃ ⇧ stay held for the next key or tap.</p>
+            <p data-i18n="f.edit.d">Undo, cut, copy, paste, select all, Esc, Tab and the arrow keys, one tap away. ⌘ ⌥ ⌃ ⇧ stay held for the next key or tap. The keyboard button at its start opens and closes the keyboard; swipe the bar down to put it away.</p>
             <div class="viz bar-demo" aria-hidden="true">
+              <span class="kb"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h1M9.5 10h1M13 10h1M16.5 10h1M8 14h8"/></svg></span>
               <span><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></span>
               <span><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.1 15.9 19 4M15.9 15.9 5 4"/></svg></span>
               <span><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span>
@@ -464,19 +504,19 @@
                   <div class="wbar"><i></i><i></i><i></i><span>Terminal</span></div>
                   <div class="term"><p><u>~</u> $ npm test</p><p class="dim">42 passing</p><p class="ok">done</p><p><u>~</u> $<b class="caret"></b></p></div>
                 </div>
-                <div class="phone-tabs"><span>Remote Code</span><span class="on" data-i18n="rc.mockTab">Display</span></div>
+                <span class="phone-fab"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="14" height="10" rx="2"/><rect x="8" y="9" width="13" height="10" rx="2"/></svg></span>
               </div>
             </div>
           </div>
           <div>
             <header class="section-head rv">
               <p class="kicker" data-i18n="rc.kicker">Remote Code plugin</p>
-              <h2 id="rc-title" data-i18n="rc.title">Also a tab in Remote Code.</h2>
+              <h2 id="rc-title" data-i18n="rc.title">Also in Remote Code.</h2>
               <p data-i18n="rc.lead">Remote Code is an app by the same developer for controlling coding agents on your Mac from your phone. It can add Remote Display from its Extensions screen.</p>
             </header>
             <div class="points">
               <div class="rv"><h3 data-i18n="rc.p1.t">Pairs by itself</h3><p data-i18n="rc.p1.d">Inside Remote Code, Remote Display pairs through Remote Code's encrypted connection. There is no QR code to scan.</p></div>
-              <div class="rv"><h3 data-i18n="rc.p2.t">A Display tab</h3><p data-i18n="rc.p2.d">Your Mac's windows show up in Remote Code as a Display tab.</p></div>
+              <div class="rv"><h3 data-i18n="rc.p2.t">One tap away</h3><p data-i18n="rc.p2.d">A floating button opens your Mac's windows from every tab in Remote Code. Drag it to either side.</p></div>
               <div class="rv"><h3 data-i18n="rc.p3.t">Not required</h3><p data-i18n="rc.p3.d">Remote Display works on its own. You don't need Remote Code to use it.</p></div>
             </div>
             <a class="link-arrow rv" href="https://remote-code.ardasnturk.com" rel="noopener"><span data-i18n="rc.more">Explore Remote Code</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -558,15 +598,15 @@ brew install --cask remote-display</code></pre></div>
           </details>
           <details>
             <summary data-i18n="faq.q5">What about audio?</summary>
-            <p data-i18n="faq.a5">Not yet. Version 0.1 sends the picture only. Audio is next on the list, along with HEVC.</p>
+            <p data-i18n="faq.a5">Not yet. Remote Display sends the picture only. Audio is next on the list, along with HEVC.</p>
           </details>
           <details>
             <summary data-i18n="faq.q6">How is it different from Screen Sharing?</summary>
-            <p data-i18n="faq.a6">Screen Sharing shows the whole desktop, shrunk to fit your device. Remote Display sends one window at a time and can resize it to your device's shape, so text stays readable and buttons stay big enough to tap. It also adds touch gestures, the edit bar and iPad multitasking.</p>
+            <p data-i18n="faq.a6">Screen Sharing shows the whole desktop, shrunk to fit your device. Remote Display sends single windows, up to four side by side, and can resize them to your device's shape, so text stays readable and buttons stay big enough to tap. It also adds touch gestures, the hold menu, the edit bar and iPad multitasking.</p>
           </details>
           <details>
             <summary data-i18n="faq.q7">Do I need Remote Code?</summary>
-            <p data-i18n="faq.a7">No. Remote Display works on its own. If you use Remote Code, you can also add it there as a Display tab.</p>
+            <p data-i18n="faq.a7">No. Remote Display works on its own. If you use Remote Code, you can also add it there and open it from a floating button.</p>
           </details>
         </div>
       </div>
