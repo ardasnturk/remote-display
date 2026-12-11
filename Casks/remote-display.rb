@@ -5,8 +5,8 @@
 #
 # `version` and `sha256` are updated by scripts/prepare-release.sh.
 cask "remote-display" do
-  version "0.1.4"
-  sha256 "bb23c0b92aca5b1168a705d5ec782e4a2ac02d1c59d27a03a97562e0afc28f60"
+  version "0.1.6"
+  sha256 "a0d73a5d88eb12902de0d5b273ff272c07afce67b7af548dd7777160eacb3c47"
 
   url "https://github.com/ardasnturk/remote-display/releases/download/v#{version}/RemoteDisplay-#{version}.dmg"
   name "Remote Display"
