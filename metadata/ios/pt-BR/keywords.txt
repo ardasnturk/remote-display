@@ -1,0 +1,1 @@
+área de trabalho,tela,remoto,controle,espelhar,vnc,monitor,trackpad,mouse,teclado,toque,acesso

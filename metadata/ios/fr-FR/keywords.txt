@@ -1,0 +1,1 @@
+bureau,écran,distance,contrôle,miroir,vnc,moniteur,trackpad,souris,clavier,tactile,accès

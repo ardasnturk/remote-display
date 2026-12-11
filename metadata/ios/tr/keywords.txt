@@ -1,0 +1,1 @@
+uzak,masaüstü,ekran,pencere,kontrol,yansıtma,vnc,monitör,trackpad,fare,klavye,dokunmatik,erişim

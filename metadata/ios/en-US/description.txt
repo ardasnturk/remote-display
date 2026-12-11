@@ -1,0 +1,32 @@
+Remote Display brings your Mac's windows to your iPhone and iPad. Each window fills your screen on its own, so text stays readable and buttons stay big enough to tap. Put up to four side by side, or show the whole screen when you need it.
+
+EVERY WINDOW AT A GLANCE
+• A live overview of every open window, with search
+• Your Mac's displays and installed apps, one tap away
+• Switch with ⌘1 to ⌘9 and ⌃Tab on a hardware keyboard
+
+MADE FOR TOUCH
+• Tap to click, tap with two fingers to right-click, swipe to scroll
+• Hold a finger for a ring of actions: right, double and triple click, copy, paste, undo, desktops, zoom and windows. Every step has its own haptic tap
+• Drag three or four fingers to move between your Mac's desktops, or up for Mission Control
+• An edit bar with undo, cut, copy, paste, Esc, Tab, the arrow keys and sticky ⌘ ⌥ ⌃ ⇧
+• Trackpad, mouse and hardware keyboard work too
+
+FITS YOUR DEVICE
+• Fit to window resizes the Mac window to your iPad's shape, with no black bars, and puts it back when you leave
+• Several windows at once: side by side on a wide screen, stacked on a tall one
+• Turn an iPhone on its side and the Mac fills it; pinch to zoom
+• Hardware H.264 at up to 60 frames per second that adapts to your network
+• Shared clipboard between your Mac and your device
+
+PRIVATE BY DESIGN
+• Your devices connect directly over your local network, with no server in between
+• Pair once with a QR code; the connection is end-to-end encrypted
+• No account, no analytics, no ads and nothing to buy
+
+WHAT YOU NEED
+• The free Remote Display app for Mac (macOS 15 or newer), from remote-display.ardasnturk.com
+• iOS or iPadOS 18 or newer
+• Your Mac and your device on the same network
+
+Remote Display is open source under the MIT license.

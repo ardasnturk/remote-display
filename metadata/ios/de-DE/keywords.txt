@@ -1,0 +1,1 @@
+desktop,bildschirm,fernsteuerung,spiegeln,vnc,monitor,trackpad,maus,tastatur,touch,zugriff

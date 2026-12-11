@@ -1,0 +1,1 @@
+escritorio,pantalla,remoto,control,espejo,vnc,monitor,trackpad,ratón,teclado,táctil,acceso

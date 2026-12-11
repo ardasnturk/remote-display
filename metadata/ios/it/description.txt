@@ -1,0 +1,32 @@
+Remote Display porta le finestre del Mac su iPhone e iPad. Ogni finestra riempie lo schermo da sola, così il testo resta leggibile e i pulsanti abbastanza grandi da toccare. Affiancane fino a quattro, oppure mostra tutto lo schermo quando serve.
+
+TUTTE LE FINESTRE A COLPO D'OCCHIO
+• Una panoramica dal vivo di tutte le finestre aperte, con ricerca
+• Gli schermi e le app installate del Mac, a un tocco
+• Passa da una all'altra con ⌘1–⌘9 e ⌃Tab su una tastiera fisica
+
+PENSATO PER IL TOUCH
+• Tocca per fare clic, tocca con due dita per il clic destro, scorri per spostarti
+• Tieni premuto un dito per un anello di azioni: clic destro, doppio e triplo clic, copia, incolla, annulla, scrivanie, zoom e finestre. Ogni passo ha il suo feedback aptico
+• Trascina tre o quattro dita per passare tra le scrivanie del Mac, o verso l'alto per Mission Control
+• Una barra di modifica con annulla, taglia, copia, incolla, Esc, Tab, frecce e ⌘ ⌥ ⌃ ⇧ che restano premuti
+• Funzionano anche trackpad, mouse e tastiera fisica
+
+SI ADATTA AL DISPOSITIVO
+• Adatta alla finestra dà alla finestra del Mac la forma dell'iPad, senza bande nere, e la ripristina quando esci
+• Più finestre insieme: affiancate su uno schermo largo, impilate su uno alto
+• Gira un iPhone di lato e il Mac lo riempie; pizzica per lo zoom
+• H.264 hardware fino a 60 fotogrammi al secondo, adattato alla tua rete
+• Appunti condivisi tra Mac e dispositivo
+
+PRIVATO PER SCELTA
+• I dispositivi si collegano direttamente sulla rete locale, senza server in mezzo
+• Si abbinano una volta con un codice QR; la connessione è cifrata end-to-end
+• Nessun account, nessuna analisi, nessuna pubblicità, niente da comprare
+
+COSA SERVE
+• L'app gratuita Remote Display per Mac (macOS 15 o successivo), da remote-display.ardasnturk.com
+• iOS o iPadOS 18 o successivo
+• Mac e dispositivo sulla stessa rete
+
+Remote Display è open source con licenza MIT.

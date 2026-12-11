@@ -1,0 +1,1 @@
+desktop,schermo,remoto,controllo,specchio,vnc,monitor,trackpad,mouse,tastiera,touch,accesso

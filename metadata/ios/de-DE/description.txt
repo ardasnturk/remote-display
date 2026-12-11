@@ -1,0 +1,32 @@
+Remote Display bringt die Fenster deines Mac auf dein iPhone und iPad. Jedes Fenster füllt deinen Bildschirm für sich allein, damit Text lesbar bleibt und Tasten groß genug zum Tippen sind. Zeig bis zu vier nebeneinander, oder bei Bedarf den ganzen Bildschirm.
+
+ALLE FENSTER AUF EINEN BLICK
+• Eine Live-Übersicht aller offenen Fenster, mit Suche
+• Die Displays und installierten Apps deines Mac, einen Tipp entfernt
+• Wechsel mit ⌘1 bis ⌘9 und ⌃Tab auf einer Hardwaretastatur
+
+FÜR TOUCH GEMACHT
+• Tippen zum Klicken, mit zwei Fingern tippen für Rechtsklick, wischen zum Scrollen
+• Halte einen Finger für einen Ring mit Aktionen: Rechts-, Doppel- und Dreifachklick, Kopieren, Einsetzen, Widerrufen, Schreibtische, Zoom und Fenster. Jeder Schritt hat sein eigenes haptisches Feedback
+• Zieh drei oder vier Finger, um zwischen den Schreibtischen deines Mac zu wechseln, oder nach oben für Mission Control
+• Eine Bearbeitungsleiste mit Widerrufen, Ausschneiden, Kopieren, Einsetzen, Esc, Tab, Pfeiltasten und gehaltenen ⌘ ⌥ ⌃ ⇧
+• Trackpad, Maus und Hardwaretastatur funktionieren auch
+
+PASST ZU DEINEM GERÄT
+• „An Fenster anpassen“ bringt das Mac-Fenster in die Form deines iPad, ohne schwarze Ränder, und stellt es danach wieder her
+• Mehrere Fenster gleichzeitig: nebeneinander auf breiten, übereinander auf hohen Bildschirmen
+• Dreh ein iPhone zur Seite, und der Mac füllt es aus; zoome mit zwei Fingern
+• Hardware-H.264 mit bis zu 60 Bildern pro Sekunde, angepasst an dein Netzwerk
+• Gemeinsame Zwischenablage zwischen Mac und Gerät
+
+PRIVAT VON GRUND AUF
+• Deine Geräte verbinden sich direkt über dein lokales Netzwerk, ohne Server dazwischen
+• Einmal per QR-Code koppeln; die Verbindung ist Ende-zu-Ende-verschlüsselt
+• Kein Account, keine Analyse, keine Werbung, nichts zu kaufen
+
+DAS BRAUCHST DU
+• Die kostenlose Mac-App Remote Display (macOS 15 oder neuer) von remote-display.ardasnturk.com
+• iOS oder iPadOS 18 oder neuer
+• Mac und Gerät im selben Netzwerk
+
+Remote Display ist Open Source unter der MIT-Lizenz.

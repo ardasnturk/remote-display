@@ -1,0 +1,32 @@
+Remote Display, Mac'inizin pencerelerini iPhone ve iPad'inize getirir. Her pencere ekranınızı tek başına doldurur; metinler okunaklı, düğmeler de dokunulabilecek kadar büyük kalır. Dörde kadar pencereyi yan yana koyun ya da gerektiğinde tüm ekranı açın.
+
+TÜM PENCERELER BİR BAKIŞTA
+• Açık tüm pencerelerin canlı genel görünümü, aramayla birlikte
+• Mac'inizin ekranları ve yüklü uygulamaları tek dokunuş uzağınızda
+• Donanım klavyesinde ⌘1–⌘9 ve ⌃Tab ile geçiş
+
+DOKUNMAK İÇİN TASARLANDI
+• Tıklamak için dokunun, sağ tık için iki parmakla dokunun, kaydırmak için sürükleyin
+• Parmağınızı basılı tutunca bir eylem halkası açılır: sağ tık, çift ve üç kez tık, kopyala, yapıştır, geri al, masaüstleri, yakınlaştırma ve pencereler. Her adımın kendi titreşimi var
+• Mac'inizin masaüstleri arasında geçmek için üç ya da dört parmağı sürükleyin; Mission Control için yukarı
+• Geri al, kes, kopyala, yapıştır, Esc, Tab, ok tuşları ve basılı kalan ⌘ ⌥ ⌃ ⇧ ile düzenleme çubuğu
+• Trackpad, fare ve donanım klavyesi de çalışır
+
+CİHAZINIZA UYAR
+• Pencereye sığdır, Mac penceresini iPad'inizin biçimine getirir, siyah boşluk kalmaz; çıkınca eski hâline döner
+• Aynı anda birden çok pencere: geniş ekranda yan yana, uzun ekranda alt alta
+• iPhone'u yan çevirin, Mac ekranı doldursun; iki parmakla yakınlaştırın
+• Ağınıza göre ayarlanan, saniyede 60 kareye kadar donanımsal H.264
+• Mac ile cihazınız arasında ortak pano
+
+BAŞTAN GİZLİ
+• Cihazlarınız yerel ağınız üzerinden doğrudan bağlanır, arada sunucu yoktur
+• QR koduyla bir kez eşleştirin; bağlantı uçtan uca şifrelidir
+• Hesap, analiz, reklam ya da satın alma yok
+
+GEREKENLER
+• Ücretsiz Remote Display Mac uygulaması (macOS 15 veya üstü): remote-display.ardasnturk.com
+• iOS ya da iPadOS 18 veya üstü
+• Aynı ağda bir Mac ve cihazınız
+
+Remote Display, MIT lisanslı açık kaynak bir projedir.

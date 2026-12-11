@@ -1,0 +1,32 @@
+Remote Display affiche les fenêtres de votre Mac sur votre iPhone et votre iPad. Chaque fenêtre remplit votre écran à elle seule : le texte reste lisible et les boutons assez grands pour être touchés. Placez-en jusqu'à quatre côte à côte, ou l'écran entier quand vous en avez besoin.
+
+TOUTES VOS FENÊTRES D'UN COUP D'ŒIL
+• Une vue d'ensemble en direct de toutes les fenêtres ouvertes, avec recherche
+• Les écrans et les apps installées de votre Mac, à portée de doigt
+• Passez de l'une à l'autre avec ⌘1 à ⌘9 et ⌃Tab sur un clavier physique
+
+PENSÉ POUR LE TOUCHER
+• Touchez pour cliquer, touchez à deux doigts pour le clic droit, balayez pour faire défiler
+• Gardez un doigt appuyé pour un anneau d'actions : clic droit, double et triple clic, copier, coller, annuler, bureaux, zoom et fenêtres. Chaque étape a son propre retour haptique
+• Faites glisser trois ou quatre doigts pour passer d'un bureau du Mac à l'autre, ou vers le haut pour Mission Control
+• Une barre d'édition avec annuler, couper, copier, coller, Échap, Tab, les flèches et ⌘ ⌥ ⌃ ⇧ maintenues
+• Le trackpad, la souris et le clavier physique fonctionnent aussi
+
+ADAPTÉ À VOTRE APPAREIL
+• Ajuster à la fenêtre donne à la fenêtre du Mac la forme de votre iPad, sans bandes noires, puis la rétablit quand vous partez
+• Plusieurs fenêtres à la fois : côte à côte sur un écran large, empilées sur un écran haut
+• Tournez un iPhone sur le côté et le Mac le remplit ; pincez pour zoomer
+• H.264 matériel jusqu'à 60 images par seconde, adapté à votre réseau
+• Presse-papiers partagé entre votre Mac et votre appareil
+
+PRIVÉ PAR CONCEPTION
+• Vos appareils se connectent directement par votre réseau local, sans serveur intermédiaire
+• Jumelage unique par code QR ; la connexion est chiffrée de bout en bout
+• Pas de compte, pas d'analyse, pas de publicité, rien à acheter
+
+CE QU'IL VOUS FAUT
+• L'app gratuite Remote Display pour Mac (macOS 15 ou ultérieur), sur remote-display.ardasnturk.com
+• iOS ou iPadOS 18 ou ultérieur
+• Votre Mac et votre appareil sur le même réseau
+
+Remote Display est open source sous licence MIT.

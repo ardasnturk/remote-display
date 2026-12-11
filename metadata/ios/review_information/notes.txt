@@ -1,0 +1,29 @@
+HOW TO REVIEW REMOTE DISPLAY
+
+Remote Display is a remote desktop client for the user's own Mac (guideline 4.2.7). It shows windows of a Mac the user owns, on the same local network, and sends touch, trackpad and keyboard input back to it. Every app the user sees runs on, and is rendered by, the Mac; the iPhone/iPad app only displays the stream. There is no store, no account and no cloud service.
+
+Setup (about three minutes):
+1. On a Mac with macOS 15 or newer, download the free Mac app: https://github.com/ardasnturk/remote-display/releases/latest (notarized DMG). Open it; it lives in the menu bar.
+2. The Mac app asks for Screen Recording and Accessibility (System Settings → Privacy & Security). Both are needed: one to see a window, the other to deliver taps and keys.
+3. Put the Mac and the iPhone/iPad on the same Wi-Fi network.
+4. Open Remote Display on the iPhone/iPad, allow Local Network, then tap "Scan Pairing Code". On the Mac, click the menu bar icon and choose "Pair iPhone or iPad…" to show the QR code. Scan it.
+5. The overview lists the Mac's open windows, displays and apps. Tap a window to open it.
+
+Things to try once a window is open:
+• Tap to click, tap with two fingers to right-click, swipe to scroll.
+• Hold one finger on the picture: a ring of actions opens (Clicks, Edit, Spaces, View, Windows). Slide onto one and lift.
+• The "…" menu in the toolbar → "Add Window" puts up to four windows on screen together.
+• Drag three fingers left or right to switch the Mac's desktops.
+• The edit bar has a keyboard button at its start; swipe the bar down to hide the keyboard.
+
+Permissions requested by the iPhone/iPad app:
+• Camera — only to scan the pairing QR code shown on the Mac. Images are not stored.
+• Local Network — to find and connect to the user's own Mac via Bonjour.
+
+Data and accounts:
+• No accounts, no sign-in, no in-app purchases, no analytics, no ads and no third-party SDKs.
+• The app never contacts any server. It talks only to Macs the user paired, end-to-end encrypted (Noise IK, Curve25519, ChaCha20-Poly1305, Apple CryptoKit).
+
+Encryption export compliance: encryption is used only to authenticate and protect the user's own data in transit between their own devices; ITSAppUsesNonExemptEncryption is set to NO.
+
+Source code (MIT): https://github.com/ardasnturk/remote-display
