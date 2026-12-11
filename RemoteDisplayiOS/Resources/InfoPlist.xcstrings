@@ -1,0 +1,136 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display verwendet die Kamera, um den auf deinem Mac angezeigten Kopplungscode zu scannen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display uses the camera to scan the pairing code shown on your Mac."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display usa la cámara para escanear el código de enlace que aparece en tu Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display utilise l’appareil photo pour scanner le code de jumelage affiché sur votre Mac."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display usa la fotocamera per scansionare il codice di abbinamento mostrato sul Mac."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Displayは、Macに表示されたペアリングコードをスキャンするためにカメラを使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display는 Mac에 표시된 페어링 코드를 스캔하기 위해 카메라를 사용합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Remote Display usa a câmera para escanear o código de emparelhamento exibido no seu Mac."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display, Mac'inizde gösterilen eşleştirme kodunu taramak için kamerayı kullanır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display 使用相机扫描 Mac 上显示的配对码。"
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display verbindet sich im lokalen Netzwerk mit deinem Mac, um seine Fenster anzuzeigen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display connects to your Mac on the local network to show its windows."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display se conecta a tu Mac en la red local para mostrar sus ventanas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display se connecte à votre Mac sur le réseau local pour afficher ses fenêtres."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display si connette al Mac sulla rete locale per mostrarne le finestre."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Displayは、Macのウインドウを表示するためにローカルネットワーク上のMacに接続します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display는 Mac의 윈도우를 표시하기 위해 로컬 네트워크에서 Mac에 연결합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Remote Display se conecta ao seu Mac na rede local para mostrar as janelas dele."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display, pencerelerini göstermek için yerel ağda Mac'inize bağlanır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display 通过本地网络连接你的 Mac 以显示其窗口。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,135 @@
+# Remote Display protocol, version 1
+
+The iPhone or iPad (the *device*) connects to the Mac over TCP. Everything after
+the handshake is encrypted. `DisplayProtocol.version` is 1.
+
+## Finding the Mac
+
+* The Mac listens on port 47900, or the next free port up to 47919.
+* It advertises Bonjour `_remotedisplay._tcp` with TXT `id=<macId>` and `v=1`.
+  `macId` is the first bytes of SHA-256 of the Mac's public key (`KeyFingerprint.identifier`).
+* The device tries every address it knows at once (local network, Tailscale
+  `100.64.0.0/10`, the MagicDNS name, the last address that worked), 120 ms
+  apart, plus a Bonjour lookup for the Mac's id. The first connection that
+  finishes the handshake wins.
+
+## Framing
+
+Every frame on the TCP stream is `length (UInt32, big-endian) ‖ type (1 byte) ‖ body`.
+A frame is at most 16 MiB.
+
+| type | body |
+|---|---|
+| `0x01` | Noise handshake message 1 (device → Mac) |
+| `0x02` | Noise handshake message 2 (Mac → device) |
+| `0x03` | `counter (UInt64, big-endian) ‖ ChaCha20-Poly1305 ciphertext` |
+
+Counters start at 0 in each direction and go up by one. A frame with any other
+counter, or one that fails to decrypt, closes the connection.
+
+## Handshake
+
+`Noise_IK_25519_ChaChaPoly_SHA256`, prologue `Remote Display handshake v1`.
+The device is the initiator and knows the Mac's static key from pairing.
+
+Message 1 carries a JSON `ClientHello`:
+
+```json
+{ "protocolVersion": 1, "mode": "pair" | "connect", "pairingToken": "…", "deviceName": "Arda's iPad",
+  "platform": "iPadOS", "appVersion": "0.1.0", "timestamp": "2026-12-11T09:00:00Z" }
+```
+
+* `pair` needs the one-time token from the pairing code; the Mac then saves the
+  device's static key.
+* `connect` needs a static key the Mac has saved.
+* The clocks may differ by at most 300 seconds.
+
+Message 2 carries a JSON `ServerHello`: `{ "protocolVersion", "accepted", "macName", "macId",
+"serverTime", "error"? }`. When `accepted` is false, `error` says why and the Mac closes
+the connection.
+
+## Pairing code
+
+`remotedisplay://pair?d=<base64url(JSON)>`:
+
+```json
+{ "v": 1, "name": "Arda's MacBook Pro", "pk": "<X25519 public key, base64url>",
+  "lan": ["192.168.1.20"], "ts": ["100.101.102.103"], "dns": "mac.tailnet.ts.net",
+  "port": 47900, "token": "<one-time, base64url>", "exp": 1765443900 }
+```
+
+The token is valid until `exp` (five minutes) and works once.
+
+## Messages
+
+Each decrypted frame starts with a kind byte:
+
+* `0x01`: a control message, UTF-8 JSON
+* `0x02`: a video packet
+
+### Control messages
+
+```json
+{ "type": "openStream", "id": 7, "payload": { … } }
+```
+
+A message with `id` expects one answer, which carries the same number as `re`:
+the result message, `ok`, or `error` (`{ "code", "message" }`). Messages without
+`id` get no answer.
+
+Device → Mac:
+
+| type | payload | answer |
+|---|---|---|
+| `listWindows` | | `windows` `{ windows: [MacWindow], displays: [MacDisplay] }` |
+| `listApps` | | `apps` `[MacApp]` |
+| `thumbnail` | `{ windowId, maxPixels }` | `thumbnail` `{ windowId, jpeg }` |
+| `appIcon` | `{ bundleId }` | `appIcon` `{ bundleId, png }` |
+| `openStream` | `StreamRequest` | `streamStarted` `StreamInfo` |
+| `updateStream` | `StreamUpdate` | `streamUpdated` `StreamInfo` |
+| `closeStream` | `{ streamId }` | `ok` |
+| `requestKeyframe` | `{ streamId }` | |
+| `focus` | `{ windowId }` | `ok` |
+| `launchApp` | `{ bundleId }` | `ok` |
+| `pointer` | `{ streamId, action: move\|down\|up\|drag, button: left\|right, x, y, clickCount, modifiers }` | |
+| `scroll` | `{ streamId, x, y, dx, dy, phase, momentum }` (points; phase and momentum follow the trackpad's gesture phases) | |
+| `key` | `{ keyCode, down, modifiers }` (Mac virtual key codes) | |
+| `text` | `{ value }` | |
+| `clipboard` | `{ value }` | |
+| `ping` | `{ value }` | `pong` |
+
+Pointer and scroll positions are `0…1` inside the streamed picture. The Mac
+works out the screen point from the window's current frame.
+
+`StreamRequest` is `{ target: { kind: "window"|"display", id }, viewWidth,
+viewHeight, scale, fit, fps, quality }`; the view size is in points. With `fit`
+the Mac resizes the window to the view's shape. `quality` is `automatic`,
+`high`, `balanced` or `saver`.
+
+Mac → device, without being asked:
+
+| type | payload |
+|---|---|
+| `status` | `{ macName, version, screenRecording, accessibility }`, after the handshake and when a permission changes |
+| `windowsChanged` | windows opened, closed or moved; ask again |
+| `clipboard` | `{ value }`, when the Mac's clipboard changes |
+| `streamEnded` | `{ streamId, reason: closed\|windowClosed\|failed, message? }` |
+
+Error codes: `unauthorized`, `protocolMismatch`, `clockSkew`, `invalidRequest`,
+`pairingTokenInvalid`, `deviceRevoked`, `notFound`, `screenRecordingRequired`,
+`accessibilityRequired`, `captureFailed`, `internal`. The message is English;
+apps show their own text for the codes they know.
+
+### Video packets
+
+```
+streamId (UInt32) ‖ codec (1: 0 = H.264, 1 = HEVC) ‖ flags (1) ‖ timestamp (Int64, µs)
+‖ [count (1) ‖ (length (UInt16) ‖ parameter set) × count]   if flags & 2
+‖ access unit, AVCC (4-byte NAL lengths)
+```
+
+`flags & 1` marks a keyframe. Keyframes carry the SPS and PPS. All integers are
+big-endian. The device shows each frame as soon as it decodes it.
+
+The Mac keeps the socket backlog small: above 1.5 MB queued it skips frames and
+lowers the bitrate, and it raises the bitrate again while the backlog stays empty.

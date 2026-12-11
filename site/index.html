@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Remote Display: your Mac's windows on your iPhone and iPad</title>
+  <meta name="description" content="Remote Display is a free, open-source app that shows your Mac's windows on your iPhone and iPad, one window at a time, and lets you use them by touch, trackpad and keyboard. No account, no server, end-to-end encrypted.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#070b1a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Remote Display">
+  <meta property="og:title" content="Remote Display">
+  <meta property="og:description" content="Your Mac's windows, full screen on iPhone and iPad. Free and open source, end-to-end encrypted, with no account and no server.">
+  <meta property="og:image" content="https://remote-display.ardasnturk.com/assets/icon-512.png">
+  <meta property="og:url" content="https://remote-display.ardasnturk.com/">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://remote-display.ardasnturk.com/">
+  <link rel="alternate" hreflang="x-default" href="https://remote-display.ardasnturk.com/">
+  <link rel="alternate" hreflang="en" href="https://remote-display.ardasnturk.com/?lang=en">
+  <link rel="alternate" hreflang="tr" href="https://remote-display.ardasnturk.com/?lang=tr">
+  <link rel="alternate" hreflang="de" href="https://remote-display.ardasnturk.com/?lang=de">
+  <link rel="alternate" hreflang="es" href="https://remote-display.ardasnturk.com/?lang=es">
+  <link rel="alternate" hreflang="fr" href="https://remote-display.ardasnturk.com/?lang=fr">
+  <link rel="alternate" hreflang="it" href="https://remote-display.ardasnturk.com/?lang=it">
+  <link rel="alternate" hreflang="pt-BR" href="https://remote-display.ardasnturk.com/?lang=pt-BR">
+  <link rel="alternate" hreflang="ja" href="https://remote-display.ardasnturk.com/?lang=ja">
+  <link rel="alternate" hreflang="ko" href="https://remote-display.ardasnturk.com/?lang=ko">
+  <link rel="alternate" hreflang="zh-Hans" href="https://remote-display.ardasnturk.com/?lang=zh-Hans">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Remote Display",
+    "operatingSystem": "macOS 15, iOS 18, iPadOS 18",
+    "applicationCategory": "UtilitiesApplication",
+    "softwareVersion": "0.1.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://remote-display.ardasnturk.com/",
+    "downloadUrl": "https://github.com/ardasnturk/remote-display/releases/latest",
+    "image": "https://remote-display.ardasnturk.com/assets/icon-512.png",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Arda Şentürk" }
+  }
+  </script>
+  <script>
+    // Before first paint: the saved theme, and the class that hides elements waiting to animate in.
+    document.documentElement.classList.add('js');
+    window.PH_SITE = 'remote-display';
+    window.PH_REPO = 'ardasnturk/remote-display';
+    try { var t = localStorage.getItem(window.PH_SITE + '-theme'); if (t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
+    // The language too: its strings load before the body, so the page never flashes in English.
+    (function () {
+      var all = ['en', 'tr', 'de', 'es', 'fr', 'it', 'pt-BR', 'ja', 'ko', 'zh-Hans'];
+      function match(tag) {
+        tag = String(tag || '').toLowerCase();
+        for (var i = 0; i < all.length; i++) if (all[i].toLowerCase() === tag) return all[i];
+        if (/^zh/.test(tag)) return /hant|tw|hk|mo/.test(tag) ? null : 'zh-Hans';
+        var base = tag.split('-')[0];
+        return base === 'pt' ? 'pt-BR' : (all.indexOf(base) > -1 ? base : null);
+      }
+      var saved = null;
+      try { saved = localStorage.getItem(window.PH_SITE + '-lang'); } catch (e) {}
+      var wanted = [new URLSearchParams(location.search).get('lang'), saved].concat(navigator.languages || [navigator.language]);
+      var lang = 'en';
+      for (var i = 0; i < wanted.length; i++) { var m = match(wanted[i]); if (m) { lang = m; break; } }
+      window.PH_LANGS = all;
+      window.PH_LANG = lang;
+      window.PH_STRINGS = {};
+      if (lang !== 'en') document.write('<script src="i18n/' + lang + '.js"><\/script>');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Remote Display">
+        <img src="assets/favicon.png" width="30" height="30" alt="">
+        <span>Remote Display</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections" data-i18n-attr="aria-label:nav.label">
+        <a href="#how" data-i18n="nav.how">How it works</a>
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#ipad" data-i18n="nav.ipad">iPad</a>
+        <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      </nav>
+      <div class="nav-tools">
+        <label class="lang">
+          <span class="visually-hidden" data-i18n="lang.label">Language</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>
+          <select id="lang-select">
+            <option value="en">English</option>
+            <option value="tr">Türkçe</option>
+            <option value="de">Deutsch</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="it">Italiano</option>
+            <option value="pt-BR">Português (Brasil)</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="zh-Hans">简体中文</option>
+          </select>
+        </label>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch theme" data-i18n-attr="aria-label:theme.toggle">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        </button>
+        <a class="btn btn-small btn-primary nav-cta" href="#download" data-i18n="nav.download">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="grid-lines" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <a class="news rv" href="#download">
+            <span class="news-tag">0.1</span>
+            <span data-i18n="hero.newText">First release, for Mac, iPhone and iPad</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <h1 data-split data-i18n="hero.title">Your Mac's windows, <em>full screen</em> on iPhone and iPad.</h1>
+          <p class="lead rv" data-i18n="hero.lead">Remote Display streams <b>one window at a time</b> instead of the whole desktop, so each window fills your screen. Use it by touch, trackpad and keyboard.</p>
+          <div class="cta-row rv">
+            <a class="btn btn-primary btn-large" href="https://github.com/ardasnturk/remote-display/releases/latest" id="hero-mac">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="i-apple"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></svg>
+              <span data-i18n="hero.ctaMac">Download for Mac</span>
+            </a>
+            <!-- TODO: TestFlight link -->
+            <a class="btn btn-ghost btn-large" href="https://testflight.apple.com/join/REMOTE_DISPLAY" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="i-line"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>
+              <span data-i18n="hero.ctaTf">Get on TestFlight</span>
+            </a>
+          </div>
+          <ul class="hero-facts rv">
+            <li data-i18n="hero.fact1">Free and open source</li>
+            <li data-i18n="hero.fact2">No account, no server</li>
+            <li data-i18n="hero.fact3">End-to-end encrypted</li>
+          </ul>
+        </div>
+
+        <!-- A drawing of the iPad app: the overview, then one Mac window full screen -->
+        <div class="stage" id="stage" aria-hidden="true">
+          <div class="ipad">
+            <div class="ipad-screen">
+              <div class="ov">
+                <div class="ov-top">
+                  <b data-i18n="mock.windows">Windows</b>
+                  <span class="ov-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><span data-i18n="mock.search">Search</span></span>
+                </div>
+                <div class="ov-grid">
+                  <div class="card c-term"><div class="thumb"><i class="tb"></i><i class="l"></i><i class="l s"></i><i class="l g"></i><i class="l s"></i></div><span><i></i>Terminal</span></div>
+                  <div class="card c-notes"><div class="thumb"><i class="tb"></i><i class="l"></i><i class="l"></i><i class="l s"></i><i class="l"></i></div><span><i></i>Notes</span></div>
+                  <div class="card c-web"><div class="thumb"><i class="tb"></i><i class="hero-b"></i><i class="l s"></i><i class="l"></i></div><span><i></i>Safari</span></div>
+                  <div class="card c-cal"><div class="thumb"><i class="tb"></i><i class="cal"></i></div><span><i></i>Calendar</span></div>
+                  <div class="card c-mail"><div class="thumb"><i class="tb"></i><i class="l"></i><i class="l s"></i><i class="l"></i><i class="l s"></i></div><span><i></i>Mail</span></div>
+                  <div class="card c-find"><div class="thumb"><i class="tb"></i><i class="files"></i></div><span><i></i>Finder</span></div>
+                </div>
+              </div>
+
+              <div class="win w1">
+                <div class="wbar"><i></i><i></i><i></i><span>Terminal</span></div>
+                <div class="term">
+                  <p><u>~/remote-display</u> $ swift build</p>
+                  <p class="dim">Building for debugging...</p>
+                  <p class="dim">[12/48] Compiling RemoteDisplayKit Noise.swift</p>
+                  <p class="dim">[31/48] Compiling RemoteDisplayHost Encoder.swift</p>
+                  <p class="dim">[48/48] Linking RemoteDisplayMac</p>
+                  <p class="ok">Build complete! (8.42s)</p>
+                  <p><u>~/remote-display</u> $ swift test<b class="caret"></b></p>
+                </div>
+              </div>
+
+              <div class="win w2">
+                <div class="wbar"><i></i><i></i><i></i><span>Notes</span></div>
+                <div class="notes">
+                  <div class="notes-side"><i class="on"></i><i></i><i></i><i></i></div>
+                  <div class="notes-body"><i class="h"></i><i></i><i></i><i class="s"></i><i class="chk"></i><i class="chk"></i><i class="s"></i></div>
+                </div>
+              </div>
+
+              <div class="editbar">
+                <span><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></span>
+                <span><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.1 15.9 19 4M15.9 15.9 5 4"/></svg></span>
+                <span><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span>
+                <span><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/></svg></span>
+                <span class="k">esc</span><span class="k">tab</span><span class="k">←</span><span class="k">→</span>
+                <span class="k m on">⌘</span><span class="k m">⌥</span><span class="k m">⌃</span><span class="k m">⇧</span>
+              </div>
+              <div class="keytoast">⌘2</div>
+              <div class="tap"></div>
+            </div>
+          </div>
+          <div class="iphone">
+            <div class="iphone-screen">
+              <div class="wbar"><i></i><i></i><i></i></div>
+              <div class="notes-body"><i class="h"></i><i></i><i></i><i class="s"></i><i class="chk"></i><i class="chk"></i><i></i><i class="s"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <header class="section-head rv">
+          <p class="kicker" data-i18n="how.kicker">How it works</p>
+          <h2 id="how-title" data-i18n="how.title">Three steps, once.</h2>
+          <p data-i18n="how.lead">After the first time, open the app on your iPhone or iPad and your Mac's windows are there.</p>
+        </header>
+        <ol class="steps" id="steps">
+          <li class="step rv">
+            <span class="step-num">1</span>
+            <h3 data-i18n="how.s1.t">Install it on your Mac</h3>
+            <p data-i18n="how.s1.d">Download the app or install it with Homebrew. It lives in the menu bar and asks for two permissions: Screen Recording and Accessibility.</p>
+          </li>
+          <li class="step rv">
+            <span class="step-num">2</span>
+            <h3 data-i18n="how.s2.t">Scan the QR code</h3>
+            <p data-i18n="how.s2.d">Open Remote Display on your iPhone or iPad and scan the code the Mac app shows. The devices pair once and remember each other.</p>
+          </li>
+          <li class="step rv">
+            <span class="step-num">3</span>
+            <h3 data-i18n="how.s3.t">Pick a window</h3>
+            <p data-i18n="how.s3.d">Tap a window in the overview. It fills your screen, ready for touch, trackpad and keyboard.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <header class="section-head rv">
+          <p class="kicker" data-i18n="f.kicker">Features</p>
+          <h2 id="features-title" data-i18n="f.title">One window at a time, and everything around it.</h2>
+          <p data-i18n="f.lead">Find a window, use it, switch to the next. This is what version 0.1 does.</p>
+        </header>
+        <div class="bento">
+          <article class="tile tile-2 rv" data-spot>
+            <h3 data-i18n="f.ov.t">Every window at a glance</h3>
+            <p data-i18n="f.ov.d">The overview shows every open window as a live thumbnail, with a search field. It also lists your Mac's displays and installed apps. Tap an app to launch it.</p>
+            <div class="viz mini-ov" aria-hidden="true">
+              <div class="mini-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><span data-i18n="mock.search">Search</span></div>
+              <div class="mini-grid">
+                <i class="c-term"></i><i class="c-notes"></i><i class="c-web"></i><i class="c-cal"></i><i class="c-mail"></i>
+              </div>
+              <div class="mini-row">
+                <span class="mini-label" data-i18n="mock.displays">Displays</span>
+                <span class="disp"></span><span class="disp wide"></span>
+                <span class="mini-label" data-i18n="mock.apps">Apps</span>
+                <span class="app a1"></span><span class="app a2"></span><span class="app a3"></span><span class="app a4"></span>
+              </div>
+            </div>
+          </article>
+          <article class="tile rv" data-spot>
+            <h3 data-i18n="f.switch.t">Switch with a keystroke</h3>
+            <p data-i18n="f.switch.d">On a hardware keyboard, ⌘1 to ⌘9 jump to a window and ⌃Tab goes to the next one. Without a keyboard, use the switcher menu.</p>
+            <div class="viz keys" aria-hidden="true">
+              <span class="kc">⌘</span><span class="kc">1</span><i>…</i><span class="kc">⌘</span><span class="kc">9</span>
+              <span class="br"></span>
+              <span class="kc">⌃</span><span class="kc wide">tab</span>
+            </div>
+          </article>
+
+          <article class="tile rv" data-spot>
+            <h3 data-i18n="f.fit.t">Fit to window</h3>
+            <p data-i18n="f.fit.d">The Mac window is resized to your iPad's shape, so there are no black bars. When you leave, it goes back to its old size.</p>
+            <div class="viz fit" aria-hidden="true">
+              <figure><div class="pad"><i class="wide"></i></div><figcaption data-i18n="fit.off">Off</figcaption></figure>
+              <figure><div class="pad"><i class="full"></i></div><figcaption data-i18n="fit.on">On</figcaption></figure>
+            </div>
+          </article>
+          <article class="tile tile-2 rv" data-spot>
+            <h3 data-i18n="f.input.t">Touch, trackpad and keyboard</h3>
+            <p data-i18n="f.input.d">A trackpad or mouse gets a pointer, and a hardware keyboard sends every shortcut. The software keyboard works too. With touch alone:</p>
+            <ul class="viz gestures">
+              <li><b data-i18n="g.tap">Tap</b><span data-i18n="g.tapDo">Click</span></li>
+              <li><b data-i18n="g.two">Two-finger tap</b><span data-i18n="g.twoDo">Right-click</span></li>
+              <li><b data-i18n="g.swipe">Swipe</b><span data-i18n="g.swipeDo">Scroll with momentum</span></li>
+              <li><b data-i18n="g.hold">Long press</b><span data-i18n="g.holdDo">Drag</span></li>
+            </ul>
+          </article>
+
+          <article class="tile tile-2 rv" data-spot>
+            <h3 data-i18n="f.edit.t">An edit bar for touch</h3>
+            <p data-i18n="f.edit.d">Undo, cut, copy, paste, select all, Esc, Tab and the arrow keys, one tap away. ⌘ ⌥ ⌃ ⇧ stay held for the next key or tap.</p>
+            <div class="viz bar-demo" aria-hidden="true">
+              <span><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></span>
+              <span><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.1 15.9 19 4M15.9 15.9 5 4"/></svg></span>
+              <span><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span>
+              <span><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/></svg></span>
+              <span class="k">⌘A</span><span class="k">esc</span><span class="k">tab</span><span class="k">←</span><span class="k">↑</span><span class="k">↓</span><span class="k">→</span>
+              <span class="k m">⌘</span><span class="k m">⌥</span><span class="k m">⌃</span><span class="k m">⇧</span>
+            </div>
+          </article>
+          <article class="tile rv" data-spot>
+            <h3 data-i18n="f.clip.t">Shared clipboard</h3>
+            <p data-i18n="f.clip.d">Copy text on your Mac and paste it on your iPad, or the other way round.</p>
+            <div class="viz clip" aria-hidden="true">
+              <span>Mac</span>
+              <svg viewBox="0 0 80 24"><path d="M4 8h70M66 2l8 6-8 6"/><path d="M76 16H6M14 10l-8 6 8 6"/></svg>
+              <span>iPad</span>
+            </div>
+          </article>
+
+          <article class="tile tile-wide rv" data-spot>
+            <div>
+              <h3 data-i18n="f.q.t">Picture quality that looks after itself</h3>
+              <p data-i18n="f.q.d">Hardware H.264 at up to 60 frames per second. The bitrate adapts to your network, and when the window goes still, a sharpening pass makes text crisp.</p>
+              <div class="seg" role="presentation">
+                <span class="on" data-i18n="q.auto">Automatic</span><span data-i18n="q.high">High</span><span data-i18n="q.bal">Balanced</span><span data-i18n="q.saver">Data Saver</span>
+              </div>
+            </div>
+            <div class="viz qchart" aria-hidden="true">
+              <svg viewBox="0 0 520 170">
+                <defs>
+                  <linearGradient id="q-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--a)" stop-opacity=".35"/><stop offset="1" stop-color="var(--a)" stop-opacity="0"/></linearGradient>
+                </defs>
+                <path class="chart-grid" d="M0 40h520M0 85h520M0 130h520"/>
+                <path class="q-area" d="M0 60 C40 58 70 52 100 56 S150 110 180 112 S230 70 260 64 S300 58 330 60 L360 60 L360 170 L0 170Z"/>
+                <path class="chart-line line-draw" pathLength="1" d="M0 60 C40 58 70 52 100 56 S150 110 180 112 S230 70 260 64 S300 58 330 60 L360 60"/>
+                <path class="chart-dash line-draw line-late" pathLength="1" d="M360 60 L360 22 L520 22"/>
+                <circle class="chart-dot fade-late" cx="360" cy="22" r="5"/>
+              </svg>
+              <div class="qlabels">
+                <span data-i18n="q.net">Network gets busy, bitrate follows</span>
+                <span class="sharp fade-late" data-i18n="q.still">Window still: sharpen</span>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="next rv">
+          <span class="next-label" data-i18n="next.label">Coming next</span>
+          <ul class="pills">
+            <li data-i18n="next.audio">Audio</li>
+            <li>HEVC</li>
+            <li data-i18n="next.more">And more</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- iPad -->
+    <section class="section" id="ipad" aria-labelledby="ipad-title">
+      <div class="wrap">
+        <div class="ipad-grid">
+          <div>
+            <header class="section-head rv">
+              <p class="kicker" data-i18n="ipad.kicker">Built for iPad</p>
+              <h2 id="ipad-title" data-i18n="ipad.title">Each Mac window can be its own iPad window.</h2>
+              <p data-i18n="ipad.lead">Remote Display works the way iPad apps do, with multitasking, keyboard shortcuts and the pointer.</p>
+            </header>
+            <div class="points">
+              <div class="rv"><h3 data-i18n="ipad.p1.t">Multitasking</h3><p data-i18n="ipad.p1.d">Open each Mac window in its own iPad window. Put two side by side, or arrange several in Stage Manager.</p></div>
+              <div class="rv"><h3 data-i18n="ipad.p2.t">Keyboard shortcuts</h3><p data-i18n="ipad.p2.d">With a hardware keyboard, ⌘1 to ⌘9 and ⌃Tab switch windows. Every other shortcut goes to the Mac.</p></div>
+              <div class="rv"><h3 data-i18n="ipad.p3.t">Trackpad and mouse</h3><p data-i18n="ipad.p3.d">Connect a trackpad or mouse and you get a pointer. Click, right-click and scroll as you would on the Mac.</p></div>
+            </div>
+          </div>
+          <div class="rv" aria-hidden="true">
+            <div class="ipad ipad-sm">
+              <div class="ipad-screen sm-screen">
+                <div class="sm-win sm-a">
+                  <div class="wbar"><i></i><i></i><i></i><span>Terminal</span></div>
+                  <div class="term"><p><u>~</u> $ git status</p><p class="dim">On branch main</p><p class="ok">nothing to commit</p><p><u>~</u> $<b class="caret"></b></p></div>
+                </div>
+                <div class="sm-win sm-b">
+                  <div class="wbar"><i></i><i></i><i></i><span>Notes</span></div>
+                  <div class="notes-body"><i class="h"></i><i></i><i class="s"></i><i class="chk"></i><i class="chk"></i><i></i></div>
+                </div>
+                <svg class="pointer" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></svg>
+              </div>
+            </div>
+            <div class="keyrow">
+              <span class="kc">⌘</span><span class="kc">1</span><span class="kc">⌘</span><span class="kc">2</span><span class="kc">⌃</span><span class="kc wide">tab</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy and security -->
+    <section class="section security" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap">
+        <header class="section-head rv">
+          <p class="kicker" data-i18n="sec.kicker">Privacy and security</p>
+          <h2 id="privacy-title" data-i18n="sec.title">Your screen goes from your Mac to your device. Nowhere else.</h2>
+          <p data-i18n="sec.lead">No account, no server, no analytics. Your devices connect to each other directly, and every connection is encrypted end to end.</p>
+        </header>
+        <div class="tunnel rv" aria-hidden="true">
+          <span class="tunnel-end">Mac</span>
+          <div class="tunnel-line"><i></i><i></i><i></i><b>Noise IK</b></div>
+          <span class="tunnel-end">iPhone · iPad</span>
+        </div>
+        <div class="sec-grid">
+          <div class="sec-item rv">
+            <h3 data-i18n="sec.none.t">No account, no server</h3>
+            <p data-i18n="sec.none.d">There is nothing to sign up for, and no server between your Mac and your device. They talk to each other directly.</p>
+          </div>
+          <div class="sec-item rv">
+            <h3 data-i18n="sec.pair.t">Paired once, by QR code</h3>
+            <p data-i18n="sec.pair.d">The Mac app shows a QR code with a one-time token that is valid for 5 minutes. Scan it once and the devices remember each other.</p>
+          </div>
+          <div class="sec-item rv">
+            <h3 data-i18n="sec.e2e.t">End-to-end encrypted</h3>
+            <p data-i18n="sec.e2e.d">Every connection uses the Noise protocol (<code>Noise_IK_25519_ChaChaPoly_SHA256</code>). Only your Mac and your device can read what passes between them.</p>
+          </div>
+          <div class="sec-item rv">
+            <h3 data-i18n="sec.only.t">Only devices you paired</h3>
+            <p data-i18n="sec.only.d">The Mac accepts a connection only from a device it has paired with. Everything else is turned away.</p>
+          </div>
+          <div class="sec-item rv">
+            <h3 data-i18n="sec.net.t">Local network or Tailscale</h3>
+            <p data-i18n="sec.net.d">It works on your home or office network. When you're away, it works over Tailscale.</p>
+          </div>
+          <div class="sec-item rv">
+            <h3 data-i18n="sec.ana.t">No analytics</h3>
+            <p data-i18n="sec.ana.d">The apps collect no usage data, and this site has no cookies or trackers.</p>
+          </div>
+        </div>
+
+        <div class="perms rv">
+          <h3 data-i18n="perm.title">Two permissions on the Mac, and what they're for</h3>
+          <div class="perm-grid">
+            <div class="perm">
+              <span class="perm-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="10.5" r="2.5"/></svg></span>
+              <div>
+                <h4 data-i18n="perm.sr.t">Screen Recording</h4>
+                <p data-i18n="perm.sr.d">macOS asks for this before any app can see what's on screen. Remote Display needs it to show your windows on your device: the one you open and the thumbnails in the overview. The picture goes only to your paired devices.</p>
+              </div>
+            </div>
+            <div class="perm">
+              <span class="perm-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3l12 9-5.5 1L15 19l-2.5 1.2L10 14.5 6 18z"/></svg></span>
+              <div>
+                <h4 data-i18n="perm.ax.t">Accessibility</h4>
+                <p data-i18n="perm.ax.d">This lets your taps, clicks and keys reach the Mac, and lets Fit to window resize a window. Without it you can watch, but not control.</p>
+              </div>
+            </div>
+          </div>
+          <p class="perm-note" data-i18n="perm.note">You can turn either one off at any time in System Settings, under Privacy &amp; Security.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Remote Code plugin -->
+    <section class="section" id="remote-code" aria-labelledby="rc-title">
+      <div class="wrap">
+        <div class="rc-grid">
+          <div class="rv" aria-hidden="true">
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="phone-island"></div>
+                <p class="phone-title" data-i18n="rc.mockTitle">Display</p>
+                <div class="phone-win">
+                  <div class="wbar"><i></i><i></i><i></i><span>Terminal</span></div>
+                  <div class="term"><p><u>~</u> $ npm test</p><p class="dim">42 passing</p><p class="ok">done</p><p><u>~</u> $<b class="caret"></b></p></div>
+                </div>
+                <div class="phone-tabs"><span>Remote Code</span><span class="on" data-i18n="rc.mockTab">Display</span></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <header class="section-head rv">
+              <p class="kicker" data-i18n="rc.kicker">Remote Code plugin</p>
+              <h2 id="rc-title" data-i18n="rc.title">Also a tab in Remote Code.</h2>
+              <p data-i18n="rc.lead">Remote Code is an app by the same developer for controlling coding agents on your Mac from your phone. It can add Remote Display from its Extensions screen.</p>
+            </header>
+            <div class="points">
+              <div class="rv"><h3 data-i18n="rc.p1.t">Pairs by itself</h3><p data-i18n="rc.p1.d">Inside Remote Code, Remote Display pairs through Remote Code's encrypted connection. There is no QR code to scan.</p></div>
+              <div class="rv"><h3 data-i18n="rc.p2.t">A Display tab</h3><p data-i18n="rc.p2.d">Your Mac's windows show up in Remote Code as a Display tab.</p></div>
+              <div class="rv"><h3 data-i18n="rc.p3.t">Not required</h3><p data-i18n="rc.p3.d">Remote Display works on its own. You don't need Remote Code to use it.</p></div>
+            </div>
+            <a class="link-arrow rv" href="https://remote-code.ardasnturk.com" rel="noopener"><span data-i18n="rc.more">Explore Remote Code</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download and requirements -->
+    <section class="section download" id="download" aria-labelledby="download-title">
+      <div class="aurora aurora-soft" aria-hidden="true"><i></i><i></i></div>
+      <div class="wrap">
+        <header class="section-head center rv">
+          <img class="dl-icon" src="assets/icon-512.png" width="96" height="96" alt="">
+          <h2 id="download-title" data-i18n="dl.title">Get Remote Display.</h2>
+          <p data-i18n="dl.lead">Free and open source, under the MIT license. Version 0.1.0.</p>
+        </header>
+        <div class="dl-grid">
+          <div class="dl-card rv">
+            <div class="dl-head">
+              <h3 data-i18n="dl.mac.t">Remote Display for Mac</h3>
+              <p class="muted" data-i18n="dl.mac.req">A menu bar app for macOS 15 Sequoia or later, on Apple silicon or Intel.</p>
+            </div>
+            <a class="btn btn-primary btn-block" id="dmg-link" href="https://github.com/ardasnturk/remote-display/releases/latest">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="i-apple"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></svg>
+              <span data-i18n="dl.mac.btn">Download for Mac</span>
+            </a>
+            <p class="dl-meta muted" aria-live="polite"><span data-i18n="dl.mac.meta">A notarized DMG from GitHub Releases.</span> <span id="dmg-version"></span></p>
+            <div class="dl-label-row">
+              <p class="dl-label" data-i18n="dl.brew">Or with Homebrew:</p>
+              <button type="button" class="copy-btn" data-copy="brew-cmd" data-i18n="copy">Copy</button>
+            </div>
+            <div class="code-block"><pre><code id="brew-cmd">brew tap ardasnturk/remote-display https://github.com/ardasnturk/remote-display
+brew install --cask remote-display</code></pre></div>
+          </div>
+          <div class="dl-card rv">
+            <div class="dl-head">
+              <h3 data-i18n="dl.ios.t">Remote Display for iPhone and iPad</h3>
+              <p class="muted" data-i18n="dl.ios.req">iOS 18 or iPadOS 18 or later.</p>
+            </div>
+            <!-- TODO: TestFlight link -->
+            <a class="btn btn-ghost btn-block" href="https://testflight.apple.com/join/REMOTE_DISPLAY" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="i-line"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>
+              <span data-i18n="dl.ios.btn">Get on TestFlight</span>
+            </a>
+            <p class="dl-meta muted" data-i18n="dl.ios.meta">In beta on TestFlight. Install Apple's TestFlight app first, then open the link on your iPhone or iPad.</p>
+            <ul class="req-list">
+              <li data-i18n="dl.req1">Your Mac and your device on the same network, or both on Tailscale</li>
+              <li data-i18n="dl.req2">Screen Recording and Accessibility allowed on the Mac</li>
+              <li data-i18n="dl.req3">Optional: a hardware keyboard, trackpad or mouse</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap wrap-narrow">
+        <header class="section-head rv">
+          <p class="kicker" data-i18n="faq.kicker">FAQ</p>
+          <h2 id="faq-title" data-i18n="faq.title">Questions and answers</h2>
+        </header>
+        <div class="faq rv">
+          <details>
+            <summary data-i18n="faq.q1">Does it need the internet?</summary>
+            <p data-i18n="faq.a1">No. Your Mac and your device connect directly over your local network, with no server in between. You need the internet only to download the apps, or to reach your Mac over Tailscale when you're away.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q2">Why does the Mac app need Screen Recording?</summary>
+            <p data-i18n="faq.a2">macOS asks for it before any app can see the screen, and Remote Display has to see a window to send it to your device. The picture goes only to devices you paired. The second permission, Accessibility, lets your taps and keys reach the Mac.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q3">Can I use it away from home?</summary>
+            <p data-i18n="faq.a3">Yes, with Tailscale. Put your Mac and your iPhone or iPad on the same Tailscale network and connect as you would at home. The connection is end-to-end encrypted either way.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q4">Is it free?</summary>
+            <p data-i18n="faq.a4">Yes. Both apps are free and open source under the MIT license. There is no account, no subscription and nothing to buy.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q5">What about audio?</summary>
+            <p data-i18n="faq.a5">Not yet. Version 0.1 sends the picture only. Audio is next on the list, along with HEVC.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q6">How is it different from Screen Sharing?</summary>
+            <p data-i18n="faq.a6">Screen Sharing shows the whole desktop, shrunk to fit your device. Remote Display sends one window at a time and can resize it to your device's shape, so text stays readable and buttons stay big enough to tap. It also adds touch gestures, the edit bar and iPad multitasking.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q7">Do I need Remote Code?</summary>
+            <p data-i18n="faq.a7">No. Remote Display works on its own. If you use Remote Code, you can also add it there as a Display tab.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand" href="#top" aria-label="Remote Display">
+          <img src="assets/favicon.png" width="28" height="28" alt="">
+          <span>Remote Display</span>
+        </a>
+        <nav class="footer-links" aria-label="Footer" data-i18n-attr="aria-label:footer.label">
+          <a id="source-link" href="https://github.com/ardasnturk/remote-display" rel="noopener">GitHub</a>
+          <a id="releases-link" href="https://github.com/ardasnturk/remote-display/releases" data-i18n="footer.releases">Releases</a>
+          <a id="issues-link" href="https://github.com/ardasnturk/remote-display/issues" data-i18n="footer.issues">Issues</a>
+        </nav>
+      </div>
+      <p class="notice" data-i18n="footer.license">Remote Display is free and open source under the MIT license.</p>
+      <p class="small muted" data-i18n="footer.tm">Remote Display is an independent project. Mac, iPhone, iPad and TestFlight are trademarks of Apple Inc. Tailscale is a trademark of its owner.</p>
+      <p class="small muted">© 2026 Arda Şentürk · <span data-i18n="footer.notrack">This site uses no cookies and no analytics.</span></p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

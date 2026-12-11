@@ -1,0 +1,180 @@
+#if os(iOS)
+import AVFoundation
+import Observation
+import UIKit
+import RemoteDisplayKit
+
+/// Shows coded video as it arrives: no buffering, every frame displayed at once.
+final class VideoRenderer: @unchecked Sendable {
+    let layer = AVSampleBufferDisplayLayer()
+    private let renderer: AVSampleBufferVideoRenderer
+    private let queue = DispatchQueue(label: "remotedisplay.render", qos: .userInteractive)
+    private var format: CMVideoFormatDescription?
+    private var lastKeyframeRequest = Date.distantPast
+    var needsKeyframe: (@Sendable () -> Void)?
+    var firstFrame: (@Sendable () -> Void)?
+    private var shownFirstFrame = false
+
+    init() {
+        layer.videoGravity = .resizeAspect
+        layer.backgroundColor = UIColor.black.cgColor
+        renderer = layer.sampleBufferRenderer
+    }
+
+    func enqueue(_ packet: VideoPacket) {
+        queue.async { [self] in
+            if !packet.parameterSets.isEmpty {
+                format = VideoFormat.formatDescription(codec: packet.codec, parameterSets: packet.parameterSets)
+            }
+            guard let format else {
+                askForKeyframe()
+                return
+            }
+            if renderer.status == .failed {
+                renderer.flush()
+                askForKeyframe()
+                if !packet.isKeyframe { return }
+            }
+            guard let sample = VideoFormat.sampleBuffer(packet, format: format) else { return }
+            renderer.enqueue(sample)
+            if !shownFirstFrame {
+                shownFirstFrame = true
+                firstFrame?()
+            }
+        }
+    }
+
+    private func askForKeyframe() {
+        guard Date().timeIntervalSince(lastKeyframeRequest) > 0.5 else { return }
+        lastKeyframeRequest = Date()
+        needsKeyframe?()
+    }
+
+    func reset() {
+        queue.async { [self] in
+            format = nil
+            shownFirstFrame = false
+            renderer.flush(removingDisplayedImage: true, completionHandler: nil)
+        }
+    }
+}
+
+/// One Mac window or display shown on this device.
+@MainActor @Observable
+public final class StreamController {
+    public enum State: Equatable {
+        case opening
+        case live
+        case ended(String)
+    }
+
+    public let target: StreamTarget
+    public private(set) var state: State = .opening
+    public private(set) var info: StreamInfo?
+    public private(set) var showsPicture = false
+    let renderer = VideoRenderer()
+    private weak var model: DisplayModel?
+    private var viewSize = CGSize.zero
+    private var scale = 2.0
+    private var resizeTask: Task<Void, Never>?
+    private var opened = false
+
+    public init(target: StreamTarget, model: DisplayModel) {
+        self.target = target
+        self.model = model
+        renderer.needsKeyframe = { [weak self] in
+            Task { @MainActor in
+                guard let self, let id = self.info?.streamId else { return }
+                self.model?.send(.requestKeyframe(streamId: id))
+            }
+        }
+        renderer.firstFrame = { [weak self] in
+            Task { @MainActor in self?.showsPicture = true }
+        }
+    }
+
+    var streamId: UInt32? { info?.streamId }
+
+    /// The Mac window behind the stream, from the model's list.
+    public var window: MacWindow? {
+        guard case .window(let id) = target else { return nil }
+        return model?.windows.first { $0.id == id }
+    }
+
+    public var title: String {
+        if let window { return window.displayTitle }
+        if case .display(let id) = target { return model?.displays.first { $0.id == id }?.name ?? L("Display") }
+        return info?.title ?? ""
+    }
+
+    func viewSizeChanged(_ size: CGSize, scale: Double) {
+        guard size.width > 10, size.height > 10 else { return }
+        let changed = abs(size.width - viewSize.width) > 1 || abs(size.height - viewSize.height) > 1
+        viewSize = size
+        self.scale = scale
+        if !opened {
+            opened = true
+            Task { await open() }
+        } else if changed, let id = streamId {
+            resizeTask?.cancel()
+            resizeTask = Task {
+                try? await Task.sleep(for: .milliseconds(250))
+                guard !Task.isCancelled else { return }
+                model?.send(.updateStream(StreamUpdate(streamId: id, viewWidth: viewSize.width, viewHeight: viewSize.height, scale: self.scale)))
+            }
+        }
+    }
+
+    public func open() async {
+        guard let model else { return }
+        state = .opening
+        showsPicture = false
+        renderer.reset()
+        let preferences = model.preferences
+        let request = StreamRequest(
+            target: target, viewWidth: viewSize.width, viewHeight: viewSize.height, scale: scale,
+            fit: preferences.fitWindows && { if case .window = target { true } else { false } }(),
+            fps: preferences.fps, quality: preferences.quality
+        )
+        do {
+            guard case .streamStarted(let info) = try await model.request(.openStream(request)) else { return }
+            self.info = info
+            let renderer = self.renderer
+            model.onVideo(info.streamId) { renderer.enqueue($0) }
+            model.streams.add(self, id: info.streamId)
+            state = .live
+        } catch {
+            state = .ended(DisplayModel.message(error))
+        }
+    }
+
+    public func close() {
+        guard let id = streamId else { return }
+        model?.onVideo(id, nil)
+        model?.streams.remove(id)
+        model?.send(.closeStream(streamId: id))
+        info = nil
+        opened = false
+    }
+
+    func ended(_ ended: StreamEnded) {
+        info = nil
+        state = .ended(ended.reason == .windowClosed ? L("The window was closed on the Mac.") : (ended.message ?? L("The stream ended.")))
+    }
+
+    func updated(_ info: StreamInfo) {
+        self.info = info
+    }
+
+    func connectionLost() {
+        info = nil
+        opened = false
+        state = .ended(L("The connection to the Mac was lost."))
+    }
+
+    func applyPreferences() {
+        guard let id = streamId, let preferences = model?.preferences else { return }
+        model?.send(.updateStream(StreamUpdate(streamId: id, fps: preferences.fps, quality: preferences.quality)))
+    }
+}
+#endif

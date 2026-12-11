@@ -1,0 +1,71 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSLocalNetworkUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display nimmt im lokalen Netzwerk Verbindungen von deinem gekoppelten iPhone und iPad an."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display accepts connections from your paired iPhone and iPad on the local network."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display acepta conexiones de tu iPhone y iPad enlazados en la red local."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display accepte les connexions de votre iPhone et iPad jumelés sur le réseau local."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display accetta le connessioni da iPhone e iPad abbinati sulla rete locale."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Displayは、ローカルネットワーク上のペアリング済みのiPhoneとiPadからの接続を受け付けます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display는 로컬 네트워크에서 페어링된 iPhone 및 iPad의 연결을 허용합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Remote Display aceita conexões do seu iPhone e iPad emparelhados na rede local."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display, yerel ağdaki eşleştirilmiş iPhone ve iPad'inizden gelen bağlantıları kabul eder."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display 接受来自本地网络上已配对的 iPhone 和 iPad 的连接。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

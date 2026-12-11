@@ -1,0 +1,100 @@
+# XcodeGen specification — the source of truth for RemoteDisplay.xcodeproj.
+# Regenerate with `xcodegen generate`.
+name: RemoteDisplay
+options:
+  bundleIdPrefix: com.ardasenturk
+  developmentLanguage: en
+  deploymentTarget:
+    iOS: "18.0"
+    macOS: "15.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    DEVELOPMENT_TEAM: 5JMD3VSD7N
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+
+packages:
+  RemoteDisplay:
+    path: .
+
+targets:
+  RemoteDisplayMac:
+    type: application
+    platform: macOS
+    sources:
+      - path: RemoteDisplayMac
+    dependencies:
+      - package: RemoteDisplay
+        product: RemoteDisplayKit
+      - package: RemoteDisplay
+        product: RemoteDisplayHost
+    settings:
+      base:
+        PRODUCT_NAME: "Remote Display"
+        PRODUCT_BUNDLE_IDENTIFIER: com.ardasenturk.RemoteDisplay.Mac
+        INFOPLIST_FILE: RemoteDisplayMac/Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: RemoteDisplayMac/Resources/RemoteDisplayMac.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        COMBINE_HIDPI_IMAGES: YES
+      configs:
+        Release:
+          CODE_SIGN_IDENTITY: "Developer ID Application"
+          CODE_SIGN_STYLE: Manual
+          OTHER_CODE_SIGN_FLAGS: --timestamp
+
+  RemoteDisplayiOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: RemoteDisplayiOS
+    dependencies:
+      - package: RemoteDisplay
+        product: RemoteDisplayKit
+      - package: RemoteDisplay
+        product: RemoteDisplayClient
+    settings:
+      base:
+        PRODUCT_NAME: RemoteDisplay
+        PRODUCT_BUNDLE_IDENTIFIER: com.ardasenturk.RemoteDisplay
+        INFOPLIST_FILE: RemoteDisplayiOS/Resources/Info.plist
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+schemes:
+  RemoteDisplayMac:
+    build:
+      targets:
+        RemoteDisplayMac: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+  RemoteDisplayiOS:
+    build:
+      targets:
+        RemoteDisplayiOS: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - package: RemoteDisplay/RemoteDisplayKitTests
+    archive:
+      config: Release
