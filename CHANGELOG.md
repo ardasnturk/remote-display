@@ -3,6 +3,14 @@
 All notable changes to Remote Display are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.3] — 2026-12-11
+
+### Added
+- When Accessibility is on in System Settings but macOS still doesn't trust Remote Display, which happens when the switch belongs to an older copy, the setup guide and the menu explain how to remove it and turn it on again, with a button that opens the right settings.
+
+### Fixed
+- The note about restarting after Screen Recording is no longer cut short in the menu, and it shows only while Screen Recording is off.
+
 ## [0.1.2] — 2026-12-11
 
 ### Added

@@ -178,9 +178,13 @@ struct PermissionsBox: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Remote Display needs two permissions").font(.subheadline.bold())
             row("Screen Recording", detail: "To show your windows", granted: host.screenRecording) { host.requestScreenRecording() }
-            row("Accessibility", detail: "To click and type", granted: host.accessibility) { host.requestAccessibility() }
-            Text("After turning Screen Recording on, quit and reopen Remote Display.")
-                .font(.caption).foregroundStyle(.secondary)
+            row("Accessibility", detail: "To click and type", granted: host.accessibility) { Onboarding.askForAccessibility(host) }
+            AccessibilityHint(host: host, compact: true)
+            if !host.screenRecording {
+                Text("After turning Screen Recording on, quit and reopen Remote Display.")
+                    .font(.caption).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .padding(10)
         .background(Color.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))

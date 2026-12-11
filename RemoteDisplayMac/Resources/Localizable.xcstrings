@@ -591,6 +591,65 @@
         }
       }
     },
+    "Already on in System Settings? macOS may still be keeping it for an older copy of Remote Display. Select Remote Display there, remove it with −, then turn it on again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schon in den Systemeinstellungen aktiviert? macOS ordnet die Freigabe womöglich noch einer älteren Kopie von Remote Display zu. Wähle Remote Display dort aus, entferne es mit − und aktiviere es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Ya está activado en Ajustes del Sistema? Puede que macOS lo siga guardando para una copia anterior de Remote Display. Selecciona Remote Display allí, elimínalo con − y vuelve a activarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déjà activé dans Réglages Système ? macOS l’associe peut-être encore à une ancienne copie de Remote Display. Sélectionnez Remote Display dans la liste, supprimez-le avec −, puis réactivez-le."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È già attivo in Impostazioni di Sistema? macOS potrebbe tenerlo ancora per una copia precedente di Remote Display. Seleziona Remote Display nell’elenco, rimuovilo con − e poi riattivalo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システム設定ですでにオンになっていますか？macOSが以前のRemote Displayに対する許可のままにしている可能性があります。リストでRemote Displayを選択し、−で削除してから、もう一度オンにしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시스템 설정에서 이미 켜져 있습니까? macOS가 이전 Remote Display 사본에 대한 권한으로 유지하고 있을 수 있습니다. 목록에서 Remote Display를 선택하고 −로 제거한 다음 다시 켜십시오."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já está ativado nos Ajustes do Sistema? O macOS pode ainda estar associando a permissão a uma cópia anterior do Remote Display. Selecione o Remote Display na lista, remova-o com − e ative-o novamente."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem Ayarları'nda zaten açık mı? macOS izni hâlâ Remote Display'in eski bir kopyası için tutuyor olabilir. Oradaki listede Remote Display'i seçin, − ile kaldırın ve yeniden açın."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已在“系统设置”中打开？macOS 可能仍将该权限保留给旧版 Remote Display。请在列表中选择 Remote Display，用 − 移除，然后重新打开。"
+          }
+        }
+      }
+    },
     "Back": {
       "extractionState": "manual",
       "localizations": {
@@ -1531,6 +1590,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "单个窗口或整个屏幕"
+          }
+        }
+      }
+    },
+    "Open Accessibility Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedienungshilfen-Einstellungen öffnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir ajustes de Accesibilidad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir les réglages d’Accessibilité"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri le impostazioni di Accessibilità"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アクセシビリティ設定を開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "손쉬운 사용 설정 열기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Ajustes de Acessibilidade"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişilebilirlik Ayarlarını Aç"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开辅助功能设置"
           }
         }
       }

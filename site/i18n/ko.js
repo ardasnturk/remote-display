@@ -109,7 +109,7 @@ window.PH_STRINGS["ko"] = {
   "rc.p3.d": "Remote Display는 단독으로 작동합니다. Remote Code가 없어도 사용할 수 있습니다.",
   "rc.more": "Remote Code 살펴보기",
   "dl.title": "Remote Display 받기.",
-  "dl.lead": "MIT 라이선스의 무료 오픈 소스입니다. 버전 0.1.2.",
+  "dl.lead": "MIT 라이선스의 무료 오픈 소스입니다. 버전 0.1.3.",
   "dl.mac.t": "Mac용 Remote Display",
   "dl.mac.req": "macOS 15 Sequoia 이상용 메뉴 막대 앱으로, Apple 실리콘과 Intel에서 모두 작동합니다.",
   "dl.mac.btn": "Mac용 다운로드",

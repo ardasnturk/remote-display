@@ -109,7 +109,7 @@ window.PH_STRINGS["pt-BR"] = {
   "rc.p3.d": "O Remote Display funciona sozinho. Você não precisa do Remote Code para usá-lo.",
   "rc.more": "Conheça o Remote Code",
   "dl.title": "Baixe o Remote Display.",
-  "dl.lead": "Gratuito e de código aberto, sob a licença MIT. Versão 0.1.2.",
+  "dl.lead": "Gratuito e de código aberto, sob a licença MIT. Versão 0.1.3.",
   "dl.mac.t": "Remote Display para Mac",
   "dl.mac.req": "Um app de barra de menus para macOS 15 Sequoia ou posterior, em Apple Silicon ou Intel.",
   "dl.mac.btn": "Baixar para Mac",

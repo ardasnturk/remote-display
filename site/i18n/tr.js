@@ -109,7 +109,7 @@ window.PH_STRINGS["tr"] = {
   "rc.p3.d": "Remote Display tek başına çalışır. Kullanmak için Remote Code'a ihtiyacınız yok.",
   "rc.more": "Remote Code'u keşfedin",
   "dl.title": "Remote Display'i edinin.",
-  "dl.lead": "MIT lisansıyla ücretsiz ve açık kaynak. Sürüm 0.1.2.",
+  "dl.lead": "MIT lisansıyla ücretsiz ve açık kaynak. Sürüm 0.1.3.",
   "dl.mac.t": "Mac için Remote Display",
   "dl.mac.req": "macOS 15 Sequoia ve sonrası için bir menü çubuğu uygulaması. Apple çipli ve Intel Mac'lerde çalışır.",
   "dl.mac.btn": "Mac için indir",

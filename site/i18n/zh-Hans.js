@@ -109,7 +109,7 @@ window.PH_STRINGS["zh-Hans"] = {
   "rc.p3.d": "Remote Display 可以单独使用，不需要 Remote Code。",
   "rc.more": "了解 Remote Code",
   "dl.title": "获取 Remote Display。",
-  "dl.lead": "免费且开源，采用 MIT 许可证。版本 0.1.2。",
+  "dl.lead": "免费且开源，采用 MIT 许可证。版本 0.1.3。",
   "dl.mac.t": "Remote Display Mac 版",
   "dl.mac.req": "菜单栏 App，适用于 macOS 15 Sequoia 或更高版本，支持 Apple 芯片和 Intel 处理器。",
   "dl.mac.btn": "下载 Mac 版",

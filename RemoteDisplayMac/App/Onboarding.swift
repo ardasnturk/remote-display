@@ -10,6 +10,7 @@ import RemoteDisplayKit
 enum Onboarding {
     static let doneKey = "remoteDisplay.onboarding.done"
     static let pageKey = "remoteDisplay.onboarding.page"
+    static let accessibilityAskedKey = "remoteDisplay.accessibility.askedAt"
     static let testFlight = URL(string: "https://testflight.apple.com/join/F4h9AK37")!
 
     /// Shown at launch until finished, unless this Mac was already set up before the guide existed.
@@ -24,6 +25,71 @@ enum Onboarding {
             return false
         }
         return true
+    }
+
+    /// Asks macOS for Accessibility and remembers when, so a grant that never arrives can be explained.
+    @MainActor static func askForAccessibility(_ host: DisplayHost) {
+        UserDefaults.standard.set(Date.now.timeIntervalSince1970, forKey: accessibilityAskedKey)
+        host.requestAccessibility()
+    }
+}
+
+/// macOS keeps the Accessibility switch for a signature, so after a reinstall or a copy signed
+/// another way the switch can be on in System Settings while Remote Display still isn't trusted.
+/// Shown a few seconds after asking, and again after a relaunch, until it is granted.
+struct AccessibilityHint: View {
+    let host: DisplayHost
+    var compact = false
+    @AppStorage(Onboarding.accessibilityAskedKey) private var askedAt: Double = 0
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 2)) { context in
+            if isStuck(at: context.date) {
+                if compact { compactHint } else { fullHint }
+            }
+        }
+    }
+
+    private func isStuck(at date: Date) -> Bool {
+        if host.accessibility { return false }
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--accessibility-hint") { return true }
+        #endif
+        return askedAt > 0 && date.timeIntervalSince1970 - askedAt > 6
+    }
+
+    private var message: Text {
+        Text("Already on in System Settings? macOS may still be keeping it for an older copy of Remote Display. Select Remote Display there, remove it with −, then turn it on again.")
+    }
+
+    private var fullHint: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .font(.title3)
+                .foregroundStyle(.orange)
+            VStack(alignment: .leading, spacing: 8) {
+                message
+                    .font(.callout)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button("Open Accessibility Settings") { Permissions.openSettings("Privacy_Accessibility") }
+                    .controlSize(.small)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(12)
+        .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 12))
+        .transition(.opacity)
+    }
+
+    private var compactHint: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            message
+                .font(.caption)
+                .fixedSize(horizontal: false, vertical: true)
+            Button("Open Accessibility Settings") { Permissions.openSettings("Privacy_Accessibility") }
+                .buttonStyle(.link)
+                .font(.caption)
+        }
     }
 }
 
@@ -187,7 +253,7 @@ private struct PermissionsPage: View {
     @State private var askedForScreenRecording = false
 
     var body: some View {
-        VStack(spacing: 22) {
+        VStack(spacing: 18) {
             PageTitle(title: "Two permissions", detail: "macOS asks you to allow these once. Remote Display uses them only while a device is showing your Mac.")
             if let host = model.host {
                 VStack(spacing: 12) {
@@ -204,10 +270,12 @@ private struct PermissionsPage: View {
                         detail: "So your taps and keys can click and type on the Mac, and windows can be resized to fit.",
                         granted: host.accessibility
                     ) {
-                        host.requestAccessibility()
+                        Onboarding.askForAccessibility(host)
                     }
                 }
                 .frame(maxWidth: 540)
+                AccessibilityHint(host: host)
+                    .frame(maxWidth: 540)
                 if !host.screenRecording {
                     VStack(spacing: 8) {
                         Text("macOS turns Screen Recording on after Remote Display restarts. Once you've switched it on in System Settings, restart here.")
@@ -227,7 +295,8 @@ private struct PermissionsPage: View {
                 }
             }
         }
-        .padding(36)
+        .padding(.horizontal, 36)
+        .padding(.vertical, 20)
     }
 }
 
