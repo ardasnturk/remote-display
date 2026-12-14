@@ -8,10 +8,13 @@
 
 /* Begin PBXBuildFile section */
 		033D48150BEAC2F2DC7150A8 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DA9FDEABF0A14E6C49CC6C75 /* PrivacyInfo.xcprivacy */; };
+		04A75532FFF779A34A3B14D7 /* StreamWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BD01C311656C5786FB7737D /* StreamWindow.swift */; };
+		0F2056D1A58EE66397690E54 /* MacStreamView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FB491633CE7EB837C60CC24 /* MacStreamView.swift */; };
 		1985A3F3940707480D69B3A1 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 216A57A5C93229BA977A27F9 /* Localizable.xcstrings */; };
 		1C1C76DC9C1F1E027C420A9C /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 67FD5BC14A3ED2BDA2B68D40 /* InfoPlist.xcstrings */; };
 		2EB62A94A5F81991C15DB3EF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9449288A480DC8DB47300A70 /* Assets.xcassets */; };
 		3F8552EDC05D9628539A3955 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 68DE28A8E80797F8A59F289F /* Assets.xcassets */; };
+		43E9DD54D1C7891ABD086BD0 /* RemoteDisplayClient in Frameworks */ = {isa = PBXBuildFile; productRef = E6D93BE637C1D311179373F1 /* RemoteDisplayClient */; };
 		4F3EF955F88C29A0E0ECB750 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8A1DE7CE86630E185F4F8655 /* InfoPlist.xcstrings */; };
 		54D430A2BA6DBF290BE20CE0 /* RemoteDisplayKit in Frameworks */ = {isa = PBXBuildFile; productRef = A0020A894C9711CE41C37518 /* RemoteDisplayKit */; };
 		6067A7D7976B71CDA4BDEA2D /* Onboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61DDEFD8FC3DDFD9774B79C2 /* Onboarding.swift */; };
@@ -37,6 +40,7 @@
 		2E2AB2535C6091081250FF52 /* RemoteDisplayApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteDisplayApp.swift; sourceTree = "<group>"; };
 		323058B478C8B2D9F24BEE58 /* RemoteDisplayMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RemoteDisplayMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4228CE6B513D06741CCE02B8 /* RemoteDisplayMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = RemoteDisplayMac.entitlements; sourceTree = "<group>"; };
+		5BD01C311656C5786FB7737D /* StreamWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamWindow.swift; sourceTree = "<group>"; };
 		61DDEFD8FC3DDFD9774B79C2 /* Onboarding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Onboarding.swift; sourceTree = "<group>"; };
 		64329C01F5C9EDE5F654BE35 /* UpdateCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateCore.swift; sourceTree = "<group>"; };
 		67FD5BC14A3ED2BDA2B68D40 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
@@ -44,6 +48,7 @@
 		69B1E7D5F30DB7EF316E6039 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		744B6C2403A03CD143B028B5 /* Onboarding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Onboarding.swift; sourceTree = "<group>"; };
 		8A1DE7CE86630E185F4F8655 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		8FB491633CE7EB837C60CC24 /* MacStreamView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacStreamView.swift; sourceTree = "<group>"; };
 		9449288A480DC8DB47300A70 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A4F996A2F65B482A232C8098 /* RemoteDisplayApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteDisplayApp.swift; sourceTree = "<group>"; };
 		BE2EC695521FFC056A2BFBC4 /* RemoteDisplayiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RemoteDisplayiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -68,6 +73,7 @@
 			files = (
 				54D430A2BA6DBF290BE20CE0 /* RemoteDisplayKit in Frameworks */,
 				ED789A9CCB60D0A5709A5995 /* RemoteDisplayHost in Frameworks */,
+				43E9DD54D1C7891ABD086BD0 /* RemoteDisplayClient in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -90,6 +96,15 @@
 				0D62D96B715C91F959A43958 /* remote-display */,
 			);
 			name = Packages;
+			sourceTree = "<group>";
+		};
+		325B912320BACA2BD4063FD4 /* Viewer */ = {
+			isa = PBXGroup;
+			children = (
+				8FB491633CE7EB837C60CC24 /* MacStreamView.swift */,
+				5BD01C311656C5786FB7737D /* StreamWindow.swift */,
+			);
+			path = Viewer;
 			sourceTree = "<group>";
 		};
 		551D26BBD361C9AB46A6AF18 /* Resources */ = {
@@ -169,6 +184,7 @@
 				996E68A34728820FCF466B59 /* App */,
 				6BBD6FB163FFEEE0E4FF87DB /* Resources */,
 				01D8525A388FEED966E54468 /* Update */,
+				325B912320BACA2BD4063FD4 /* Viewer */,
 			);
 			path = RemoteDisplayMac;
 			sourceTree = "<group>";
@@ -213,6 +229,7 @@
 			packageProductDependencies = (
 				A0020A894C9711CE41C37518 /* RemoteDisplayKit */,
 				EEBE5E325D45404C71289F2F /* RemoteDisplayHost */,
+				E6D93BE637C1D311179373F1 /* RemoteDisplayClient */,
 			);
 			productName = RemoteDisplayMac;
 			productReference = 323058B478C8B2D9F24BEE58 /* RemoteDisplayMac.app */;
@@ -308,8 +325,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				B80696B52C1DDE1D6B97FB3E /* AppUpdater.swift in Sources */,
+				0F2056D1A58EE66397690E54 /* MacStreamView.swift in Sources */,
 				7834226D64820140C67EF938 /* Onboarding.swift in Sources */,
 				78A6937F7E97158104443B6A /* RemoteDisplayApp.swift in Sources */,
+				04A75532FFF779A34A3B14D7 /* StreamWindow.swift in Sources */,
 				FADB390B9D6584C0BE3F8DC3 /* UpdateCore.swift in Sources */,
 				95217C4B0D63D5EF641C547C /* UpdateInstaller.swift in Sources */,
 			);
@@ -583,6 +602,10 @@
 		A0020A894C9711CE41C37518 /* RemoteDisplayKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = RemoteDisplayKit;
+		};
+		E6D93BE637C1D311179373F1 /* RemoteDisplayClient */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RemoteDisplayClient;
 		};
 		EE4F6FB7BBA9B7E92EC24F64 /* RemoteDisplayKit */ = {
 			isa = XCSwiftPackageProductDependency;
