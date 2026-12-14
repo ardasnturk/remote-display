@@ -32,6 +32,8 @@ struct StreamWindow: View {
         case .live:
             if !controller.showsPicture { ProgressView().controlSize(.large).tint(.white) }
         case .ended(let message):
+            // The last picture stays behind the message, dimmed so it doesn't look live.
+            Color.black.opacity(0.6)
             VStack(spacing: 14) {
                 Text(message)
                     .foregroundStyle(.white)

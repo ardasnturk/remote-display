@@ -27,6 +27,7 @@
 		D0E048332F12EDE133340C8B /* RemoteDisplayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4F996A2F65B482A232C8098 /* RemoteDisplayApp.swift */; };
 		D167A51DC4D98DE95467D0C4 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 03EDE2633CC7556B9F5B0283 /* PrivacyInfo.xcprivacy */; };
 		D66CDC5B66E78C1D43312F03 /* RemoteDisplayClient in Frameworks */ = {isa = PBXBuildFile; productRef = FC6AE7F55BC4775B3AAB2511 /* RemoteDisplayClient */; };
+		D8BDFC0FE18584DF76F66360 /* ViewerWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9359168B5F9C973191B2161E /* ViewerWindow.swift */; };
 		ED789A9CCB60D0A5709A5995 /* RemoteDisplayHost in Frameworks */ = {isa = PBXBuildFile; productRef = EEBE5E325D45404C71289F2F /* RemoteDisplayHost */; };
 		FADB390B9D6584C0BE3F8DC3 /* UpdateCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64329C01F5C9EDE5F654BE35 /* UpdateCore.swift */; };
 /* End PBXBuildFile section */
@@ -49,6 +50,7 @@
 		744B6C2403A03CD143B028B5 /* Onboarding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Onboarding.swift; sourceTree = "<group>"; };
 		8A1DE7CE86630E185F4F8655 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		8FB491633CE7EB837C60CC24 /* MacStreamView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacStreamView.swift; sourceTree = "<group>"; };
+		9359168B5F9C973191B2161E /* ViewerWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerWindow.swift; sourceTree = "<group>"; };
 		9449288A480DC8DB47300A70 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A4F996A2F65B482A232C8098 /* RemoteDisplayApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteDisplayApp.swift; sourceTree = "<group>"; };
 		BE2EC695521FFC056A2BFBC4 /* RemoteDisplayiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RemoteDisplayiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -103,6 +105,7 @@
 			children = (
 				8FB491633CE7EB837C60CC24 /* MacStreamView.swift */,
 				5BD01C311656C5786FB7737D /* StreamWindow.swift */,
+				9359168B5F9C973191B2161E /* ViewerWindow.swift */,
 			);
 			path = Viewer;
 			sourceTree = "<group>";
@@ -331,6 +334,7 @@
 				04A75532FFF779A34A3B14D7 /* StreamWindow.swift in Sources */,
 				FADB390B9D6584C0BE3F8DC3 /* UpdateCore.swift in Sources */,
 				95217C4B0D63D5EF641C547C /* UpdateInstaller.swift in Sources */,
+				D8BDFC0FE18584DF76F66360 /* ViewerWindow.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

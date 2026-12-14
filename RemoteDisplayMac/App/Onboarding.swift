@@ -96,6 +96,7 @@ struct AccessibilityHint: View {
 struct OnboardingWindow: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismissWindow) private var dismissWindow
+    @Environment(\.openWindow) private var openWindow
     @AppStorage(Onboarding.pageKey) private var page = 0
     @AppStorage(Onboarding.doneKey) private var done = false
     @State private var forward = true
@@ -135,6 +136,10 @@ struct OnboardingWindow: View {
             if page > 0 {
                 Button("Back") { go(page - 1) }
                     .controlSize(.large)
+            } else {
+                // A Mac that only uses another Mac needs no permissions and no pairing code.
+                Button("Only Connect to Another Mac") { connectOnly() }
+                    .buttonStyle(.link)
             }
             Spacer()
             Button {
@@ -175,6 +180,12 @@ struct OnboardingWindow: View {
     private func go(_ next: Int) {
         forward = next > page
         withAnimation(.smooth(duration: 0.35)) { page = min(max(next, 0), pageCount - 1) }
+    }
+
+    private func connectOnly() {
+        finish()
+        openWindow(id: "viewer")
+        NSApp.activate()
     }
 
     private func finish() {

@@ -3,6 +3,7 @@ import CoreImage.CIFilterBuiltins
 import ServiceManagement
 import SwiftUI
 import RemoteDisplayHost
+import RemoteDisplayClient
 import RemoteDisplayKit
 
 @main
@@ -23,6 +24,26 @@ struct RemoteDisplayApp: App {
         .windowResizability(.contentSize)
         .defaultLaunchBehavior(.suppressed)
 
+        Window("Connect to a Mac", id: "viewer") {
+            ViewerWindow()
+                .environment(model)
+                .environment(model.viewer)
+                .onOpenURL { model.open($0) }
+        }
+        .handlesExternalEvents(matching: [PairingPayload.host])
+        .defaultLaunchBehavior(.suppressed)
+
+        WindowGroup("Remote Display", id: "stream", for: StreamTarget.self) { $target in
+            if let target {
+                StreamWindow(target: target)
+                    .environment(model.viewer)
+                    .onAppear { model.dock.opened() }
+                    .onDisappear { model.dock.closed() }
+            }
+        }
+        .handlesExternalEvents(matching: [])
+        .defaultSize(width: 1100, height: 720)
+
         Window("Welcome to Remote Display", id: "welcome") {
             OnboardingWindow().environment(model)
         }
@@ -37,12 +58,23 @@ final class AppModel {
     let host: DisplayHost?
     let startError: String?
     let updater = AppUpdater()
+    /// This Mac using another Mac.
+    let viewer: DisplayModel
+    let dock = DockPresence { policy in
+        NSApp.setActivationPolicy(policy)
+        if policy == .regular { NSApp.activate() }
+    }
+    /// A pairing link opened from outside, waiting for the viewer's pair sheet.
+    var pendingLink: String?
+    /// `--allow-own-mac` lets this Mac pair with itself, to test the viewer on one Mac.
+    let allowsOwnMac = ProcessInfo.processInfo.arguments.contains("--allow-own-mac")
     private var hub: Hub?
     private var replacementWatch: ReplacementWatch?
     var launchesAtLogin = SMAppService.mainApp.status == .enabled
 
     init() {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.1.0"
+        viewer = DisplayModel(store: .macViewer, device: DisplayModel.defaultDevice(appVersion: version))
         do {
             let host = try DisplayHost(version: version)
             self.host = host
@@ -65,6 +97,12 @@ final class AppModel {
         if !host.screenRecording || !host.accessibility {
             NSApp.activate()
         }
+    }
+
+    /// A `remotedisplay://pair` link opened on this Mac.
+    func open(_ url: URL) {
+        guard url.scheme == PairingPayload.scheme else { return }
+        pendingLink = url.absoluteString
     }
 
     func setLaunchAtLogin(_ on: Bool) {
@@ -137,6 +175,14 @@ struct MenuPanel: View {
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 DevicesList(host: host)
+                Button {
+                    openWindow(id: "viewer")
+                    NSApp.activate()
+                } label: {
+                    Label("Connect to a Mac…", systemImage: "desktopcomputer")
+                        .frame(maxWidth: .infinity)
+                }
+                .controlSize(.large)
                 Button {
                     openWindow(id: "welcome")
                     NSApp.activate()
