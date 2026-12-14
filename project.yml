@@ -38,6 +38,8 @@ targets:
         product: RemoteDisplayKit
       - package: RemoteDisplay
         product: RemoteDisplayHost
+      - package: RemoteDisplay
+        product: RemoteDisplayClient
     settings:
       base:
         PRODUCT_NAME: "Remote Display"
