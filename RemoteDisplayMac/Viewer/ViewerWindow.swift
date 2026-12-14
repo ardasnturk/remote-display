@@ -85,7 +85,7 @@ struct ViewerWindow: View {
             ContentUnavailableView("Choose a Mac", systemImage: "desktopcomputer",
                                    description: Text("Pick a Mac on the left to see its windows."))
         case .connecting:
-            ProgressView("Connecting to \(model.mac?.name ?? "the Mac")…")
+            ProgressView("Connecting to \(model.mac?.name ?? "Mac")…")
         case .failed(let message):
             ContentUnavailableView {
                 Label("Can't Connect", systemImage: "exclamationmark.triangle")
@@ -104,7 +104,7 @@ struct ViewerWindow: View {
             VStack(alignment: .leading, spacing: 22) {
                 banners
                 if !filteredDisplays.isEmpty {
-                    section("Displays") {
+                    section(title: "Displays") {
                         ForEach(filteredDisplays) { display in
                             TargetCard(title: display.name, subtitle: nil, image: nil, systemImage: "display") {
                                 openWindow(id: "stream", value: StreamTarget.display(display.id))
@@ -112,7 +112,7 @@ struct ViewerWindow: View {
                         }
                     }
                 }
-                section("Windows") {
+                section(title: "Windows") {
                     ForEach(filteredWindows) { window in
                         TargetCard(title: window.displayTitle, subtitle: window.appName,
                                    image: model.thumbnails[window.id] ?? model.icon(window.bundleId), systemImage: "macwindow") {
@@ -122,28 +122,30 @@ struct ViewerWindow: View {
                     }
                 }
                 if filteredWindows.isEmpty, model.status?.screenRecording != false, !model.captureRefused {
-                    Text(search.isEmpty ? "No windows are open on this Mac." : "No windows match.")
-                        .foregroundStyle(.secondary)
+                    Group {
+                        if search.isEmpty { Text("No windows are open on this Mac.") } else { Text("No windows match.") }
+                    }
+                    .foregroundStyle(.secondary)
                 }
             }
             .padding(20)
         }
-        .searchable(text: $search, placement: .toolbar, prompt: "Search Windows")
+        .searchable(text: $search, placement: .toolbar, prompt: Text("Search Windows"))
         .navigationTitle(model.mac?.name ?? "")
     }
 
     @ViewBuilder private var banners: some View {
         if model.captureRefused {
-            Banner(text: "The other Mac isn't letting Remote Display see its screen. Quit Remote Display on that Mac and open it again.")
+            Banner(Text("The other Mac isn't letting Remote Display see its screen. Quit Remote Display on that Mac and open it again."))
         } else if model.status?.screenRecording == false {
-            Banner(text: "Screen Recording is off for Remote Display on the other Mac. Turn it on there in System Settings → Privacy & Security.")
+            Banner(Text("Screen Recording is off for Remote Display on the other Mac. Turn it on there in System Settings → Privacy & Security."))
         }
         if model.status?.accessibility == false {
-            Banner(text: "Accessibility is off for Remote Display on the other Mac, so clicks and typing won't reach it. Turn it on there in System Settings → Privacy & Security.")
+            Banner(Text("Accessibility is off for Remote Display on the other Mac, so clicks and typing won't reach it. Turn it on there in System Settings → Privacy & Security."))
         }
     }
 
-    private func section<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
+    private func section<Content: View>(title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title).font(.headline)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 190, maximum: 260), spacing: 14)], spacing: 14) {
@@ -236,10 +238,12 @@ private struct TargetCard: View {
 }
 
 private struct Banner: View {
-    let text: LocalizedStringKey
+    let text: Text
+
+    init(_ text: Text) { self.text = text }
 
     var body: some View {
-        Label(text, systemImage: "exclamationmark.triangle.fill")
+        Label { text } icon: { Image(systemName: "exclamationmark.triangle.fill") }
             .font(.callout)
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -267,7 +271,7 @@ struct PairMacSheet: View {
                 .textFieldStyle(.roundedBorder)
                 .font(.callout.monospaced())
             if let problem {
-                Text(message(problem)).foregroundStyle(.red).font(.callout)
+                message(problem).foregroundStyle(.red).font(.callout)
             }
             HStack {
                 Spacer()
@@ -300,11 +304,11 @@ struct PairMacSheet: View {
         }
     }
 
-    private func message(_ problem: PairingLink.Problem) -> LocalizedStringKey {
+    private func message(_ problem: PairingLink.Problem) -> Text {
         switch problem {
-        case .notALink: "That isn't a pairing link. On the other Mac, choose Pair iPhone or iPad… and click Copy Link."
-        case .expired: "This link has expired. Copy a new one on the other Mac."
-        case .ownMac: "That's this Mac's own link. Copy the link on the Mac you want to use."
+        case .notALink: Text("That isn't a pairing link. On the other Mac, choose Pair iPhone or iPad… and click Copy Link.")
+        case .expired: Text("This link has expired. Copy a new one on the other Mac.")
+        case .ownMac: Text("That's this Mac's own link. Copy the link on the Mac you want to use.")
         }
     }
 }

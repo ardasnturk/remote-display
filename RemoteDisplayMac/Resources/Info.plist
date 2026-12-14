@@ -40,7 +40,7 @@
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 Arda Şentürk</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Remote Display accepts connections from your paired iPhone and iPad on the local network.</string>
+	<string>Remote Display connects this Mac with your paired iPhone, iPad and other Macs on the local network.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_remotedisplay._tcp</string>

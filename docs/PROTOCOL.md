@@ -43,6 +43,7 @@ Message 1 carries a JSON `ClientHello`:
   device's static key.
 * `connect` needs a static key the Mac has saved.
 * The clocks may differ by at most 300 seconds.
+* `platform` is `iOS`, `iPadOS` or `macOS` (a Mac using another Mac).
 
 Message 2 carries a JSON `ServerHello`: `{ "protocolVersion", "accepted", "macName", "macId",
 "serverTime", "error"? }`. When `accepted` is false, `error` says why and the Mac closes
@@ -59,6 +60,8 @@ the connection.
 ```
 
 The token is valid until `exp` (five minutes) and works once.
+A Mac reads the same link pasted into its pair sheet or opened as a URL; it refuses
+a link whose key is its own.
 
 ## Messages
 

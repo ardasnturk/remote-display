@@ -62,6 +62,24 @@ It needs iOS or iPadOS 18 or newer.
 The code is valid for five minutes and works once. After pairing, the device
 finds the Mac by itself.
 
+## Use another Mac
+
+One Mac can show and control another Mac's windows, for example a MacBook using
+a Mac mini. Both run the same Remote Display app.
+
+1. On the Mac you want to use (the Mac mini), choose **Pair iPhone or iPad…**
+   and click **Copy Link**.
+2. On the Mac you sit at (the MacBook), choose **Connect to a Mac…**, then
+   **Pair a Mac…**, and paste the link. With Universal Clipboard the link is
+   already filled in.
+3. Pick a window or display. Each opens in a window of its own; resizing it
+   resizes the window on the other Mac.
+
+Mouse, trackpad and keyboard go to the other Mac, ⌘ shortcuts included. ⌘Tab,
+⌘Space and Mission Control stay on the Mac you sit at. A Mac that only connects
+to other Macs needs neither permission: choose **Only Connect to Another Mac**
+in the welcome window.
+
 ## Remote Code
 
 [Remote Code](https://github.com/ardasnturk/remote-code) controls coding agents on

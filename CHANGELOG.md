@@ -3,6 +3,12 @@
 All notable changes to Remote Display are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+- Use another Mac: one Mac can show and control another Mac's windows and displays, for example a MacBook using a Mac mini. Choose **Connect to a Mac…** in the menu and paste the link from **Copy Link** in the other Mac's pairing window. Each window opens in its own window, with mouse, trackpad and keyboard going to the other Mac.
+- The welcome window offers **Only Connect to Another Mac** for a Mac that doesn't share its own screen.
+
 ## [0.1.6] — 2026-12-11
 
 ### Fixed

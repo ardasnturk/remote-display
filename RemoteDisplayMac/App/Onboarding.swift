@@ -419,7 +419,11 @@ struct PairingCode: View {
                         NSPasteboard.general.setString(url.absoluteString, forType: .string)
                         copied = true
                     } label: {
-                        Label(copied ? "Copied" : "Copy Link", systemImage: copied ? "checkmark" : "link")
+                        if copied {
+                            Label("Copied", systemImage: "checkmark")
+                        } else {
+                            Label("Copy Link", systemImage: "link")
+                        }
                     }
                     .help("Copies the pairing link, for pairing another Mac")
                 }

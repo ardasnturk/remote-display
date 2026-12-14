@@ -7,61 +7,61 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remote Display nimmt im lokalen Netzwerk Verbindungen von deinem gekoppelten iPhone und iPad an."
+            "value": "Remote Display verbindet diesen Mac im lokalen Netzwerk mit deinem gekoppelten iPhone, iPad und anderen Macs."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remote Display accepts connections from your paired iPhone and iPad on the local network."
+            "value": "Remote Display connects this Mac with your paired iPhone, iPad and other Macs on the local network."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remote Display acepta conexiones de tu iPhone y iPad enlazados en la red local."
+            "value": "Remote Display conecta este Mac con tu iPhone, iPad y otros Mac enlazados en la red local."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remote Display accepte les connexions de votre iPhone et iPad jumelés sur le réseau local."
+            "value": "Remote Display relie ce Mac à votre iPhone, à votre iPad et à vos autres Mac jumelés sur le réseau local."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remote Display accetta le connessioni da iPhone e iPad abbinati sulla rete locale."
+            "value": "Remote Display collega questo Mac a iPhone, iPad e altri Mac abbinati sulla rete locale."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remote Displayは、ローカルネットワーク上のペアリング済みのiPhoneとiPadからの接続を受け付けます。"
+            "value": "Remote Displayは、ローカルネットワーク上でこのMacとペアリング済みのiPhone、iPad、ほかのMacを接続します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remote Display는 로컬 네트워크에서 페어링된 iPhone 및 iPad의 연결을 허용합니다."
+            "value": "Remote Display는 로컬 네트워크에서 이 Mac을 페어링된 iPhone, iPad 및 다른 Mac과 연결합니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Remote Display aceita conexões do seu iPhone e iPad emparelhados na rede local."
+            "value": "O Remote Display conecta este Mac ao seu iPhone, iPad e outros Macs emparelhados na rede local."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remote Display, yerel ağdaki eşleştirilmiş iPhone ve iPad'inizden gelen bağlantıları kabul eder."
+            "value": "Remote Display, bu Mac'i yerel ağdaki eşleştirilmiş iPhone, iPad ve diğer Mac'lerinize bağlar."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remote Display 接受来自本地网络上已配对的 iPhone 和 iPad 的连接。"
+            "value": "Remote Display 在本地网络上将此 Mac 与你已配对的 iPhone、iPad 和其他 Mac 连接起来。"
           }
         }
       }
