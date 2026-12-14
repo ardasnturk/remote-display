@@ -88,7 +88,7 @@
  "Next Space": "下一个空间",
  "No Mac Paired Yet": "尚未配对 Mac",
  "No windows": "没有窗口",
- "No windows are open on this Mac.": "此 Mac 上没有打开的窗口。",
+ "No windows are open on that Mac.": "那台 Mac 上没有打开的窗口。",
  "No windows match.": "没有匹配的窗口。",
  "Not running": "未运行",
  "On the Mac you want to use, open Remote Display, choose Pair iPhone or iPad… and click Copy Link. Then paste the link here. Both Macs need to be on the same network or on Tailscale.": "在要使用的 Mac 上打开 Remote Display，选择“配对 iPhone 或 iPad…”，然后点按“拷贝链接”。再将链接粘贴到这里。两台 Mac 需要位于同一网络或同一 Tailscale 网络。",

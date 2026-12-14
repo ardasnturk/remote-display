@@ -177,7 +177,7 @@ public final class DisplayModel {
         await connect(mac)
     }
 
-    private func run(_ connect: @escaping @MainActor () async throws -> any DisplayConnection) async {
+    func run(_ connect: @escaping @MainActor () async throws -> any DisplayConnection) async {
         disconnect()
         state = .connecting
         failureCode = nil
@@ -263,6 +263,8 @@ public final class DisplayModel {
             }
             guard let self, self.client === client else { return }
             self.client = nil
+            // Open streams say so and offer to reconnect, instead of freezing on the last picture.
+            self.streams.removeAll()
             self.state = .failed(L("The connection to the Mac was lost."))
         }
     }

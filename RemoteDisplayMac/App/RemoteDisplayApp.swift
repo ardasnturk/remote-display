@@ -43,6 +43,8 @@ struct RemoteDisplayApp: App {
         }
         .handlesExternalEvents(matching: [])
         .defaultSize(width: 1100, height: 720)
+        // A stream belongs to one connection: windows of the other Mac aren't brought back at launch.
+        .restorationBehavior(.disabled)
 
         Window("Welcome to Remote Display", id: "welcome") {
             OnboardingWindow().environment(model)

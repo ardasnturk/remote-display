@@ -88,7 +88,7 @@
  "Next Space": "次の操作スペース",
  "No Mac Paired Yet": "ペアリング済みのMacはまだありません",
  "No windows": "ウインドウがありません",
- "No windows are open on this Mac.": "このMacで開いているウインドウはありません。",
+ "No windows are open on that Mac.": "そのMacで開いているウインドウはありません。",
  "No windows match.": "一致するウインドウはありません。",
  "Not running": "停止中",
  "On the Mac you want to use, open Remote Display, choose Pair iPhone or iPad… and click Copy Link. Then paste the link here. Both Macs need to be on the same network or on Tailscale.": "使いたいMacでRemote Displayを開き、「iPhoneまたはiPadをペアリング…」を選んで「リンクをコピー」をクリックします。次に、ここにリンクを貼り付けてください。両方のMacが同じネットワークまたはTailscaleに接続している必要があります。",

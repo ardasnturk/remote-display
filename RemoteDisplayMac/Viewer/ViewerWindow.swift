@@ -42,7 +42,8 @@ struct ViewerWindow: View {
         }
         .frame(minWidth: 720, minHeight: 460)
         .toolbar { toolbar }
-        .sheet(isPresented: $pairing) {
+        // A link is used once: cancelled, it doesn't come back each time the window opens.
+        .sheet(isPresented: $pairing, onDismiss: { app.pendingLink = nil }) {
             PairMacSheet(initialText: app.pendingLink) { payload in
                 app.pendingLink = nil
                 Task {
@@ -123,7 +124,7 @@ struct ViewerWindow: View {
                 }
                 if filteredWindows.isEmpty, model.status?.screenRecording != false, !model.captureRefused {
                     Group {
-                        if search.isEmpty { Text("No windows are open on this Mac.") } else { Text("No windows match.") }
+                        if search.isEmpty { Text("No windows are open on that Mac.") } else { Text("No windows match.") }
                     }
                     .foregroundStyle(.secondary)
                 }

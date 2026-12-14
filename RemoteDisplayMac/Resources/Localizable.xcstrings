@@ -1547,7 +1547,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copia el enlace de enlace para enlazar otro Mac"
+            "value": "Copia el enlace para enlazar otro Mac"
           }
         },
         "fr": {
@@ -2656,19 +2656,19 @@
         }
       }
     },
-    "No windows are open on this Mac.": {
+    "No windows are open on that Mac.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Auf diesem Mac sind keine Fenster geöffnet."
+            "value": "Auf dem Mac sind keine Fenster geöffnet."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No hay ventanas abiertas en este Mac."
+            "value": "No hay ventanas abiertas en ese Mac."
           }
         },
         "fr": {
@@ -2680,37 +2680,37 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Non ci sono finestre aperte su questo Mac."
+            "value": "Non ci sono finestre aperte su quel Mac."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このMacで開いているウインドウはありません。"
+            "value": "そのMacで開いているウインドウはありません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 Mac에 열려 있는 윈도우가 없습니다."
+            "value": "해당 Mac에 열려 있는 윈도우가 없습니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Não há janelas abertas neste Mac."
+            "value": "Não há janelas abertas nesse Mac."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu Mac'te açık pencere yok."
+            "value": "O Mac'te açık pencere yok."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此 Mac 上没有打开的窗口。"
+            "value": "那台 Mac 上没有打开的窗口。"
           }
         }
       }
@@ -5441,7 +5441,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eso no es un enlace de enlace. En el otro Mac, elige «Enlazar iPhone o iPad…» y haz clic en «Copiar enlace»."
+            "value": "Eso no es un enlace para enlazar. En el otro Mac, elige «Enlazar iPhone o iPad…» y haz clic en «Copiar enlace»."
           }
         },
         "fr": {

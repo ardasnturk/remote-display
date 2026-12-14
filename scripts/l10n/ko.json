@@ -88,7 +88,7 @@
  "Next Space": "다음 공간",
  "No Mac Paired Yet": "아직 페어링된 Mac이 없음",
  "No windows": "윈도우 없음",
- "No windows are open on this Mac.": "이 Mac에 열려 있는 윈도우가 없습니다.",
+ "No windows are open on that Mac.": "해당 Mac에 열려 있는 윈도우가 없습니다.",
  "No windows match.": "일치하는 윈도우가 없습니다.",
  "Not running": "실행 중이 아님",
  "On the Mac you want to use, open Remote Display, choose Pair iPhone or iPad… and click Copy Link. Then paste the link here. Both Macs need to be on the same network or on Tailscale.": "사용하려는 Mac에서 Remote Display를 열고 'iPhone 또는 iPad 페어링…'을 선택한 다음 '링크 복사'를 클릭하십시오. 그런 다음 여기에 링크를 붙여넣으십시오. 두 Mac이 같은 네트워크 또는 Tailscale에 있어야 합니다.",

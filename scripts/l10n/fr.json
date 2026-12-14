@@ -88,7 +88,7 @@
  "Next Space": "Espace suivant",
  "No Mac Paired Yet": "Aucun Mac jumelé pour l’instant",
  "No windows": "Aucune fenêtre",
- "No windows are open on this Mac.": "Aucune fenêtre n’est ouverte sur ce Mac.",
+ "No windows are open on that Mac.": "Aucune fenêtre n’est ouverte sur ce Mac.",
  "No windows match.": "Aucune fenêtre ne correspond.",
  "Not running": "Inactif",
  "On the Mac you want to use, open Remote Display, choose Pair iPhone or iPad… and click Copy Link. Then paste the link here. Both Macs need to be on the same network or on Tailscale.": "Sur le Mac que vous souhaitez utiliser, ouvrez Remote Display, choisissez « Jumeler un iPhone ou un iPad… » et cliquez sur « Copier le lien ». Collez ensuite le lien ici. Les deux Mac doivent être sur le même réseau ou sur Tailscale.",

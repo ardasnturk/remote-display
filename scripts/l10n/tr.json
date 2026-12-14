@@ -88,7 +88,7 @@
  "Next Space": "Sonraki Masaüstü",
  "No Mac Paired Yet": "Henüz Eşleştirilmiş Mac Yok",
  "No windows": "Pencere yok",
- "No windows are open on this Mac.": "Bu Mac'te açık pencere yok.",
+ "No windows are open on that Mac.": "O Mac'te açık pencere yok.",
  "No windows match.": "Eşleşen pencere yok.",
  "Not running": "Çalışmıyor",
  "On the Mac you want to use, open Remote Display, choose Pair iPhone or iPad… and click Copy Link. Then paste the link here. Both Macs need to be on the same network or on Tailscale.": "Kullanmak istediğiniz Mac'te Remote Display'i açın, iPhone veya iPad Eşleştir…'i seçin ve Bağlantıyı Kopyala'yı tıklayın. Ardından bağlantıyı buraya yapıştırın. İki Mac de aynı ağda ya da Tailscale'de olmalı.",
