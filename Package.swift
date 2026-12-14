@@ -4,7 +4,8 @@
 //
 // * `RemoteDisplayKit`    — both platforms: secure channel, pairing, messages, video packets.
 // * `RemoteDisplayHost`   — macOS: capture, encoder, input and the stream server.
-// * `RemoteDisplayClient` — iOS: the viewer. Remote Code embeds it as its Display tab.
+// * `RemoteDisplayClient` — the viewer: model and video for both platforms, touch screens on iOS.
+//   Remote Code embeds it as its Display tab; the Mac app builds its own screens on it.
 import PackageDescription
 
 let package = Package(
@@ -24,6 +25,7 @@ let package = Package(
         .target(name: "RemoteDisplayHost", dependencies: ["RemoteDisplayKit"]),
         .target(name: "RemoteDisplayClient", dependencies: ["RemoteDisplayKit"], resources: [.process("Resources")]),
         .testTarget(name: "RemoteDisplayKitTests", dependencies: ["RemoteDisplayKit"], resources: [.copy("Fixtures")]),
+        .testTarget(name: "RemoteDisplayClientTests", dependencies: ["RemoteDisplayClient", "RemoteDisplayKit"]),
     ],
     swiftLanguageModes: [.v6]
 )

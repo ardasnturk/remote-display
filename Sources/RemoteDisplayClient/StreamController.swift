@@ -1,7 +1,5 @@
-#if os(iOS)
 import AVFoundation
 import Observation
-import UIKit
 import RemoteDisplayKit
 
 /// Shows coded video as it arrives: no buffering, every frame displayed at once.
@@ -15,9 +13,10 @@ final class VideoRenderer: @unchecked Sendable {
     var firstFrame: (@Sendable () -> Void)?
     private var shownFirstFrame = false
 
-    init() {
+    /// Layers belong to the main thread on the Mac.
+    @MainActor init() {
         layer.videoGravity = .resizeAspect
-        layer.backgroundColor = UIColor.black.cgColor
+        layer.backgroundColor = CGColor(gray: 0, alpha: 1)
         renderer = layer.sampleBufferRenderer
     }
 
@@ -72,12 +71,23 @@ public final class StreamController {
     public private(set) var state: State = .opening
     public private(set) var info: StreamInfo? {
         // The picture's place depends on its size.
-        didSet { view?.setNeedsLayout() }
+        didSet {
+            #if os(iOS)
+            view?.setNeedsLayout()
+            #endif
+            infoChanged?()
+        }
     }
     public private(set) var showsPicture = false
     let renderer = VideoRenderer()
+    #if os(iOS)
     /// The view showing the picture, for zooming from the hold menu.
     @ObservationIgnored weak var view: StreamUIView?
+    #endif
+    /// Called when the stream's size or title changes, for views that place the picture themselves.
+    @ObservationIgnored public var infoChanged: (@MainActor () -> Void)?
+    /// The layer the picture is drawn in.
+    public var videoLayer: CALayer { renderer.layer }
     private weak var model: DisplayModel?
     private var viewSize = CGSize.zero
     private var scale = 2.0
@@ -98,7 +108,7 @@ public final class StreamController {
         }
     }
 
-    var streamId: UInt32? { info?.streamId }
+    public var streamId: UInt32? { info?.streamId }
 
     /// The Mac window behind the stream, from the model's list.
     public var window: MacWindow? {
@@ -112,7 +122,7 @@ public final class StreamController {
         return info?.title ?? ""
     }
 
-    func viewSizeChanged(_ size: CGSize, scale: Double) {
+    public func viewSizeChanged(_ size: CGSize, scale: Double) {
         guard size.width > 10, size.height > 10 else { return }
         let changed = abs(size.width - viewSize.width) > 1 || abs(size.height - viewSize.height) > 1
         viewSize = size
@@ -182,4 +192,3 @@ public final class StreamController {
         model?.send(.updateStream(StreamUpdate(streamId: id, fps: preferences.fps, quality: preferences.quality)))
     }
 }
-#endif

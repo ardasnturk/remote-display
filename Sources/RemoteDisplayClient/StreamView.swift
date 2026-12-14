@@ -105,7 +105,7 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
     /// Where the picture is when it fits the view.
     private var fittedRect: CGRect {
         guard let info = controller?.info, info.width > 0, info.height > 0 else { return bounds }
-        return AVMakeRect(aspectRatio: CGSize(width: info.width, height: info.height), insideRect: bounds)
+        return StreamGeometry.fittedRect(videoSize: CGSize(width: info.width, height: info.height), in: bounds)
     }
 
     /// Where the picture is inside the view, zoomed and moved.
@@ -180,26 +180,16 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
 
     /// The point of the picture nearest to `point`, 0…1.
     private func nearest(_ point: CGPoint) -> (Double, Double)? {
-        let rect = videoRect
-        guard rect.width > 0, rect.height > 0 else { return nil }
-        let x = min(max((point.x - rect.minX) / rect.width, 0), 1)
-        let y = min(max((point.y - rect.minY) / rect.height, 0), 1)
-        return (Double(x), Double(y))
+        StreamGeometry.nearest(point, in: videoRect)
     }
 
     private func normalized(_ point: CGPoint) -> (Double, Double)? {
-        let rect = videoRect
-        guard rect.width > 0, rect.height > 0 else { return nil }
-        let x = (point.x - rect.minX) / rect.width
-        let y = (point.y - rect.minY) / rect.height
-        guard (-0.02...1.02).contains(x), (-0.02...1.02).contains(y) else { return nil }
-        return (Double(min(max(x, 0), 1)), Double(min(max(y, 0), 1)))
+        StreamGeometry.normalized(point, in: videoRect)
     }
 
     /// Mac points per point on screen, so a finger moves content by the same distance.
     private var macPointsPerPoint: Double {
-        guard let macWidth, videoRect.width > 0 else { return 1 }
-        return macWidth / Double(videoRect.width)
+        StreamGeometry.macPointsPerViewPoint(macWidth: macWidth, videoRect: videoRect)
     }
 
     // MARK: Gestures

@@ -1,7 +1,8 @@
-#if os(iOS)
 import Foundation
 import Observation
+#if canImport(UIKit)
 import UIKit
+#endif
 import RemoteDisplayKit
 
 func L(_ key: String.LocalizationValue) -> String {
@@ -75,8 +76,8 @@ public final class DisplayModel {
     public private(set) var windows: [MacWindow] = []
     public private(set) var displays: [MacDisplay] = []
     public private(set) var apps: [MacApp] = []
-    public private(set) var thumbnails: [UInt32: UIImage] = [:]
-    public private(set) var icons: [String: UIImage] = [:]
+    public private(set) var thumbnails: [UInt32: PlatformImage] = [:]
+    public private(set) var icons: [String: PlatformImage] = [:]
     public var preferences = DisplayPreferences.load() {
         didSet { preferences.save() }
     }
@@ -113,13 +114,23 @@ public final class DisplayModel {
     }
 
     public static func defaultDevice(appVersion: String) -> DeviceInfo {
+        #if canImport(UIKit)
         DeviceInfo(name: UIDevice.current.name, platform: UIDevice.current.userInterfaceIdiom == .pad ? "iPadOS" : "iOS", appVersion: appVersion)
+        #else
+        DeviceInfo(name: Host.current().localizedName ?? "Mac", platform: "macOS", appVersion: appVersion)
+        #endif
     }
 
     public var isConnected: Bool { state == .connected && client?.isClosed == false }
 
     /// The pretend Mac inside the app, for trying Remote Display without one.
-    public var isDemo: Bool { mac?.id == DemoConnection.macId }
+    public var isDemo: Bool {
+        #if os(iOS)
+        mac?.id == DemoConnection.macId
+        #else
+        false
+        #endif
+    }
 
     // MARK: Connecting
 
@@ -131,6 +142,7 @@ public final class DisplayModel {
         }
     }
 
+    #if os(iOS)
     /// Connects to the demo Mac: sample windows, a desktop and apps, drawn on this device.
     /// It is never saved with the paired Macs.
     public func startDemo() async {
@@ -144,9 +156,12 @@ public final class DisplayModel {
         mac = nil
         state = .idle
     }
+    #endif
 
     public func connect(_ mac: PairedMac) async {
+        #if os(iOS)
         if mac.id == DemoConnection.macId { return await startDemo() }
+        #endif
         if self.mac?.id == mac.id, isConnected { return }
         self.mac = mac
         await run {
@@ -239,7 +254,7 @@ public final class DisplayModel {
                 switch message {
                 case .status(let status): self.status = status
                 case .windowsChanged: await self.refreshWindows()
-                case .clipboard(let text): UIPasteboard.general.string = text
+                case .clipboard(let text): SystemClipboard.string = text
                 case .streamEnded(let ended): self.streams.ended(ended)
                 case .streamUpdated(let info): self.streams.updated(info)
                 case .error(let error): self.lastError = error.message
@@ -288,18 +303,18 @@ public final class DisplayModel {
         Task {
             defer { thumbnailRequests.remove(window.id) }
             if case .thumbnail(let thumbnail) = try? await client.request(.thumbnail(windowId: window.id, maxPixels: 480)),
-               let image = UIImage(data: thumbnail.jpeg) {
+               let image = PlatformImage(data: thumbnail.jpeg) {
                 thumbnails[window.id] = image
             }
         }
     }
 
-    public func icon(_ bundleId: String?) -> UIImage? {
+    public func icon(_ bundleId: String?) -> PlatformImage? {
         guard let bundleId else { return nil }
         if let icon = icons[bundleId] { return icon }
         if let client, iconRequests.insert(bundleId).inserted {
             Task {
-                if case .appIcon(let icon) = try? await client.request(.appIcon(bundleId: bundleId)), let image = UIImage(data: icon.png) {
+                if case .appIcon(let icon) = try? await client.request(.appIcon(bundleId: bundleId)), let image = PlatformImage(data: icon.png) {
                     icons[bundleId] = image
                 }
             }
@@ -326,7 +341,7 @@ public final class DisplayModel {
 
     // MARK: Input
 
-    func send(_ message: ClientMessage) {
+    public func send(_ message: ClientMessage) {
         client?.send(message)
     }
 
@@ -360,7 +375,7 @@ public final class DisplayModel {
 
     /// Paste: this device's clipboard goes to the Mac first.
     public func paste() {
-        if let text = UIPasteboard.general.string { client?.send(.clipboard(text)) }
+        if let text = SystemClipboard.string { client?.send(.clipboard(text)) }
         Task {
             try? await Task.sleep(for: .milliseconds(150))
             press(MacKey.v, .command)
@@ -414,4 +429,3 @@ public enum SpaceMove: Sendable {
     /// Mission Control: every Space and window at once.
     case overview
 }
-#endif
