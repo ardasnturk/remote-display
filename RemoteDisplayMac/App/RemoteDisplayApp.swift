@@ -280,7 +280,7 @@ struct DevicesList: View {
                 Text("Paired devices").font(.caption.bold()).foregroundStyle(.secondary)
                 ForEach(host.devices) { device in
                     HStack {
-                        Image(systemName: device.platform == "iPadOS" ? "ipad" : "iphone")
+                        Image(systemName: device.platform == "macOS" ? "laptopcomputer" : device.platform == "iPadOS" ? "ipad" : "iphone")
                         Text(device.name).lineLimit(1)
                         if host.connected[device.id] != nil {
                             Circle().fill(.green).frame(width: 7, height: 7)
@@ -339,7 +339,13 @@ struct PairingWindow: View {
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: 360)
                 .fixedSize(horizontal: false, vertical: true)
-            PairingCode(side: 260)
+            PairingCode(side: 260, showsCopyLink: true)
+            Text("To use this Mac from another Mac, copy the link and paste it in Connect to a Mac on the other Mac.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: 360)
+                .fixedSize(horizontal: false, vertical: true)
             Text("Your iPhone or iPad needs to be on the same network as this Mac, or on the same Tailscale network.")
                 .font(.caption)
                 .foregroundStyle(.secondary)

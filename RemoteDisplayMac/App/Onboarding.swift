@@ -386,7 +386,10 @@ private struct DonePage: View {
 struct PairingCode: View {
     @Environment(AppModel.self) private var model
     var side: CGFloat = 260
+    /// Shows a button that copies the link inside the code, for pairing another Mac.
+    var showsCopyLink = false
     @State private var pairing: PairingPayload?
+    @State private var copied = false
     @State private var image: NSImage?
 
     var body: some View {
@@ -399,6 +402,16 @@ struct PairingCode: View {
                     .padding(side / 18)
                     .background(.white, in: RoundedRectangle(cornerRadius: side / 16))
                 PairingCountdown(expiresAt: pairing.expiresAt, onExpire: refresh)
+                if showsCopyLink, let url = pairing.url {
+                    Button {
+                        NSPasteboard.general.clearContents()
+                        NSPasteboard.general.setString(url.absoluteString, forType: .string)
+                        copied = true
+                    } label: {
+                        Label(copied ? "Copied" : "Copy Link", systemImage: copied ? "checkmark" : "link")
+                    }
+                    .help("Copies the pairing link, for pairing another Mac")
+                }
             } else {
                 ProgressView().frame(width: side + side / 9, height: side + side / 9)
             }
@@ -409,6 +422,7 @@ struct PairingCode: View {
     private func refresh() {
         let next = model.host?.makePairing()
         pairing = next
+        copied = false
         image = next?.url.flatMap { QRCode.image($0.absoluteString) }
     }
 }
