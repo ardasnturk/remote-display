@@ -281,8 +281,14 @@ public struct HostStatus: Sendable, Hashable, Codable {
     public var accessibility: Bool
     /// The Mac's product name, e.g. "MacBook Pro (14-inch, Nov 2024)"; nil from an older Mac app.
     public var model: String?
+    public var health: MacHealth?
+    /// The `SystemAction`s this Mac takes; nil from an older Mac app, which must not be sent any.
+    public var actions: [String]?
 
-    public init(macName: String, version: String, screenRecording: Bool, accessibility: Bool, model: String? = nil) {
+    public init(macName: String, version: String, screenRecording: Bool, accessibility: Bool, model: String? = nil,
+                health: MacHealth? = nil, actions: [String]? = nil) {
+        self.health = health
+        self.actions = actions
         self.macName = macName
         self.version = version
         self.model = model

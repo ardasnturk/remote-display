@@ -1,12 +1,22 @@
 import SwiftUI
 import RemoteDisplayClient
 
-/// Soft ribbons of light on a blue sky, or on the night in dark mode. Drawn, so it fits every screen.
+/// The chosen theme behind everything.
 struct WaveBackground: View {
+    @AppStorage(ShelfTheme.key) private var theme = ShelfTheme.sky
+
+    var body: some View {
+        Waves(theme: theme).ignoresSafeArea()
+    }
+}
+
+/// Soft ribbons of light on a sky, or on the night in dark mode. Drawn, so it fits every size.
+struct Waves: View {
+    let theme: ShelfTheme
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        let palette = colorScheme == .dark ? Palette.dark : Palette.light
+        let palette = Palette.of(theme, dark: colorScheme == .dark)
         ZStack {
             LinearGradient(colors: palette.sky, startPoint: .top, endPoint: .bottom)
             Canvas { context, size in
@@ -23,7 +33,6 @@ struct WaveBackground: View {
                 }
             }
         }
-        .ignoresSafeArea()
         .accessibilityHidden(true)
     }
 }
@@ -31,6 +40,37 @@ struct WaveBackground: View {
 private struct Palette {
     var sky: [Color]
     var ribbons: [Ribbon]
+
+    static func of(_ theme: ShelfTheme, dark: Bool) -> Palette {
+        switch theme {
+        case .sky: dark ? self.dark : light
+        case .dusk: dark
+            ? Palette(sky: [0x2A1033, 0x1D0B2A, 0x160821, 0x0B0412], ribbons: [0x6A1B5E, 0xB5432F, 0xD0522F, 0xFF9A5A, 0x8E2A7A, 0xF0567A, 0x7A2E9A, 0xFFB57A])
+            : Palette(sky: [0xFFD9B8, 0xFBD0CC, 0xEBB6DA, 0xB48AE0], ribbons: [0xB06CD8, 0xF2908F, 0xFFFFFF, 0xFFC78A, 0xF28CB4, 0xFFB27D, 0xD9A6F5, 0xFFFFFF])
+        case .forest: dark
+            ? Palette(sky: [0x06231F, 0x051A1A, 0x041414, 0x020A0B], ribbons: [0x0B4A3C, 0x147A5A, 0x1C8F6A, 0x7BE0A0, 0x0F6A60, 0x2FB58A, 0x1C6A5A, 0x9BE8C0])
+            : Palette(sky: [0xD3F0E2, 0xDDF1E0, 0xBFE3CF, 0x84C4AC], ribbons: [0x5FB094, 0x9AD3A8, 0xFFFFFF, 0xC4F0B0, 0x74C9A8, 0xB4E8A8, 0xA5DCC8, 0xFFFFFF])
+        case .graphite: dark
+            ? Palette(sky: [0x1B1D22, 0x15171B, 0x101114, 0x08090B], ribbons: [0x2A2D34, 0x3E434D, 0x4A505C, 0x8D96A5, 0x343942, 0x5C6472, 0x3A3F49, 0xA5AEBD])
+            : Palette(sky: [0xE9ECF0, 0xE2E5EA, 0xD0D4DB, 0xACB2BD], ribbons: [0x9BA2AF, 0xBCC2CC, 0xFFFFFF, 0xDDE2E9, 0xA9B1BE, 0xCDD3DC, 0xC3C9D3, 0xFFFFFF])
+        }
+    }
+
+    /// The same four ribbons in other colours, two for each.
+    init(sky: [UInt32], ribbons colors: [UInt32]) {
+        self.sky = sky.map { Color(rgb: $0) }
+        let shapes = Self.light.ribbons
+        ribbons = shapes.indices.map { index in
+            var ribbon = shapes[index]
+            ribbon.colors = [Color(rgb: colors[index * 2]).opacity(0.85), Color(rgb: colors[index * 2 + 1]).opacity(0.85)]
+            return ribbon
+        }
+    }
+
+    init(sky: [Color], ribbons: [Ribbon]) {
+        self.sky = sky
+        self.ribbons = ribbons
+    }
 
     static let light = Palette(
         sky: [Color(rgb: 0xB9DDFB), Color(rgb: 0xDCE6FA), Color(rgb: 0xCFCBF6), Color(rgb: 0x9D96F0)],
@@ -83,7 +123,7 @@ extension View {
     /// Liquid Glass, or frosted glass before iOS 26.
     @ViewBuilder func glassCard(cornerRadius: CGFloat = 26) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-        if #available(iOS 26, *) {
+        if #available(iOS 26, macOS 26, *) {
             glassEffect(.regular.interactive(), in: shape)
         } else {
             background(.ultraThinMaterial, in: shape)
@@ -92,6 +132,7 @@ extension View {
     }
 }
 
+#if os(iOS)
 extension DisplayStyle {
     /// The app's own look: the waves behind, a glass card around every window.
     static var waves: DisplayStyle {
@@ -105,3 +146,4 @@ extension DisplayStyle {
         )
     }
 }
+#endif

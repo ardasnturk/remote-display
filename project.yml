@@ -33,6 +33,7 @@ targets:
     platform: macOS
     sources:
       - path: RemoteDisplayMac
+      - path: RemoteDisplayShared
     dependencies:
       - package: RemoteDisplay
         product: RemoteDisplayKit
@@ -62,6 +63,7 @@ targets:
     platform: iOS
     sources:
       - path: RemoteDisplayiOS
+      - path: RemoteDisplayShared
     dependencies:
       - package: RemoteDisplay
         product: RemoteDisplayKit

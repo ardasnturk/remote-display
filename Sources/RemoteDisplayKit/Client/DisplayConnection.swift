@@ -7,6 +7,8 @@ public protocol DisplayConnection: AnyObject, Sendable {
     /// Messages the Mac sends on its own (`windowsChanged`, `clipboard`, `streamEnded`, `status`…).
     var events: AsyncStream<HostMessage> { get }
     var isClosed: Bool { get }
+    /// The way the connection goes; nil when there is no network in between.
+    var path: ConnectionPath? { get }
     /// Sends without waiting for an answer (input, clipboard).
     func send(_ message: ClientMessage)
     /// Sends and waits for the answer. An `error` answer throws `DisplayError`.
@@ -17,6 +19,8 @@ public protocol DisplayConnection: AnyObject, Sendable {
 }
 
 extension DisplayConnection {
+    public var path: ConnectionPath? { nil }
+
     public func request(_ message: ClientMessage) async throws -> HostMessage {
         try await request(message, timeout: 15)
     }

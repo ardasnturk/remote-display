@@ -7,17 +7,26 @@ struct StreamWindow: View {
     @Environment(DisplayModel.self) private var model
     let target: StreamTarget
     @State private var controller: StreamController?
+    @AppStorage(ConnectionInfoView.key) private var showsConnection = false
 
     var body: some View {
         ZStack {
             Color.black
             if let controller {
                 MacStreamRepresentable(controller: controller, model: model)
+                if showsConnection {
+                    ConnectionInfoView(model: model, controller: controller)
+                        .padding(12)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                }
                 overlay(controller)
             }
         }
         .frame(minWidth: 320, minHeight: 200)
         .navigationTitle(controller?.title ?? "")
+        .toolbar {
+            Toggle(isOn: $showsConnection) { Label("Connection Info", systemImage: "waveform.path.ecg") }
+        }
         .onAppear {
             if controller == nil { controller = StreamController(target: target, model: model) }
         }

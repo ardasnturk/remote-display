@@ -155,7 +155,7 @@ public final class DisplayModel {
             let client = try await DisplayClient.pair(pairing, identity: try self.store.identity(), device: self.device, hints: hints)
             // Saved at once: the code works only once, even if another Mac is chosen meanwhile.
             var mac = client.mac
-            mac.model = self.store.mac(mac.id)?.model
+            mac.keepNotes(of: self.store.mac(mac.id))
             self.store.save(mac)
             return client
         }
@@ -217,7 +217,8 @@ public final class DisplayModel {
             var connected = client.mac
             if connected.id != DemoMac.id {
                 // The Mac doesn't know what this device keeps about it.
-                connected.model = connected.model ?? store.mac(connected.id)?.model
+                connected.keepNotes(of: store.mac(connected.id))
+                connected.lastSeen = Date()
                 store.save(connected)
             }
             if mac?.id != connected.id { clearLists() }
@@ -293,7 +294,7 @@ public final class DisplayModel {
                 switch message {
                 case .status(let status):
                     self.status = status
-                    self.remember(model: status.model)
+                    self.remember(status)
                 case .windowsChanged: await self.refreshWindows()
                 case .clipboard(let text): SystemClipboard.string = text
                 case .streamEnded(let ended): self.streams.ended(ended)
@@ -320,13 +321,52 @@ public final class DisplayModel {
         lastError = nil
     }
 
-    private func remember(model: String?) {
-        guard let model, var mac, mac.model != model else { return }
-        mac.model = model
+    /// The shelf shows this about the Mac later, without a connection.
+    private func remember(_ status: HostStatus) {
+        guard var mac else { return }
+        mac.model = status.model ?? mac.model
+        if let health = status.health {
+            mac.health = health
+            mac.healthDate = Date()
+        }
         self.mac = mac
         guard var saved = store.mac(mac.id) else { return }
-        saved.model = model
+        saved.model = mac.model
+        saved.health = mac.health
+        saved.healthDate = mac.healthDate
+        saved.lastSeen = Date()
         store.update(saved)
+    }
+
+    // MARK: The Mac as a whole
+
+    /// The way the connection goes right now.
+    public var path: ConnectionPath? { isConnected ? client?.path : nil }
+
+    /// How long a message to the Mac and its answer take, in milliseconds.
+    func roundTrip() async -> Double? {
+        guard let client else { return nil }
+        let start = ContinuousClock.now
+        guard (try? await client.request(.ping(0), timeout: 3)) != nil else { return nil }
+        return (ContinuousClock.now - start) / .milliseconds(1)
+    }
+
+    /// What the connected Mac can be told to do.
+    public var actions: [SystemAction] {
+        isConnected ? (status?.actions ?? []).compactMap(SystemAction.init) : []
+    }
+
+    /// Locks the Mac or puts it to sleep. Asleep it can't answer, so the connection ends first.
+    public func perform(_ action: SystemAction) async -> Bool {
+        guard actions.contains(action) else { return false }
+        do {
+            _ = try await request(.system(action))
+            if action == .sleep { disconnect() }
+            return true
+        } catch {
+            lastError = Self.message(error)
+            return false
+        }
     }
 
     // MARK: Lists

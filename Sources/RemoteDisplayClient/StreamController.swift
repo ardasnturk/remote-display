@@ -80,6 +80,7 @@ public final class StreamController {
     }
     public private(set) var showsPicture = false
     let renderer = VideoRenderer()
+    @ObservationIgnored let traffic = TrafficCounter()
     #if os(iOS)
     /// The view showing the picture, for zooming from the hold menu.
     @ObservationIgnored weak var view: StreamUIView?
@@ -175,7 +176,11 @@ public final class StreamController {
             }
             self.info = info
             let renderer = self.renderer
-            model.onVideo(info.streamId) { renderer.enqueue($0) }
+            let traffic = self.traffic
+            model.onVideo(info.streamId) {
+                traffic.add($0)
+                renderer.enqueue($0)
+            }
             model.streams.add(self, id: info.streamId)
             state = .live
         } catch {

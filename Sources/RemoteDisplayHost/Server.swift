@@ -37,6 +37,8 @@ public final class DisplayHost {
     private let devicesFile = DisplayHost.supportFolder.appendingPathComponent("devices.json")
     private var clipboard: ClipboardWatcher?
     private var permissionTimer: Timer?
+    private var health = MacHealth.current()
+    private var healthDate = Date()
 
     public init(version: String, identityStore: any IdentityStore = KeychainIdentityStore(service: "com.ardasenturk.RemoteDisplay")) throws {
         self.version = version
@@ -68,7 +70,13 @@ public final class DisplayHost {
     public func refreshPermissions() {
         let screen = Permissions.screenRecording
         let access = Permissions.accessibility
-        guard screen != screenRecording || access != accessibility else { return }
+        // Battery and disk change slowly: once a minute is enough.
+        let before = health
+        if Date().timeIntervalSince(healthDate) > 60 {
+            healthDate = Date()
+            health = .current()
+        }
+        guard screen != screenRecording || access != accessibility || health != before else { return }
         screenRecording = screen
         accessibility = access
         let status = status
@@ -76,7 +84,8 @@ public final class DisplayHost {
     }
 
     var status: HostStatus {
-        HostStatus(macName: macName, version: version, screenRecording: screenRecording, accessibility: accessibility, model: HardwareModel.name)
+        HostStatus(macName: macName, version: version, screenRecording: screenRecording, accessibility: accessibility, model: HardwareModel.name,
+                   health: health, actions: SystemAction.allCases.map(\.rawValue))
     }
 
     private func startListener(_ port: UInt16) {

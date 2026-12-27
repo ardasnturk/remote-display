@@ -14,6 +14,10 @@ public struct PairedMac: Sendable, Hashable, Codable, Identifiable {
     public var model: String?
     /// The way chosen on this device; nil means automatic.
     public var route: ConnectionRoute?
+    /// What it last said about itself, and when.
+    public var health: MacHealth?
+    public var healthDate: Date?
+    public var lastSeen: Date?
 
     public init(id: String, name: String, publicKey: Data, addresses: [HostAddress], port: Int, pairedAt: Date = Date()) {
         self.id = id
@@ -26,6 +30,20 @@ public struct PairedMac: Sendable, Hashable, Codable, Identifiable {
 
     /// What to draw for this Mac. Its name often says it when an older Mac doesn't send its model.
     public var kind: MacKind { MacKind(model: model ?? name) }
+
+    /// The part of the model that tells it from others: "14-inch, Nov 2024".
+    public var modelDetail: String? {
+        guard let model, let open = model.firstIndex(of: "("), let close = model.lastIndex(of: ")"), open < close else { return nil }
+        return String(model[model.index(after: open)..<close])
+    }
+
+    /// Takes over what this device keeps about the Mac, which a fresh pairing or connection doesn't know.
+    public mutating func keepNotes(of saved: PairedMac?) {
+        model = model ?? saved?.model
+        health = health ?? saved?.health
+        healthDate = healthDate ?? saved?.healthDate
+        lastSeen = lastSeen ?? saved?.lastSeen
+    }
 
     public init?(pairing: PairingPayload) {
         guard let key = pairing.publicKey, let id = pairing.macId else { return nil }
@@ -106,57 +124,17 @@ public final class DisplayClient: Sendable {
     public static func connect(
         to mac: PairedMac, identity: IdentityKeyPair, device: DeviceInfo, mode: ClientHello.Mode = .connect, token: String? = nil
     ) async throws -> DisplayClient {
-        let port = UInt16(clamping: mac.port)
-        let route = mac.route ?? .automatic
-        let candidates = schedule(mac.addresses, route: route)
-        // Each attempt answers a transport or its error; no state is shared between them.
-        enum Attempt: Sendable {
-            case connected(TCPFrameTransport, String)
-            case failed((any Error)?)
-        }
-        let (winner, lastError) = await withTaskGroup(of: Attempt.self) { group -> ((TCPFrameTransport, String)?, (any Error)?) in
-            for (host, delay) in candidates {
-                group.addTask {
-                    if delay > .zero { try? await Task.sleep(for: delay) }
-                    guard !Task.isCancelled else { return .failed(nil) }
-                    do {
-                        return .connected(try await TCPFrameTransport.connect(host: host, port: port, timeout: 5), host)
-                    } catch {
-                        return .failed(error)
-                    }
-                }
-            }
-            if route != .tailscale { group.addTask {
-                guard let endpoint = await BonjourLookup.find(macId: mac.id, timeout: 3),
-                      let transport = try? await TCPFrameTransport.connect(to: endpoint, timeout: 5) else { return .failed(nil) }
-                return .connected(transport, "Bonjour")
-            } }
-            var found: (TCPFrameTransport, String)?
-            var lastError: (any Error)?
-            for await attempt in group {
-                switch attempt {
-                case .failed(let error):
-                    if let error { lastError = error }
-                case .connected(let transport, let host):
-                    if found == nil {
-                        found = (transport, host)
-                        group.cancelAll()
-                    } else {
-                        transport.close()
-                    }
-                }
-            }
-            return (found, lastError)
-        }
-        guard let (transport, host) = winner else {
+        let (found, lastError) = await reach(mac)
+        guard let found else {
             throw lastError ?? TransportError.failed("\(mac.name) can't be reached. Make sure Remote Display is open on the Mac and both are on the same network or Tailscale.")
         }
+        let (transport, host) = (found.transport, found.host)
         let hello = ClientHello(mode: mode, pairingToken: token, deviceName: device.name, platform: device.platform, appVersion: device.appVersion)
         let (channel, server) = try await SecureHandshake.initiate(over: transport, identity: identity, macPublicKey: mac.publicKey, hello: hello)
         var named = mac
         named.name = server.macName
         // The address that worked goes first next time.
-        if host != "Bonjour" {
+        if host != bonjour {
             named.addresses.removeAll { $0.host == host }
             named.addresses.insert(HostAddress(host: host, kind: mac.addresses.first { $0.host == host }?.kind ?? .local), at: 0)
             named.addresses.removeAll { $0.kind == .hint && $0.host != host }
@@ -164,6 +142,84 @@ public final class DisplayClient: Sendable {
         let client = DisplayClient(mac: named, address: host, macName: server.macName, channel: channel)
         client.startReading()
         return client
+    }
+
+    /// Whether the Mac answers now. Opens a connection the way `connect` does and closes it again.
+    public static func probe(_ mac: PairedMac) async -> Reach? {
+        guard let found = await reach(mac).found else { return nil }
+        found.transport.close()
+        return Reach(path: path(to: found.host, of: mac), milliseconds: found.seconds * 1000)
+    }
+
+    static func path(to host: String, of mac: PairedMac) -> ConnectionPath {
+        mac.addresses.contains { $0.host == host && $0.kind.isTailscale } ? .tailscale : .local
+    }
+
+    public var path: ConnectionPath? { Self.path(to: address, of: mac) }
+
+    /// Stands for the address when Bonjour found the Mac.
+    private static let bonjour = "Bonjour"
+
+    private struct Found: Sendable {
+        var transport: TCPFrameTransport
+        var host: String
+        /// How long the TCP handshake took: one round trip.
+        var seconds: Double
+    }
+
+    /// Tries every address of `mac.route`; the first answer wins and the others are given up.
+    private static func reach(_ mac: PairedMac) async -> (found: Found?, lastError: (any Error)?) {
+        let port = UInt16(clamping: mac.port)
+        let route = mac.route ?? .automatic
+        let candidates = schedule(mac.addresses, route: route)
+        // Each attempt answers a transport or its error; no state is shared between them.
+        enum Attempt: Sendable {
+            case connected(Found)
+            case failed((any Error)?)
+        }
+        @Sendable func attempt(_ host: String, _ connect: @Sendable () async throws -> TCPFrameTransport) async -> Attempt {
+            let start = ContinuousClock.now
+            do {
+                let transport = try await connect()
+                return .connected(Found(transport: transport, host: host, seconds: (ContinuousClock.now - start) / .seconds(1)))
+            } catch {
+                return .failed(error)
+            }
+        }
+        return await withTaskGroup(of: Attempt.self) { group in
+            for (host, delay) in candidates {
+                group.addTask {
+                    if delay > .zero { try? await Task.sleep(for: delay) }
+                    guard !Task.isCancelled else { return .failed(nil) }
+                    return await attempt(host) { try await TCPFrameTransport.connect(host: host, port: port, timeout: 5) }
+                }
+            }
+            if route != .tailscale {
+                group.addTask {
+                    guard let endpoint = await BonjourLookup.find(macId: mac.id, timeout: 3), !Task.isCancelled else { return .failed(nil) }
+                    let result = await attempt(bonjour) { try await TCPFrameTransport.connect(to: endpoint, timeout: 5) }
+                    // The addresses' own errors say more.
+                    if case .failed = result { return .failed(nil) }
+                    return result
+                }
+            }
+            var found: Found?
+            var lastError: (any Error)?
+            for await attempt in group {
+                switch attempt {
+                case .failed(let error):
+                    if let error { lastError = error }
+                case .connected(let other):
+                    if found == nil {
+                        found = other
+                        group.cancelAll()
+                    } else {
+                        other.transport.close()
+                    }
+                }
+            }
+            return (found, lastError)
+        }
     }
 
     // MARK: Messages
@@ -277,7 +333,11 @@ enum BonjourLookup {
             try? await Task.sleep(for: .seconds(timeout))
             once.resume(with: .success(nil))
         }
-        let endpoint = try? await withCheckedThrowingContinuation { once.install($0) }
+        let endpoint = try? await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { once.install($0) }
+        } onCancel: {
+            once.resume(with: .success(nil))
+        }
         browser.cancel()
         return endpoint ?? nil
     }

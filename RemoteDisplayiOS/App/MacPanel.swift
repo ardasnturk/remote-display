@@ -8,7 +8,11 @@ struct MacPanel: View {
     let mac: PairedMac
     let isDemo: Bool
     let setRoute: (ConnectionRoute) -> Void
+    /// The Mac was locked or put to sleep.
+    let acted: (SystemAction) -> Void
     let open: (ShelfDestination) -> Void
+    @State private var monitor = ConnectionMonitor()
+    @State private var asked: SystemAction?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var colorScheme
 
@@ -26,6 +30,7 @@ struct MacPanel: View {
                 header
                 // Without a connection there's nothing to open, but another route may help.
                 if let failure { failureView(failure) } else { rows }
+                if ready, !model.actions.isEmpty { actions }
                 if !isDemo {
                     RoutePicker(mac: mac, select: setRoute)
                 }
@@ -40,10 +45,11 @@ struct MacPanel: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .overlay(alignment: .topTrailing) { closeButton }
-        .presentationDetents([.height(isDemo ? 470 : 640), .large])
+        .presentationDetents([.height(isDemo ? 520 : 690), .large])
         .presentationDragIndicator(.visible)
         .presentationBackground { PanelBackground(kind: mac.kind) }
         .task(id: mac.id) { await model.connect(mac) }
+        .task(id: ready) { if ready, !isDemo { await monitor.run(model) } }
     }
 
     private var header: some View {
@@ -53,7 +59,7 @@ struct MacPanel: View {
             HStack(spacing: 6) {
                 if ready {
                     Circle().fill(.green).frame(width: 7, height: 7)
-                    Text("Connected")
+                    if let path = model.path { Text(path.summary(milliseconds: monitor.milliseconds)).monospacedDigit() } else { Text("Connected") }
                 } else if failure != nil {
                     Text("Not connected")
                 } else {
@@ -63,8 +69,33 @@ struct MacPanel: View {
             }
             .font(.subheadline)
             .foregroundStyle(.secondary)
+            HStack(spacing: 8) {
+                if let detail = mac.modelDetail { Text(detail) }
+                if mac.health != nil { MacFacts(mac: mac, live: ready) }
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .combine)
+    }
+
+    private var actions: some View {
+        HStack(spacing: 12) {
+            ForEach(model.actions, id: \.self) { action in
+                Button { asked = action } label: {
+                    Label(action.title, systemImage: action.symbol)
+                        .font(.subheadline.weight(.medium))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                        .frame(maxWidth: .infinity, minHeight: 46)
+                        .background(rowFill, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        // Here rather than on the panel, so the question points at the buttons.
+        .confirming($asked, on: model) { action, _ in acted(action) }
     }
 
     private func failureView(_ message: String) -> some View {
@@ -171,8 +202,7 @@ private struct RoutePicker: View {
 
     private func row(_ route: ConnectionRoute) -> some View {
         let chosen = route == current
-        // A route chosen earlier can always be left, but one without an address can't be chosen.
-        let available = route != .tailscale || mac.addresses.contains { $0.kind.isTailscale }
+        let available = mac.offers(route)
         return Button { withAnimation(.snappy) { select(route) } } label: {
             HStack(spacing: 12) {
                 Image(systemName: route.symbol).foregroundStyle(chosen ? Color.accentColor : .secondary).frame(width: 24)

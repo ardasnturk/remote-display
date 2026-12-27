@@ -83,7 +83,12 @@ public final class TCPFrameTransport: FrameTransport {
             if once.resume(with: .failure(TimeoutError())) { connection.cancel() }
         }
         do {
-            try await withCheckedThrowingContinuation { once.install($0) }
+            // Given up when another address answered first: waiting for the timeout would delay that one.
+            try await withTaskCancellationHandler {
+                try await withCheckedThrowingContinuation { once.install($0) }
+            } onCancel: {
+                once.resume(with: .failure(CancellationError()))
+            }
         } catch {
             connection.cancel()
             throw error

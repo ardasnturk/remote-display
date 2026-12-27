@@ -3,6 +3,19 @@
 All notable changes to Remote Display are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+- My Macs shows which Macs can be reached, over the local network or Tailscale and how quickly, and when the others were last seen.
+- Each Mac shows its size and year, battery and free disk space. This needs the new Mac app on that Mac.
+- Lock Screen and Sleep for a Mac, each after a question. These need the new Mac app too.
+- Connection Info over a window or display: the way, delay, data rate and frame rate.
+- Four backgrounds: Sky, Dusk, Forest and Graphite.
+
+### Changed
+- Connect to a Mac on the Mac opens on the same shelf, and each Mac has a page with its connection, displays and windows.
+- A connection no longer waits for addresses that don't answer once another one has.
+
 ## [0.1.8] — 2026-12-27
 
 iPhone and iPad only; the Mac app stays at 0.1.7.

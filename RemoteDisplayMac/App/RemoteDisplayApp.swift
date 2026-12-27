@@ -62,6 +62,8 @@ final class AppModel {
     let updater = AppUpdater()
     /// This Mac using another Mac.
     let viewer: DisplayModel
+    /// Which of the other Macs can be reached.
+    let presence: MacPresence
     let dock = DockPresence { policy in
         NSApp.setActivationPolicy(policy)
         if policy == .regular { NSApp.activate() }
@@ -77,6 +79,7 @@ final class AppModel {
     init() {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.1.0"
         viewer = DisplayModel(store: .macViewer, device: DisplayModel.defaultDevice(appVersion: version))
+        presence = MacPresence(store: .macViewer)
         do {
             let host = try DisplayHost(version: version)
             self.host = host

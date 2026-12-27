@@ -400,6 +400,7 @@ public struct StreamScreen: View {
     @State private var fullScreen = false
     @State private var holdMenu: HoldMenu?
     @State private var picker: PanePicker?
+    @AppStorage(ConnectionInfoView.key) private var showsConnection = false
 
     static let maximumPanes = 4
 
@@ -455,6 +456,11 @@ public struct StreamScreen: View {
                     HideKeyboardButton { showsKeyboard = false }
                 }
             }
+            if showsConnection {
+                ConnectionInfoView(model: model, controller: controller)
+                    .padding(12)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+            }
             if fullScreen {
                 FullScreenButton(
                     model: model, zoomed: zoomed, showsKeyboard: showsKeyboard,
@@ -496,6 +502,7 @@ public struct StreamScreen: View {
             }
             Section { SpaceButtons(model: model) }
             Toggle(L("Edit Bar"), systemImage: "command", isOn: $showsEditBar)
+            Toggle(L("Connection Info"), systemImage: "waveform.path.ecg", isOn: $showsConnection)
             Picker(selection: $model.preferences.quality) {
                 Text(L("Automatic")).tag(PictureQuality.automatic)
                 Text(L("High")).tag(PictureQuality.high)

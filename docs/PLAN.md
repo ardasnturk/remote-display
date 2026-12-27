@@ -36,6 +36,7 @@ remote-display/
   Sources/RemoteDisplayClient   iOS: connection model, decoder layer, Overview, stream view, edit bar
   RemoteDisplayMac              menu bar app (LSUIElement): permissions, pairing window, devices, options
   RemoteDisplayiOS              iPhone and iPad app: Macs, QR scanner, settings, one scene per Mac window
+  RemoteDisplayShared           compiled into both apps: Mac drawings, cards, themes, quick actions
   site/                         remote-display.ardasnturk.com (GitHub Pages)
 ```
 

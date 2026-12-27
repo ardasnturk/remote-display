@@ -25,6 +25,7 @@ struct RemoteDisplayApp: App {
 struct RootView: View {
     @Bindable var model: DisplayModel
     @State private var saved: [PairedMac] = []
+    @State private var presence: MacPresence
     @State private var path: [ShelfDestination] = []
     @State private var selected: PairedMac?
     @State private var scanning = false
@@ -33,6 +34,11 @@ struct RootView: View {
     @State private var pairingError: String?
     @Environment(\.openWindow) private var openWindow
     @Environment(\.supportsMultipleWindows) private var supportsMultipleWindows
+
+    init(model: DisplayModel) {
+        self.model = model
+        _presence = State(initialValue: MacPresence(store: model.store))
+    }
 
     /// In the order they were paired: the saved list puts the Mac used last first, and cards shouldn't jump.
     private var macs: [PairedMac] {
@@ -46,7 +52,7 @@ struct RootView: View {
                 PhoneOnboarding(scan: { scanning = true }, demo: startDemo, error: pairingError, busy: pairing)
             } else {
                 ShelfView(
-                    model: model, macs: macs, path: $path, selected: $selected, pairing: pairing,
+                    model: model, macs: macs, presence: presence, path: $path, selected: $selected, pairing: pairing,
                     openInNewWindow: supportsMultipleWindows ? { openWindow(value: $0) } : nil,
                     add: { scanning = true }, settings: { showsSettings = true }, setRoute: setRoute, forget: forget
                 )
@@ -71,6 +77,7 @@ struct RootView: View {
         .onAppear { saved = model.store.macs() }
         .onChange(of: model.mac) { saved = model.store.macs() }
         .onChange(of: model.state) { saved = model.store.macs() }
+        .onChange(of: presence.lastSeen) { saved = model.store.macs() }
     }
 
     private func startDemo() {
@@ -160,6 +167,7 @@ struct SettingsView: View {
                 } footer: {
                     Text("Fitting resizes the window on the Mac to the size of this screen or iPad window.")
                 }
+                Section("Background") { ThemeSwatches().padding(.vertical, 4) }
                 Section("Paired Macs") {
                     ForEach(macs) { mac in
                         Text(mac.name)

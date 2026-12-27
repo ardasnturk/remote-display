@@ -182,6 +182,11 @@ final class ClientSession: @unchecked Sendable {
         case .clipboard(let text):
             await host?.setClipboard(text)
             return nil
+        case .system(let action):
+            // Lock is a key press; sleep needs nothing.
+            if action == .lock { try requireAccessibility() }
+            await action.perform()
+            return nil
         case .ping(let time):
             return .pong(time)
         }

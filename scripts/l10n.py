@@ -7,7 +7,7 @@
 
 One translation table per language serves all catalogs:
   Sources/RemoteDisplayClient   L("…") calls        → its Resources/Localizable.xcstrings (bundle .module)
-  RemoteDisplayiOS, RemoteDisplayMac (SwiftUI)      → <app>/Resources/Localizable.xcstrings
+  RemoteDisplayiOS, RemoteDisplayMac (SwiftUI)      → each with RemoteDisplayShared, <app>/Resources/Localizable.xcstrings
   Info.plist usage descriptions                     → <app>/Resources/InfoPlist.xcstrings
 """
 import glob
@@ -28,9 +28,9 @@ SKIP = {"Remote Display", "60 fps", "30 fps", "Mac", "⌘%@"}
 PLIST_KEYS = ["NSCameraUsageDescription", "NSLocalNetworkUsageDescription"]
 
 CATALOGS = [
-    ("Sources/RemoteDisplayClient", CLIENT_CONTEXT, "Sources/RemoteDisplayClient/Resources/Localizable.xcstrings"),
-    ("RemoteDisplayiOS", APP_CONTEXT, "RemoteDisplayiOS/Resources/Localizable.xcstrings"),
-    ("RemoteDisplayMac", APP_CONTEXT, "RemoteDisplayMac/Resources/Localizable.xcstrings"),
+    (["Sources/RemoteDisplayClient"], CLIENT_CONTEXT, "Sources/RemoteDisplayClient/Resources/Localizable.xcstrings"),
+    (["RemoteDisplayiOS", "RemoteDisplayShared"], APP_CONTEXT, "RemoteDisplayiOS/Resources/Localizable.xcstrings"),
+    (["RemoteDisplayMac", "RemoteDisplayShared"], APP_CONTEXT, "RemoteDisplayMac/Resources/Localizable.xcstrings"),
 ]
 PLISTS = [
     ("RemoteDisplayiOS/Resources/Info.plist", "RemoteDisplayiOS/Resources/InfoPlist.xcstrings"),
@@ -107,8 +107,8 @@ def catalog(entries, tables):
 
 def main():
     wanted = {}
-    for folder, context, output in CATALOGS:
-        wanted[output] = [(k, k) for k in sorted(keys(folder, context))]
+    for folders, context, output in CATALOGS:
+        wanted[output] = [(k, k) for k in sorted(set().union(*(keys(folder, context) for folder in folders)))]
     for plist, output in PLISTS:
         wanted[output] = sorted((key, text) for text, key in plist_keys(plist).items())
     english = sorted({text for entries in wanted.values() for _, text in entries})

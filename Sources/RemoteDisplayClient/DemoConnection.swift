@@ -38,7 +38,8 @@ final class DemoConnection: DisplayConnection, @unchecked Sendable {
     init(version: String) {
         mac = PairedMac(id: Self.macId, name: DemoContent.macName, publicKey: Data(count: 32), addresses: [], port: 0)
         (events, pushes) = AsyncStream.makeStream(of: HostMessage.self, bufferingPolicy: .bufferingNewest(64))
-        pushes.yield(.status(HostStatus(macName: DemoContent.macName, version: version, screenRecording: true, accessibility: true, model: "MacBook Pro")))
+        pushes.yield(.status(HostStatus(macName: DemoContent.macName, version: version, screenRecording: true, accessibility: true, model: "MacBook Pro (14-inch, Nov 2024)",
+                                          health: MacHealth(battery: 82, onPower: true, freeDisk: 362_000_000_000))))
     }
 
     var isClosed: Bool { lock.withLock { closed } }

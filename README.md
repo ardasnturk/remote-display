@@ -19,6 +19,7 @@ through Tailscale.
 
 **See every window**
 * Every paired Mac on one shelf, reached over the local network or Tailscale as you choose
+* See at a glance which Macs can be reached, their battery and free disk space; lock one or put it to sleep
 * An overview of the Mac's open windows as live thumbnails, with search
 * The Mac's displays, and its apps: tap one to open it on the Mac
 

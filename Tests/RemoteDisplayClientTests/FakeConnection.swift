@@ -7,6 +7,7 @@ import RemoteDisplayKit
 final class FakeConnection: DisplayConnection {
     let mac: PairedMac
     let events: AsyncStream<HostMessage>
+    let path: ConnectionPath? = .local
     private let pushes: AsyncStream<HostMessage>.Continuation
     private let log = Mutex<[ClientMessage]>([])
     private let nextStream = Atomic<UInt32>(1)

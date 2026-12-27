@@ -18,6 +18,8 @@ public enum ClientMessage: Sendable, Hashable {
     case text(String)
     case clipboard(String)
     case ping(Double)
+    /// Only for a Mac that lists the action in its status.
+    case system(SystemAction)
 }
 
 /// Mac → iPhone/iPad.
@@ -110,6 +112,7 @@ extension ControlEnvelope where Message == ClientMessage {
         case .text(let text): try encode("text", id, re, Value(value: text))
         case .clipboard(let text): try encode("clipboard", id, re, Value(value: text))
         case .ping(let time): try encode("ping", id, re, Value(value: time))
+        case .system(let action): try encode("system", id, re, Value(value: action))
         }
     }
 
@@ -135,6 +138,7 @@ extension ControlEnvelope where Message == ClientMessage {
         case "text": message = .text(try payload(Value<String>.self, data).value)
         case "clipboard": message = .clipboard(try payload(Value<String>.self, data).value)
         case "ping": message = .ping(try payload(Value<Double>.self, data).value)
+        case "system": message = .system(try payload(Value<SystemAction>.self, data).value)
         default: throw DisplayError(.invalidRequest, "Unknown message \(header.type).")
         }
         return Self(message, id: header.id, re: header.re)
