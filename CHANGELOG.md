@@ -3,7 +3,7 @@
 All notable changes to Remote Display are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.2.0] — 2026-12-27
 
 ### Added
 - My Macs shows which Macs can be reached, over the local network or Tailscale and how quickly, and when the others were last seen.

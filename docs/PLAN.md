@@ -23,7 +23,7 @@ open source, works on its own, and is also a plugin of
 | Pairing | QR code (Noise IK, like Remote Code); no account, no server |
 | Remote Code | A Display tab on the phone; pairing goes through Remote Code's encrypted channel, so it needs no QR code |
 
-Later (0.2+): the Mac's sound, Shortcuts / Spotlight actions to open a Mac app,
+Later: the Mac's sound, Shortcuts / Spotlight actions to open a Mac app,
 HEVC, a UDP/QUIC transport.
 
 ## Architecture
