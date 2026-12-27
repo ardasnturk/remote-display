@@ -3,12 +3,14 @@
 All notable changes to Remote Display are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.1.8] — 2026-12-27
+
+iPhone and iPad only; the Mac app stays at 0.1.7.
 
 ### Added
 - The iPhone and iPad app opens on My Macs: every paired Mac as a glass card with a drawing of it. A card grows into that Mac's panel, with Whole Screen, Windows and Apps.
 - Choose how to reach each Mac: Automatic (the local network first, then Tailscale), only the local network, or only Tailscale.
-- The Mac tells paired devices its model, so they can draw the right one. With an older Mac app the drawing follows the Mac's name.
+- The drawing follows the Mac's name for now. The next Mac version tells paired devices its model, so they can draw the right one whatever it's called.
 
 ### Changed
 - A new look in light and dark: waves behind the Macs and windows, Liquid Glass on iOS 26 and later.
