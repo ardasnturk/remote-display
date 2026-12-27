@@ -113,7 +113,7 @@ Mac → device, without being asked:
 
 | type | payload |
 |---|---|
-| `status` | `{ macName, version, screenRecording, accessibility }`, after the handshake and when a permission changes |
+| `status` | `{ macName, version, screenRecording, accessibility, model? }`, after the handshake and when a permission changes; `model` is the product name, e.g. "Mac mini (2024)" |
 | `windowsChanged` | windows opened, closed or moved; ask again |
 | `clipboard` | `{ value }`, when the Mac's clipboard changes |
 | `streamEnded` | `{ streamId, reason: closed\|windowClosed\|failed, message? }` |

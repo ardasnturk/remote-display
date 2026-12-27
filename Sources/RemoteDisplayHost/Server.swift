@@ -76,7 +76,7 @@ public final class DisplayHost {
     }
 
     var status: HostStatus {
-        HostStatus(macName: macName, version: version, screenRecording: screenRecording, accessibility: accessibility)
+        HostStatus(macName: macName, version: version, screenRecording: screenRecording, accessibility: accessibility, model: HardwareModel.name)
     }
 
     private func startListener(_ port: UInt16) {

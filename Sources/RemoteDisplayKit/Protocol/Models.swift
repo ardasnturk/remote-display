@@ -279,10 +279,13 @@ public struct HostStatus: Sendable, Hashable, Codable {
     public var version: String
     public var screenRecording: Bool
     public var accessibility: Bool
+    /// The Mac's product name, e.g. "MacBook Pro (14-inch, Nov 2024)"; nil from an older Mac app.
+    public var model: String?
 
-    public init(macName: String, version: String, screenRecording: Bool, accessibility: Bool) {
+    public init(macName: String, version: String, screenRecording: Bool, accessibility: Bool, model: String? = nil) {
         self.macName = macName
         self.version = version
+        self.model = model
         self.screenRecording = screenRecording
         self.accessibility = accessibility
     }

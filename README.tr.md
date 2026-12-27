@@ -18,6 +18,7 @@ bağlanır.
 ## Özellikler
 
 **Tüm pencereleri görün**
+* Eşleştirilmiş tüm Mac'ler tek rafta; seçiminize göre yerel ağdan ya da Tailscale üzerinden bağlanın
 * Mac'teki açık pencerelerin canlı küçük resimleriyle genel görünüm ve arama
 * Mac'in ekranları ve uygulamaları: birine dokunun, Mac'te açılsın
 

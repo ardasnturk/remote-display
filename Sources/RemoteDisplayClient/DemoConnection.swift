@@ -12,7 +12,7 @@ import RemoteDisplayKit
 /// stream view, the panes, the hold menu and zoom all work as they do with a Mac. Typing goes
 /// into the Writer window.
 final class DemoConnection: DisplayConnection, @unchecked Sendable {
-    static let macId = "demo"
+    static let macId = DemoMac.id
 
     let mac: PairedMac
     let events: AsyncStream<HostMessage>
@@ -38,7 +38,7 @@ final class DemoConnection: DisplayConnection, @unchecked Sendable {
     init(version: String) {
         mac = PairedMac(id: Self.macId, name: DemoContent.macName, publicKey: Data(count: 32), addresses: [], port: 0)
         (events, pushes) = AsyncStream.makeStream(of: HostMessage.self, bufferingPolicy: .bufferingNewest(64))
-        pushes.yield(.status(HostStatus(macName: DemoContent.macName, version: version, screenRecording: true, accessibility: true)))
+        pushes.yield(.status(HostStatus(macName: DemoContent.macName, version: version, screenRecording: true, accessibility: true, model: "MacBook Pro")))
     }
 
     var isClosed: Bool { lock.withLock { closed } }

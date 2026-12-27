@@ -18,6 +18,7 @@ through Tailscale.
 ## Features
 
 **See every window**
+* Every paired Mac on one shelf, reached over the local network or Tailscale as you choose
 * An overview of the Mac's open windows as live thumbnails, with search
 * The Mac's displays, and its apps: tap one to open it on the Mac
 

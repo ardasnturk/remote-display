@@ -55,9 +55,23 @@ public struct PairingStore: Sendable {
         UserDefaults.standard.set(try? DisplayJSON.encode(list), forKey: defaultsKey)
     }
 
+    public func mac(_ id: String) -> PairedMac? {
+        macs().first { $0.id == id }
+    }
+
+    /// Changes a saved Mac without moving it to the front of the list.
+    public func update(_ mac: PairedMac) {
+        UserDefaults.standard.set(try? DisplayJSON.encode(macs().map { $0.id == mac.id ? mac : $0 }), forKey: defaultsKey)
+    }
+
     public func remove(_ id: String) {
         UserDefaults.standard.set(try? DisplayJSON.encode(macs().filter { $0.id != id }), forKey: defaultsKey)
     }
+}
+
+/// The pretend Mac's ID, known on every platform; it is never saved.
+enum DemoMac {
+    static let id = "demo"
 }
 
 /// Everything the screens show about one Mac, and the actions on it.
@@ -103,6 +117,8 @@ public final class DisplayModel {
     public let store: PairingStore
     public let device: DeviceInfo
     @ObservationIgnored private(set) var client: (any DisplayConnection)?
+    /// Counts connection attempts, so an answer to an earlier one can't replace a later choice.
+    @ObservationIgnored private var attempt = 0
     @ObservationIgnored private var listening: Task<Void, Never>?
     @ObservationIgnored private var iconRequests = Set<String>()
     @ObservationIgnored private var thumbnailRequests = Set<UInt32>()
@@ -137,7 +153,10 @@ public final class DisplayModel {
     public func pair(_ pairing: PairingPayload, hints: [String] = []) async {
         await run {
             let client = try await DisplayClient.pair(pairing, identity: try self.store.identity(), device: self.device, hints: hints)
-            self.store.save(client.mac)
+            // Saved at once: the code works only once, even if another Mac is chosen meanwhile.
+            var mac = client.mac
+            mac.model = self.store.mac(mac.id)?.model
+            self.store.save(mac)
             return client
         }
     }
@@ -162,13 +181,22 @@ public final class DisplayModel {
         #if os(iOS)
         if mac.id == DemoConnection.macId { return await startDemo() }
         #endif
-        if self.mac?.id == mac.id, isConnected { return }
+        if self.mac?.id == mac.id, isConnected || state == .connecting { return }
+        if self.mac?.id != mac.id { clearLists() }
         self.mac = mac
         await run {
-            let client = try await DisplayClient.connect(to: mac, identity: try self.store.identity(), device: self.device)
-            self.store.save(client.mac)
-            return client
+            try await DisplayClient.connect(to: mac, identity: try self.store.identity(), device: self.device)
         }
+    }
+
+    /// Chooses the way to `mac` and remembers it. The Mac being used is connected again that way.
+    public func setRoute(_ route: ConnectionRoute, for mac: PairedMac) async {
+        guard mac.id != DemoMac.id, var saved = store.mac(mac.id), (saved.route ?? .automatic) != route else { return }
+        saved.route = route
+        store.update(saved)
+        guard self.mac?.id == mac.id else { return }
+        disconnect()
+        await connect(saved)
     }
 
     /// Reconnects to the last Mac, for example when the app returns to the foreground.
@@ -181,14 +209,24 @@ public final class DisplayModel {
         disconnect()
         state = .connecting
         failureCode = nil
+        let attempt = attempt
         do {
             let client = try await connect()
+            guard attempt == self.attempt else { return client.close() }
             self.client = client
-            mac = client.mac
+            var connected = client.mac
+            if connected.id != DemoMac.id {
+                // The Mac doesn't know what this device keeps about it.
+                connected.model = connected.model ?? store.mac(connected.id)?.model
+                store.save(connected)
+            }
+            if mac?.id != connected.id { clearLists() }
+            mac = connected
             state = .connected
             listen(client)
             await refresh()
         } catch {
+            guard attempt == self.attempt else { return }
             switch error {
             case let error as DisplayError: failureCode = error.code
             case .rejected(let error) as HandshakeError: failureCode = error.code
@@ -199,12 +237,13 @@ public final class DisplayModel {
     }
 
     public func disconnect() {
+        attempt += 1
         listening?.cancel()
         client?.close()
         client = nil
         streams.removeAll()
         windowsRefusal = nil
-        if state == .connected { state = .idle }
+        if state == .connected || state == .connecting { state = .idle }
     }
 
     public func forget(_ mac: PairedMac) {
@@ -252,7 +291,9 @@ public final class DisplayModel {
             for await message in client.events {
                 guard let self else { return }
                 switch message {
-                case .status(let status): self.status = status
+                case .status(let status):
+                    self.status = status
+                    self.remember(model: status.model)
                 case .windowsChanged: await self.refreshWindows()
                 case .clipboard(let text): SystemClipboard.string = text
                 case .streamEnded(let ended): self.streams.ended(ended)
@@ -267,6 +308,25 @@ public final class DisplayModel {
             self.streams.removeAll()
             self.state = .failed(L("The connection to the Mac was lost."))
         }
+    }
+
+    /// Nothing of the Mac used before may show under another Mac's name.
+    private func clearLists() {
+        status = nil
+        windows = []
+        displays = []
+        apps = []
+        thumbnails = [:]
+        lastError = nil
+    }
+
+    private func remember(model: String?) {
+        guard let model, var mac, mac.model != model else { return }
+        mac.model = model
+        self.mac = mac
+        guard var saved = store.mac(mac.id) else { return }
+        saved.model = model
+        store.update(saved)
     }
 
     // MARK: Lists

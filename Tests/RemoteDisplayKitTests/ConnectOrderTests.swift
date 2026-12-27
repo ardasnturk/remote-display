@@ -17,4 +17,15 @@ struct ConnectOrderTests {
         #expect(schedule[2].delay >= DisplayClient.tailscaleDelay)
         #expect(schedule[3].delay > schedule[2].delay)
     }
+
+    @Test func aChosenRouteLeavesTheOtherOut() {
+        let addresses = [
+            HostAddress(host: "100.101.102.103", kind: .tailscale),
+            HostAddress(host: "192.168.1.34", kind: .local),
+        ]
+        #expect(DisplayClient.schedule(addresses, route: .local).map(\.host) == ["192.168.1.34"])
+        let tailscale = DisplayClient.schedule(addresses, route: .tailscale)
+        #expect(tailscale.map(\.host) == ["100.101.102.103"])
+        #expect(tailscale[0].delay == .zero)
+    }
 }

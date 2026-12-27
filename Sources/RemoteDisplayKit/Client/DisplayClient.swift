@@ -10,6 +10,10 @@ public struct PairedMac: Sendable, Hashable, Codable, Identifiable {
     public var addresses: [HostAddress]
     public var port: Int
     public var pairedAt: Date
+    /// The Mac's product name, once it has said so.
+    public var model: String?
+    /// The way chosen on this device; nil means automatic.
+    public var route: ConnectionRoute?
 
     public init(id: String, name: String, publicKey: Data, addresses: [HostAddress], port: Int, pairedAt: Date = Date()) {
         self.id = id
@@ -20,10 +24,18 @@ public struct PairedMac: Sendable, Hashable, Codable, Identifiable {
         self.pairedAt = pairedAt
     }
 
+    /// What to draw for this Mac. Its name often says it when an older Mac doesn't send its model.
+    public var kind: MacKind { MacKind(model: model ?? name) }
+
     public init?(pairing: PairingPayload) {
         guard let key = pairing.publicKey, let id = pairing.macId else { return nil }
         self.init(id: id, name: pairing.name, publicKey: key, addresses: pairing.addresses, port: pairing.port)
     }
+}
+
+extension HostAddress.Kind {
+    /// Reached through Tailscale rather than the local network.
+    public var isTailscale: Bool { self == .tailscale || self == .magicDNS }
 }
 
 /// Who this device is, as the Mac sees it.
@@ -78,21 +90,25 @@ public final class DisplayClient: Sendable {
     static let tailscaleDelay: Duration = .milliseconds(1500)
 
     /// When to try each address: local ones (and Bonjour) at once, a little apart; Tailscale after `tailscaleDelay`.
-    static func schedule(_ addresses: [HostAddress]) -> [(host: String, delay: Duration)] {
+    /// A chosen `route` leaves the other addresses out, and Tailscale then needn't wait.
+    static func schedule(_ addresses: [HostAddress], route: ConnectionRoute = .automatic) -> [(host: String, delay: Duration)] {
         var seen = Set<String>()
         let unique = addresses.filter { seen.insert($0.host).inserted }
-        let local = unique.filter { $0.kind == .local || $0.kind == .hint }
-        let remote = unique.filter { $0.kind == .tailscale || $0.kind == .magicDNS }
+        let local = route == .tailscale ? [] : unique.filter { !$0.kind.isTailscale }
+        let remote = route == .local ? [] : unique.filter { $0.kind.isTailscale }
+        let remoteStart = route == .tailscale ? .zero : tailscaleDelay
         return local.enumerated().map { ($1.host, .milliseconds(120 * $0)) }
-            + remote.enumerated().map { ($1.host, tailscaleDelay + .milliseconds(120 * $0)) }
+            + remote.enumerated().map { ($1.host, remoteStart + .milliseconds(120 * $0)) }
     }
 
     /// Connects to an already paired Mac: local addresses and Bonjour first, then Tailscale; first answer wins.
+    /// `mac.route` can limit it to one of the two.
     public static func connect(
         to mac: PairedMac, identity: IdentityKeyPair, device: DeviceInfo, mode: ClientHello.Mode = .connect, token: String? = nil
     ) async throws -> DisplayClient {
         let port = UInt16(clamping: mac.port)
-        let candidates = schedule(mac.addresses)
+        let route = mac.route ?? .automatic
+        let candidates = schedule(mac.addresses, route: route)
         // Each attempt answers a transport or its error; no state is shared between them.
         enum Attempt: Sendable {
             case connected(TCPFrameTransport, String)
@@ -110,11 +126,11 @@ public final class DisplayClient: Sendable {
                     }
                 }
             }
-            group.addTask {
+            if route != .tailscale { group.addTask {
                 guard let endpoint = await BonjourLookup.find(macId: mac.id, timeout: 3),
                       let transport = try? await TCPFrameTransport.connect(to: endpoint, timeout: 5) else { return .failed(nil) }
                 return .connected(transport, "Bonjour")
-            }
+            } }
             var found: (TCPFrameTransport, String)?
             var lastError: (any Error)?
             for await attempt in group {

@@ -12,8 +12,11 @@ public struct DisplayStyle {
     public var cardFill: AnyShapeStyle
     /// Fill of the whole-screen cards.
     public var screenFill: AnyShapeStyle
+    /// Fill of a panel around each picture and its name; nil for no panel.
+    public var panel: AnyShapeStyle?
 
-    public init(background: AnyView? = nil, cardFill: AnyShapeStyle, screenFill: AnyShapeStyle) {
+    public init(background: AnyView? = nil, cardFill: AnyShapeStyle, screenFill: AnyShapeStyle, panel: AnyShapeStyle? = nil) {
+        self.panel = panel
         self.background = background
         self.cardFill = cardFill
         self.screenFill = screenFill
@@ -24,6 +27,17 @@ public struct DisplayStyle {
             cardFill: AnyShapeStyle(.quaternary.opacity(0.6)),
             screenFill: AnyShapeStyle(LinearGradient(colors: [.blue.opacity(0.55), .indigo.opacity(0.75)], startPoint: .topLeading, endPoint: .bottomTrailing))
         )
+    }
+}
+
+/// The panel around a card, when the style has one.
+private struct CardPanel: ViewModifier {
+    @Environment(\.displayStyle) private var style
+
+    func body(content: Content) -> some View {
+        content
+            .padding(style.panel == nil ? 0 : 10)
+            .background(style.panel ?? AnyShapeStyle(.clear), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 }
 
@@ -56,8 +70,7 @@ public struct DisplayRootView: View {
 
     public var body: some View {
         NavigationStack(path: $path) {
-            content
-                .navigationTitle(model.mac?.name ?? L("Mac"))
+            DisplayContentView(model: model, open: { path.append($0) }, openInNewWindow: openInNewWindow)
                 .toolbar {
                     if let accessory { ToolbarItem(placement: .topBarLeading) { accessory } }
                 }
@@ -69,11 +82,30 @@ public struct DisplayRootView: View {
             if phase == .active { Task { await model.reconnect() } }
         }
     }
+}
+
+/// The overview of one Mac, or how connecting to it goes, for an app with its own navigation.
+public struct DisplayContentView: View {
+    @Bindable var model: DisplayModel
+    var startAt: OverviewSection?
+    var open: (StreamTarget) -> Void
+    var openInNewWindow: ((StreamTarget) -> Void)?
+
+    public init(model: DisplayModel, startAt: OverviewSection? = nil, open: @escaping (StreamTarget) -> Void, openInNewWindow: ((StreamTarget) -> Void)? = nil) {
+        self.model = model
+        self.startAt = startAt
+        self.open = open
+        self.openInNewWindow = openInNewWindow
+    }
+
+    public var body: some View {
+        content.navigationTitle(model.mac?.name ?? L("Mac"))
+    }
 
     @ViewBuilder private var content: some View {
         switch model.state {
         case .connected:
-            OverviewView(model: model, open: { path.append($0) }, openInNewWindow: openInNewWindow)
+            OverviewView(model: model, startAt: startAt, open: open, openInNewWindow: openInNewWindow)
         case .connecting, .idle:
             ProgressView(L("Connecting…"))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -90,17 +122,25 @@ public struct DisplayRootView: View {
     }
 }
 
+/// A part of the overview to start at.
+public enum OverviewSection: Hashable, Sendable {
+    case apps
+}
+
 /// Every window, display and app on the Mac, with search.
 public struct OverviewView: View {
     @Bindable var model: DisplayModel
     var open: (StreamTarget) -> Void
     var openInNewWindow: ((StreamTarget) -> Void)?
+    var startAt: OverviewSection?
     @State private var search = ""
+    @State private var started = false
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.displayStyle) private var style
 
-    public init(model: DisplayModel, open: @escaping (StreamTarget) -> Void, openInNewWindow: ((StreamTarget) -> Void)? = nil) {
+    public init(model: DisplayModel, startAt: OverviewSection? = nil, open: @escaping (StreamTarget) -> Void, openInNewWindow: ((StreamTarget) -> Void)? = nil) {
         self.model = model
+        self.startAt = startAt
         self.open = open
         self.openInNewWindow = openInNewWindow
     }
@@ -118,6 +158,17 @@ public struct OverviewView: View {
     }
 
     public var body: some View {
+        ScrollViewReader { proxy in
+            list.onChange(of: apps.isEmpty, initial: true) { _, empty in
+                // The apps arrive after the windows. Only the first time: later the list stays put.
+                guard !empty, !started, let startAt else { return }
+                started = true
+                Task { proxy.scrollTo(startAt, anchor: .top) }
+            }
+        }
+    }
+
+    private var list: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 if let status = model.status, !status.screenRecording || !status.accessibility {
@@ -184,6 +235,7 @@ public struct OverviewView: View {
                             }
                         }
                     }
+                    .id(OverviewSection.apps)
                 }
             }
             .padding()
@@ -244,6 +296,7 @@ struct WindowCard: View {
                 }
             }
         }
+        .modifier(CardPanel())
         .contentShape(Rectangle())
         .opacity(window.isOnScreen ? 1 : 0.7)
         .onAppear { model.loadThumbnail(window) }
@@ -324,6 +377,7 @@ struct DisplayCard: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
+        .modifier(CardPanel())
         .contentShape(Rectangle())
     }
 }

@@ -5,7 +5,7 @@ import RemoteDisplayKit
 
 /// A Mac that answers in memory and records what the viewer sends.
 final class FakeConnection: DisplayConnection {
-    let mac = PairedMac(id: "fake", name: "Fake Mac", publicKey: Data(count: 32), addresses: [], port: 47900)
+    let mac: PairedMac
     let events: AsyncStream<HostMessage>
     private let pushes: AsyncStream<HostMessage>.Continuation
     private let log = Mutex<[ClientMessage]>([])
@@ -14,12 +14,14 @@ final class FakeConnection: DisplayConnection {
     /// How long the Mac takes to start a stream.
     let openDelay: Duration
 
-    init(openDelay: Duration = .zero) {
+    init(id: String = "fake", openDelay: Duration = .zero) {
+        mac = PairedMac(id: id, name: "Fake Mac", publicKey: Data(count: 32), addresses: [], port: 47900)
         self.openDelay = openDelay
         (events, pushes) = AsyncStream.makeStream(of: HostMessage.self)
     }
 
-    var isClosed: Bool { false }
+    var isClosed: Bool { closed.load(ordering: .relaxed) }
+    private let closed = Atomic<Bool>(false)
     var messages: [ClientMessage] { log.withLock { $0 } }
     var openedStreams: Int { messages.filter { if case .openStream = $0 { true } else { false } }.count }
 
@@ -39,7 +41,9 @@ final class FakeConnection: DisplayConnection {
     }
 
     func onVideo(_ streamId: UInt32, _ handler: (@Sendable (VideoPacket) -> Void)?) {}
-    func close() {}
+    func close() { closed.store(true, ordering: .relaxed) }
+
+    func push(_ message: HostMessage) { pushes.yield(message) }
 
     /// The connection drops.
     func drop() { pushes.finish() }

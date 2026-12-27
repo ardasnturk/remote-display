@@ -9,7 +9,10 @@
 /* Begin PBXBuildFile section */
 		033D48150BEAC2F2DC7150A8 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DA9FDEABF0A14E6C49CC6C75 /* PrivacyInfo.xcprivacy */; };
 		04A75532FFF779A34A3B14D7 /* StreamWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BD01C311656C5786FB7737D /* StreamWindow.swift */; };
+		0CA39B30C8F630FF8BAB6E54 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0C4A83DB888DE87F0F3FBC /* Theme.swift */; };
+		0E31FD624C9B3884060FBB3D /* Shelf.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61F029EE2B0589221AD0FB05 /* Shelf.swift */; };
 		0F2056D1A58EE66397690E54 /* MacStreamView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FB491633CE7EB837C60CC24 /* MacStreamView.swift */; };
+		183D09C7D1EC72BA734E3CB6 /* MacPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B1B752B1664E4A6B469036D /* MacPanel.swift */; };
 		1985A3F3940707480D69B3A1 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 216A57A5C93229BA977A27F9 /* Localizable.xcstrings */; };
 		1C1C76DC9C1F1E027C420A9C /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 67FD5BC14A3ED2BDA2B68D40 /* InfoPlist.xcstrings */; };
 		2EB62A94A5F81991C15DB3EF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9449288A480DC8DB47300A70 /* Assets.xcassets */; };
@@ -21,6 +24,7 @@
 		7834226D64820140C67EF938 /* Onboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 744B6C2403A03CD143B028B5 /* Onboarding.swift */; };
 		78A6937F7E97158104443B6A /* RemoteDisplayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E2AB2535C6091081250FF52 /* RemoteDisplayApp.swift */; };
 		95217C4B0D63D5EF641C547C /* UpdateInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDF4F2D8DDFA510E242F23BA /* UpdateInstaller.swift */; };
+		A47283EFBC4FE22928DBC4B3 /* MacArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8109F6913A99A601A2E6D0B /* MacArt.swift */; };
 		B38F01364BCD4377B09190E6 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 22F93A178BD34C4C9463B643 /* Localizable.xcstrings */; };
 		B80696B52C1DDE1D6B97FB3E /* AppUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27191587D4BB180A0041D4D5 /* AppUpdater.swift */; };
 		C6276ED007ADAF62BED1BFD7 /* RemoteDisplayKit in Frameworks */ = {isa = PBXBuildFile; productRef = EE4F6FB7BBA9B7E92EC24F64 /* RemoteDisplayKit */; };
@@ -35,6 +39,8 @@
 /* Begin PBXFileReference section */
 		03EDE2633CC7556B9F5B0283 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		0D62D96B715C91F959A43958 /* remote-display */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "remote-display"; path = .; sourceTree = SOURCE_ROOT; };
+		1A0C4A83DB888DE87F0F3FBC /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		1B1B752B1664E4A6B469036D /* MacPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacPanel.swift; sourceTree = "<group>"; };
 		216A57A5C93229BA977A27F9 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		22F93A178BD34C4C9463B643 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		27191587D4BB180A0041D4D5 /* AppUpdater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdater.swift; sourceTree = "<group>"; };
@@ -43,6 +49,7 @@
 		4228CE6B513D06741CCE02B8 /* RemoteDisplayMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = RemoteDisplayMac.entitlements; sourceTree = "<group>"; };
 		5BD01C311656C5786FB7737D /* StreamWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamWindow.swift; sourceTree = "<group>"; };
 		61DDEFD8FC3DDFD9774B79C2 /* Onboarding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Onboarding.swift; sourceTree = "<group>"; };
+		61F029EE2B0589221AD0FB05 /* Shelf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shelf.swift; sourceTree = "<group>"; };
 		64329C01F5C9EDE5F654BE35 /* UpdateCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateCore.swift; sourceTree = "<group>"; };
 		67FD5BC14A3ED2BDA2B68D40 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		68DE28A8E80797F8A59F289F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -53,6 +60,7 @@
 		9359168B5F9C973191B2161E /* ViewerWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerWindow.swift; sourceTree = "<group>"; };
 		9449288A480DC8DB47300A70 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A4F996A2F65B482A232C8098 /* RemoteDisplayApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteDisplayApp.swift; sourceTree = "<group>"; };
+		A8109F6913A99A601A2E6D0B /* MacArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacArt.swift; sourceTree = "<group>"; };
 		BE2EC695521FFC056A2BFBC4 /* RemoteDisplayiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RemoteDisplayiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DA9FDEABF0A14E6C49CC6C75 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F51B29A6DEA1A9DC97321475 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -175,8 +183,12 @@
 		EC00D40E6434EF3D4871BF8F /* App */ = {
 			isa = PBXGroup;
 			children = (
+				A8109F6913A99A601A2E6D0B /* MacArt.swift */,
+				1B1B752B1664E4A6B469036D /* MacPanel.swift */,
 				61DDEFD8FC3DDFD9774B79C2 /* Onboarding.swift */,
 				A4F996A2F65B482A232C8098 /* RemoteDisplayApp.swift */,
+				61F029EE2B0589221AD0FB05 /* Shelf.swift */,
+				1A0C4A83DB888DE87F0F3FBC /* Theme.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -318,8 +330,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A47283EFBC4FE22928DBC4B3 /* MacArt.swift in Sources */,
+				183D09C7D1EC72BA734E3CB6 /* MacPanel.swift in Sources */,
 				6067A7D7976B71CDA4BDEA2D /* Onboarding.swift in Sources */,
 				D0E048332F12EDE133340C8B /* RemoteDisplayApp.swift in Sources */,
+				0E31FD624C9B3884060FBB3D /* Shelf.swift in Sources */,
+				0CA39B30C8F630FF8BAB6E54 /* Theme.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
