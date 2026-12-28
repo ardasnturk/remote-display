@@ -194,6 +194,8 @@ final class ClientSession: @unchecked Sendable {
             try await ScreenLock.system.unlock(password: password)
             await host?.refreshPermissions()
             return nil
+        case .load:
+            return .load(try await LoadMeter.shared.read())
         case .ping(let time):
             return .pong(time)
         }

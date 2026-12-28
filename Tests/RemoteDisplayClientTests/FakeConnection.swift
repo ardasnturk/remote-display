@@ -37,6 +37,7 @@ final class FakeConnection: DisplayConnection {
             return .streamStarted(StreamInfo(streamId: id, target: request.target, width: 1600, height: 1000, title: "Doc", appName: "App"))
         case .listWindows: return .windows(WindowList(windows: [], displays: []))
         case .listApps: return .apps([])
+        case .load: return .load(MacLoad(cpu: 0.5, memory: 0.25, received: 2000, sent: 1000))
         default: return .ok
         }
     }

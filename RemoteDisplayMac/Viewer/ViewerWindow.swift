@@ -15,6 +15,7 @@ struct ViewerWindow: View {
     @State private var search = ""
     @State private var asked: SystemAction?
     @State private var monitor = ConnectionMonitor()
+    @State private var load = LoadMonitor()
 
     private var model: DisplayModel { app.viewer }
     private var presence: MacPresence { app.presence }
@@ -112,6 +113,9 @@ struct ViewerWindow: View {
             VStack(alignment: .leading, spacing: 22) {
                 header(mac, ready: ready)
                 if ready {
+                    if model.reportsLoad {
+                        LoadView(monitor: load).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                    }
                     targets
                 } else if current, case .failed(let message) = model.state {
                     VStack(alignment: .leading, spacing: 12) {
@@ -129,6 +133,7 @@ struct ViewerWindow: View {
         .searchable(text: $search, placement: .toolbar, prompt: Text("Search Windows"))
         .navigationTitle(mac.name)
         .task(id: ready) { if ready { await monitor.run(model) } }
+        .task(id: ready && model.reportsLoad) { if ready { await load.run(model) } }
     }
 
     private func header(_ mac: PairedMac, ready: Bool) -> some View {

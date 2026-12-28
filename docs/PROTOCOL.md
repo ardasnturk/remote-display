@@ -102,6 +102,7 @@ Device → Mac:
 | `ping` | `{ value }` | `pong` |
 | `system` | `{ value: lock\|sleep }`, only when `status.actions` lists it | `ok` |
 | `unlock` | `{ value: password }`, only when `status.locked` is present. The Mac types it only while it is at its lock screen, once, and doesn't keep it | `ok` once the Mac is unlocked, or `error` with `unlockFailed` |
+| `load` | none, only when `status.reportsLoad` is true. The Mac measures only when asked | `load` with `{ cpu, memory, received, sent }`: shares `0…1` and bytes per second |
 
 Pointer and scroll positions are `0…1` inside the streamed picture. The Mac
 works out the screen point from the window's current frame.
@@ -115,7 +116,7 @@ Mac → device, without being asked:
 
 | type | payload |
 |---|---|
-| `status` | `{ macName, version, screenRecording, accessibility, model?, health?, actions?, locked? }`, after the handshake and when any of it changes; `health` is `{ battery?, onPower?, freeDisk? }` (percent, bytes); `actions` lists the `system` actions the Mac takes; `locked` says whether the Mac is at its lock screen; `model` is the product name, e.g. "Mac mini (2024)" |
+| `status` | `{ macName, version, screenRecording, accessibility, model?, health?, actions?, locked?, reportsLoad? }`, after the handshake and when any of it changes; `health` is `{ battery?, onPower?, freeDisk? }` (percent, bytes); `actions` lists the `system` actions the Mac takes; `locked` says whether the Mac is at its lock screen; `model` is the product name, e.g. "Mac mini (2024)" |
 | `windowsChanged` | windows opened, closed or moved; ask again |
 | `clipboard` | `{ value }`, when the Mac's clipboard changes |
 | `streamEnded` | `{ streamId, reason: closed\|windowClosed\|failed, message? }` |

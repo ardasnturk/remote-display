@@ -113,7 +113,7 @@ public final class DisplayHost {
 
     var status: HostStatus {
         HostStatus(macName: macName, version: version, screenRecording: screenRecording, accessibility: accessibility, model: HardwareModel.name,
-                   health: health, actions: SystemAction.allCases.map(\.rawValue), locked: locked)
+                   health: health, actions: SystemAction.allCases.map(\.rawValue), locked: locked, reportsLoad: true)
     }
 
     private func startListener(_ port: UInt16) {

@@ -295,6 +295,12 @@ T = {
 "Sleep": ("Ruhezustand", "Reposo", "Suspendre l’activité", "Stop", "スリープ", "잠자기", "Repouso", "Uyut", "睡眠"),
 "The Mac Didn't Do That": ("Der Mac hat das nicht ausgeführt", "El Mac no lo ha hecho", "Le Mac ne l’a pas fait", "Il Mac non l’ha eseguito", "Macで実行できませんでした", "Mac에서 실행하지 못함", "O Mac não fez isso", "Mac Bunu Yapamadı", "Mac 未能执行此操作"),
 "The connection ends, and you can't wake it from here.": ("Die Verbindung wird beendet und du kannst ihn von hier aus nicht aufwecken.", "La conexión terminará y no podrás activarlo desde aquí.", "La connexion prendra fin et vous ne pourrez pas le réactiver d’ici.", "La connessione terminerà e non potrai riattivarlo da qui.", "接続が終了し、ここからスリープ解除することはできません。", "연결이 종료되며 여기에서 깨울 수 없습니다.", "A conexão será encerrada e não será possível despertá-lo daqui.", "Bağlantı biter ve Mac'i buradan uyandıramazsınız.", "连接会断开，而且无法从这里唤醒它。"),
+# How busy a Mac is
+"CPU": ("CPU", "CPU", "CPU", "CPU", "CPU", "CPU", "CPU", "CPU", "CPU"),
+"Memory": ("Speicher", "Memoria", "Mémoire", "Memoria", "メモリ", "메모리", "Memória", "Bellek", "内存"),
+"Network": ("Netzwerk", "Red", "Réseau", "Rete", "ネットワーク", "네트워크", "Rede", "Ağ", "网络"),
+"Received: %@": ("Empfangen: %@", "Recibido: %@", "Reçu : %@", "Ricevuti: %@", "受信：%@", "받음: %@", "Recebido: %@", "Alınan: %@", "已接收：%@"),
+"Sent: %@": ("Gesendet: %@", "Enviado: %@", "Envoyé : %@", "Inviati: %@", "送信：%@", "보냄: %@", "Enviado: %@", "Gönderilen: %@", "已发送：%@"),
 # Control pack: trackpad, Quick Open, unlocking, staying awake
 "Keep This Mac Awake": ("Diesen Mac wach halten", "Mantener este Mac activo", "Garder ce Mac éveillé", "Tieni attivo questo Mac", "このMacをスリープさせない", "이 Mac을 깨어 있게 유지", "Manter Este Mac Ativo", "Bu Mac'i Uyanık Tut", "保持这台 Mac 唤醒"),
 "While it's plugged in, so your devices can always reach it.": ("Solange er am Strom hängt, damit deine Geräte ihn immer erreichen.", "Mientras esté enchufado, para que tus dispositivos siempre puedan acceder a él.", "Tant qu’il est branché, pour que vos appareils puissent toujours le joindre.", "Finché è collegato alla corrente, così i tuoi dispositivi possono sempre raggiungerlo.", "電源に接続している間、デバイスからいつでも接続できます。", "전원에 연결되어 있는 동안 기기에서 항상 연결할 수 있습니다.", "Enquanto estiver na tomada, para que seus dispositivos sempre o alcancem.", "Prize takılıyken; böylece aygıtlarınız ona her zaman ulaşabilir.", "接通电源时保持唤醒，让你的设备随时都能连接。"),

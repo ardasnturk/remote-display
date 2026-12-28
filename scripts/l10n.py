@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGUAGES = ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "tr", "zh-Hans"]
 APP_CONTEXT = re.compile(
     r'(?:\b(?:Text|Button|Label|Toggle|Section|Picker|LabeledContent|ProgressView|ContentUnavailableView|DisclosureGroup|Menu|Link|Window|MenuBarExtra|GroupBox)\(\s*'
-    r'|String\(localized:\s*|title:\s*|help:\s*|description: Text\(|\brow\(|detail: |\.help\(|\.navigationTitle\(|\? "|: ")$'
+    r'|String\(localized:\s*|title:\s*|help:\s*|description: Text\(|\b(?:row|column)\(|detail: |\.help\(|\.navigationTitle\(|\? "|: ")$'
 )
 CLIENT_CONTEXT = re.compile(r'\bL\(\s*$|\? L\("$')
 SKIP = {"Remote Display", "60 fps", "30 fps", "Mac", "⌘%@"}

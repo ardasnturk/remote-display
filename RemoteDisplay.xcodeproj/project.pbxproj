@@ -19,6 +19,7 @@
 		2EB62A94A5F81991C15DB3EF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9449288A480DC8DB47300A70 /* Assets.xcassets */; };
 		3F8552EDC05D9628539A3955 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 68DE28A8E80797F8A59F289F /* Assets.xcassets */; };
 		43E9DD54D1C7891ABD086BD0 /* RemoteDisplayClient in Frameworks */ = {isa = PBXBuildFile; productRef = E6D93BE637C1D311179373F1 /* RemoteDisplayClient */; };
+		450ECD95C7426AFFF25D1ADF /* LoadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA55788A6759D30D79F5AB90 /* LoadView.swift */; };
 		4F3EF955F88C29A0E0ECB750 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8A1DE7CE86630E185F4F8655 /* InfoPlist.xcstrings */; };
 		52494D97E14757A87120E472 /* ShelfTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89DCF9648FA12111AC6B713F /* ShelfTheme.swift */; };
 		54D430A2BA6DBF290BE20CE0 /* RemoteDisplayKit in Frameworks */ = {isa = PBXBuildFile; productRef = A0020A894C9711CE41C37518 /* RemoteDisplayKit */; };
@@ -30,6 +31,7 @@
 		7A113B25FE1372B015857167 /* MacCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78721F766BC4C95AFB275E77 /* MacCard.swift */; };
 		8A1B0F02DC3CBB0CC9562087 /* ShelfTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89DCF9648FA12111AC6B713F /* ShelfTheme.swift */; };
 		95217C4B0D63D5EF641C547C /* UpdateInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDF4F2D8DDFA510E242F23BA /* UpdateInstaller.swift */; };
+		A4862930E74F0A9B04EFCCDD /* LoadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA55788A6759D30D79F5AB90 /* LoadView.swift */; };
 		A715982C58C778AE82FC0D14 /* MacArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43D108D453877629C78FA037 /* MacArt.swift */; };
 		B38F01364BCD4377B09190E6 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 22F93A178BD34C4C9463B643 /* Localizable.xcstrings */; };
 		B3EA25794352E66F7F80B3BB /* MacCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78721F766BC4C95AFB275E77 /* MacCard.swift */; };
@@ -74,6 +76,7 @@
 		BE2EC695521FFC056A2BFBC4 /* RemoteDisplayiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RemoteDisplayiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D383DD64061CFDE592908E92 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		DA9FDEABF0A14E6C49CC6C75 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		EA55788A6759D30D79F5AB90 /* LoadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadView.swift; sourceTree = "<group>"; };
 		F51B29A6DEA1A9DC97321475 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		FDF4F2D8DDFA510E242F23BA /* UpdateInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateInstaller.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -157,6 +160,7 @@
 		88278CDA6287C37044CD1F52 /* RemoteDisplayShared */ = {
 			isa = PBXGroup;
 			children = (
+				EA55788A6759D30D79F5AB90 /* LoadView.swift */,
 				43D108D453877629C78FA037 /* MacArt.swift */,
 				78721F766BC4C95AFB275E77 /* MacCard.swift */,
 				861453DEBC563A74F8337151 /* QuickActions.swift */,
@@ -352,6 +356,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				450ECD95C7426AFFF25D1ADF /* LoadView.swift in Sources */,
 				78B37ACBCB22498D7D1181A8 /* MacArt.swift in Sources */,
 				B3EA25794352E66F7F80B3BB /* MacCard.swift in Sources */,
 				183D09C7D1EC72BA734E3CB6 /* MacPanel.swift in Sources */,
@@ -369,6 +374,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B80696B52C1DDE1D6B97FB3E /* AppUpdater.swift in Sources */,
+				A4862930E74F0A9B04EFCCDD /* LoadView.swift in Sources */,
 				A715982C58C778AE82FC0D14 /* MacArt.swift in Sources */,
 				7A113B25FE1372B015857167 /* MacCard.swift in Sources */,
 				0F2056D1A58EE66397690E54 /* MacStreamView.swift in Sources */,
@@ -443,7 +449,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 5JMD3VSD7N;
@@ -461,7 +467,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 0.3.0;
+				MARKETING_VERSION = 0.4.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -508,7 +514,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = 5JMD3VSD7N;
@@ -532,7 +538,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 0.3.0;
+				MARKETING_VERSION = 0.4.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;

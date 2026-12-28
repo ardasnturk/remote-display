@@ -34,6 +34,7 @@ through Tailscale.
 
 **Switch like apps**
 * Quick Open: type a few letters of a window or app
+* See how busy a Mac is: processor, memory and network, live
 * ⌘1 to ⌘9 jump to a window, ⌃Tab and ⌃⇧Tab go to the next and previous one
 * On iPad, each Mac window can be an iPad window of its own, next to your iPad apps
 

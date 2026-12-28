@@ -355,6 +355,16 @@ public final class DisplayModel {
         return (ContinuousClock.now - start) / .milliseconds(1)
     }
 
+    /// Whether the connected Mac says how busy it is.
+    public var reportsLoad: Bool { isConnected && status?.reportsLoad == true }
+
+    /// How busy the Mac is right now; nil when it doesn't say.
+    func load() async -> MacLoad? {
+        // An older Mac app drops the connection on messages it doesn't know.
+        guard reportsLoad, let client, case .load(let load) = try? await client.request(.load, timeout: 5) else { return nil }
+        return load
+    }
+
     /// What the connected Mac can be told to do.
     public var actions: [SystemAction] {
         isConnected ? (status?.actions ?? []).compactMap(SystemAction.init) : []

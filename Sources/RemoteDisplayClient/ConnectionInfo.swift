@@ -115,13 +115,19 @@ public struct ConnectionInfoView: View {
     }
 }
 
-/// A line through `values`, the newest at the trailing edge, scaled to the highest.
-struct Sparkline: Shape {
+/// A line through `values`, the newest at the trailing edge, scaled to `top` or else to the highest.
+public struct Sparkline: Shape {
     var values: [Double]
+    var top: Double?
 
-    func path(in rect: CGRect) -> Path {
+    public init(values: [Double], top: Double? = nil) {
+        self.values = values
+        self.top = top
+    }
+
+    public func path(in rect: CGRect) -> Path {
         guard values.count > 1 else { return Path() }
-        let top = max(values.max() ?? 0, 1)
+        let top = top ?? max(values.max() ?? 0, 1)
         let step = rect.width / CGFloat(ConnectionMonitor.history - 1)
         let start = rect.maxX - step * CGFloat(values.count - 1)
         return Path { path in

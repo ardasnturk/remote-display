@@ -22,6 +22,7 @@ open source, works on its own, and is also a plugin of
 | Quick Open | Type a few letters of a window or app |
 | Unlock | The Mac's password, saved behind Face ID or Touch ID, typed by the Mac app at the lock screen only |
 | Staying awake | While a device is connected; always while plugged in, if chosen in the menu |
+| How busy a Mac is | Processor, memory and network once a second, asked for only while its panel shows |
 | Clipboard | Text goes both ways |
 | iPad windows | Each Mac window can be its own iPad window, side by side with iPad apps |
 | Pairing | QR code (Noise IK, like Remote Code); no account, no server |

@@ -18,6 +18,16 @@ struct MacHealthTests {
         #expect(status.locked == nil)
     }
 
+    @Test func theLoadRoundTripsAndOldMacsDoNotReportIt() throws {
+        let question = ControlEnvelope<ClientMessage>(.load, id: 5)
+        #expect(try ControlEnvelope<ClientMessage>.decode(question.encoded()) == question)
+        let answer = ControlEnvelope<HostMessage>(.load(MacLoad(cpu: 0.29, memory: 0.57, received: 4_970_000, sent: 12)), re: 5)
+        #expect(try ControlEnvelope<HostMessage>.decode(answer.encoded()) == answer)
+        let old = Data(#"{"type":"status","payload":{"macName":"Mac","version":"0.3.0","screenRecording":true,"accessibility":true,"locked":false}}"#.utf8)
+        guard case .status(let status) = try ControlEnvelope<HostMessage>.decode(old).message else { Issue.record("not a status"); return }
+        #expect(status.reportsLoad == nil)
+    }
+
     @Test(arguments: SystemAction.allCases) func actionsRoundTrip(action: SystemAction) throws {
         let envelope = ControlEnvelope<ClientMessage>(.system(action), id: 3)
         #expect(try ControlEnvelope<ClientMessage>.decode(envelope.encoded()) == envelope)

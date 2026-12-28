@@ -15,6 +15,24 @@ public struct MacHealth: Sendable, Hashable, Codable {
     }
 }
 
+/// How busy a Mac is right now.
+public struct MacLoad: Sendable, Hashable, Codable {
+    /// Share of all processor cores in use, 0…1.
+    public var cpu: Double
+    /// Share of the memory in use, 0…1.
+    public var memory: Double
+    /// Bytes per second over the Mac's network interfaces.
+    public var received: Double
+    public var sent: Double
+
+    public init(cpu: Double, memory: Double, received: Double, sent: Double) {
+        self.cpu = cpu
+        self.memory = memory
+        self.received = received
+        self.sent = sent
+    }
+}
+
 /// Something the Mac does as a whole.
 public enum SystemAction: String, Sendable, Hashable, Codable, CaseIterable {
     case lock, sleep

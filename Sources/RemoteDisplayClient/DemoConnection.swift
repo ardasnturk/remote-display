@@ -39,7 +39,7 @@ final class DemoConnection: DisplayConnection, @unchecked Sendable {
         mac = PairedMac(id: Self.macId, name: DemoContent.macName, publicKey: Data(count: 32), addresses: [], port: 0)
         (events, pushes) = AsyncStream.makeStream(of: HostMessage.self, bufferingPolicy: .bufferingNewest(64))
         pushes.yield(.status(HostStatus(macName: DemoContent.macName, version: version, screenRecording: true, accessibility: true, model: "MacBook Pro (14-inch, Nov 2024)",
-                                          health: MacHealth(battery: 82, onPower: true, freeDisk: 362_000_000_000))))
+                                          health: MacHealth(battery: 82, onPower: true, freeDisk: 362_000_000_000), reportsLoad: true)))
     }
 
     var isClosed: Bool { lock.withLock { closed } }
@@ -71,6 +71,8 @@ final class DemoConnection: DisplayConnection, @unchecked Sendable {
             return .appIcon(AppIcon(bundleId: bundleId, png: png ?? Data()))
         case .openStream(let request):
             return .streamStarted(try open(request))
+        case .load:
+            return .load(DemoContent.load(at: Date().timeIntervalSinceReferenceDate))
         default:
             send(message)
             return .ok

@@ -22,6 +22,8 @@ public enum ClientMessage: Sendable, Hashable {
     case system(SystemAction)
     /// The Mac's password, for its lock screen. Only for a Mac whose status says whether it's locked.
     case unlock(password: String)
+    /// How busy the Mac is. Only for a Mac whose status says it reports that.
+    case load
 }
 
 /// Mac → iPhone/iPad.
@@ -31,6 +33,7 @@ public enum HostMessage: Sendable, Hashable {
     case apps([MacApp])
     case thumbnail(Thumbnail)
     case appIcon(AppIcon)
+    case load(MacLoad)
     case streamStarted(StreamInfo)
     case streamUpdated(StreamInfo)
     case streamEnded(StreamEnded)
@@ -116,6 +119,7 @@ extension ControlEnvelope where Message == ClientMessage {
         case .ping(let time): try encode("ping", id, re, Value(value: time))
         case .system(let action): try encode("system", id, re, Value(value: action))
         case .unlock(let password): try encode("unlock", id, re, Value(value: password))
+        case .load: try encode("load", id, re, Empty())
         }
     }
 
@@ -143,6 +147,7 @@ extension ControlEnvelope where Message == ClientMessage {
         case "ping": message = .ping(try payload(Value<Double>.self, data).value)
         case "system": message = .system(try payload(Value<SystemAction>.self, data).value)
         case "unlock": message = .unlock(password: try payload(Value<String>.self, data).value)
+        case "load": message = .load
         default: throw DisplayError(.invalidRequest, "Unknown message \(header.type).")
         }
         return Self(message, id: header.id, re: header.re)
@@ -157,6 +162,7 @@ extension ControlEnvelope where Message == HostMessage {
         case .apps(let apps): try encode("apps", id, re, apps)
         case .thumbnail(let thumbnail): try encode("thumbnail", id, re, thumbnail)
         case .appIcon(let icon): try encode("appIcon", id, re, icon)
+        case .load(let load): try encode("load", id, re, load)
         case .streamStarted(let info): try encode("streamStarted", id, re, info)
         case .streamUpdated(let info): try encode("streamUpdated", id, re, info)
         case .streamEnded(let ended): try encode("streamEnded", id, re, ended)
@@ -177,6 +183,7 @@ extension ControlEnvelope where Message == HostMessage {
         case "apps": message = .apps(try payload([MacApp].self, data))
         case "thumbnail": message = .thumbnail(try payload(Thumbnail.self, data))
         case "appIcon": message = .appIcon(try payload(AppIcon.self, data))
+        case "load": message = .load(try payload(MacLoad.self, data))
         case "streamStarted": message = .streamStarted(try payload(StreamInfo.self, data))
         case "streamUpdated": message = .streamUpdated(try payload(StreamInfo.self, data))
         case "streamEnded": message = .streamEnded(try payload(StreamEnded.self, data))

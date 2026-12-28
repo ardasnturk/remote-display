@@ -12,6 +12,7 @@ struct MacPanel: View {
     let acted: (SystemAction) -> Void
     let open: (ShelfDestination) -> Void
     @State private var monitor = ConnectionMonitor()
+    @State private var load = LoadMonitor()
     @State private var asked: SystemAction?
     @State private var unlocker: MacUnlocker
     @Environment(\.dismiss) private var dismiss
@@ -42,6 +43,9 @@ struct MacPanel: View {
                 header
                 // Without a connection there's nothing to open, but another route may help.
                 if let failure { failureView(failure) } else { rows }
+                if ready, model.reportsLoad {
+                    LoadView(monitor: load).background(rowFill, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                }
                 if ready, !model.actions.isEmpty { actions }
                 if !isDemo {
                     RoutePicker(mac: mac, select: setRoute)
@@ -57,11 +61,12 @@ struct MacPanel: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .overlay(alignment: .topTrailing) { closeButton }
-        .presentationDetents([.height(isDemo ? 520 : 690), .large])
+        .presentationDetents([.height(isDemo ? 575 : 790), .large])
         .presentationDragIndicator(.visible)
         .presentationBackground { PanelBackground(kind: mac.kind) }
         .task(id: mac.id) { await model.connect(mac) }
         .task(id: ready) { if ready, !isDemo { await monitor.run(model) } }
+        .task(id: ready && model.reportsLoad) { if ready { await load.run(model) } }
     }
 
     private var header: some View {

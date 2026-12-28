@@ -5,6 +5,11 @@ All notable changes to Remote Display are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-28
+
+### Added
+- How busy a Mac is: processor, memory and network, live with their last moments, in its panel on iPhone and iPad and on its page on the Mac. The Mac measures only while a device shows it. This needs the new Mac app on that Mac.
+
 ## [0.3.0] — 2026-12-28
 
 ### Added

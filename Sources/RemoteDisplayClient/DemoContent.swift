@@ -9,6 +9,15 @@ enum DemoContent {
     static let writerId: UInt32 = 104
     static let display = MacDisplay(id: 1, name: "Built-in Retina Display", frame: Rect(x: 0, y: 0, width: 1512, height: 982))
 
+    /// A Mac at work: a steady hum, with a build and a download now and then.
+    static func load(at seconds: Double) -> MacLoad {
+        func wave(_ period: Double, _ shift: Double = 0) -> Double { (sin((seconds + shift) * 2 * .pi / period) + 1) / 2 }
+        let build = pow(wave(23), 4)
+        let download = pow(wave(17, 6), 3)
+        return MacLoad(cpu: 0.14 + 0.08 * wave(3.1) + 0.05 * wave(1.7) + 0.5 * build, memory: 0.56 + 0.03 * wave(41) + 0.02 * build,
+                       received: 180_000 + 240_000 * wave(2.3) + 5_200_000 * download, sent: 90_000 + 420_000 * wave(5.3, 2) + 700_000 * build)
+    }
+
     enum Kind: Sendable { case code, design, sheet, writer, shell, gallery }
 
     struct Window: Sendable {
