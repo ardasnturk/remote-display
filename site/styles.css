@@ -453,6 +453,15 @@ h3 { font-size: 22px; line-height: 1.25; letter-spacing: -.015em; font-weight: 6
 .macs small i { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #34c759; }
 .macs .off svg { color: var(--muted); }
 .macs .off small i { background: var(--muted); }
+.load { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.load div { padding: 14px 16px; border-radius: 14px; background: var(--surface-2); color: var(--a); min-width: 0; }
+.load small { display: block; font-size: 13px; color: var(--muted); }
+.load b { display: block; margin-bottom: 8px; font-size: 22px; font-variant-numeric: tabular-nums; color: var(--text); }
+.load svg { display: block; width: 100%; height: 48px; }
+.load path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.load .mem { color: #c061f0; }
+.load .net { color: #27c3d8; }
+.load .up { stroke: #ff9f43; }
 .padviz { display: grid; gap: 10px; width: min(100%, 340px); margin-inline: auto; }
 .pad-screen { position: relative; display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 8px; height: 104px; padding: 12px; border-radius: 14px; background: var(--screen); }
 .pad-screen i { border-radius: 7px; background: rgba(255, 255, 255, .13); }
@@ -637,7 +646,7 @@ h3 { font-size: 22px; line-height: 1.25; letter-spacing: -.015em; font-weight: 6
   .ipad-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
-  .macs { grid-template-columns: minmax(0, 1fr); }
+  .macs, .load { grid-template-columns: minmax(0, 1fr); }
   body { font-size: 16px; }
   .hero { padding-top: 104px; }
   .stage { padding: 0; }
