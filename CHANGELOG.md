@@ -3,6 +3,19 @@
 All notable changes to Remote Display are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+## [0.3.0] — 2026-12-28
+
+### Added
+- Trackpad on iPhone and iPad: a pad under the picture moves the Mac's pointer, for small buttons on a whole screen. In full screen the whole picture is the trackpad. Tap, hold and move, two fingers and pinch click, drag, scroll and zoom.
+- Quick Open: type a few letters of a window or app and press Return.
+- Unlock a locked Mac from the iPhone or iPad with its password, and with Face ID or Touch ID from then on. The password is saved only on that device and goes only to that Mac. This needs the new Mac app.
+- Keep This Mac Awake in the Mac's menu, while it's plugged in.
+
+### Changed
+- A Mac doesn't fall asleep on its own while a device is connected, and its screen stays on while it's being shown.
+
 ## [0.2.0] — 2026-12-27
 
 ### Added

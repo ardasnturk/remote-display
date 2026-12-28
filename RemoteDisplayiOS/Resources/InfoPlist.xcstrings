@@ -66,6 +66,71 @@
         }
       }
     },
+    "NSFaceIDUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display verwendet Face ID, um deinen Mac mit dem gesicherten Passwort zu entsperren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display uses Face ID to unlock your Mac with the password you saved."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display usa Face ID para desbloquear tu Mac con la contraseña que guardaste."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display utilise Face ID pour déverrouiller votre Mac avec le mot de passe enregistré."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display usa Face ID per sbloccare il Mac con la password che hai salvato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote DisplayはFace IDを使い、保存したパスワードでMacのロックを解除します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display는 Face ID를 사용하여 저장한 암호로 Mac의 잠금을 해제합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Remote Display usa o Face ID para desbloquear seu Mac com a senha que você salvou."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display, kaydettiğiniz parolayla Mac'inizin kilidini açmak için Face ID kullanır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Display 使用面容 ID，以你存储的密码解锁 Mac。"
+          }
+        }
+      }
+    },
     "NSLocalNetworkUsageDescription": {
       "extractionState": "manual",
       "localizations": {

@@ -39,6 +39,18 @@ public final class DisplayHost {
     private var permissionTimer: Timer?
     private var health = MacHealth.current()
     private var healthDate = Date()
+    private var locked = ScreenLock.system.isLocked()
+    private let awake = KeepAwake()
+    private static let keepsAwakeKey = "remoteDisplay.keepsAwake"
+
+    /// Doesn't let the Mac fall asleep while it's plugged in, so devices can always reach it.
+    /// While a device is connected it stays awake either way.
+    public var keepsAwake = UserDefaults.standard.bool(forKey: DisplayHost.keepsAwakeKey) {
+        didSet {
+            UserDefaults.standard.set(keepsAwake, forKey: Self.keepsAwakeKey)
+            updateAwake()
+        }
+    }
 
     public init(version: String, identityStore: any IdentityStore = KeychainIdentityStore(service: "com.ardasenturk.RemoteDisplay")) throws {
         self.version = version
@@ -62,12 +74,27 @@ public final class DisplayHost {
         NotificationCenter.default.addObserver(forName: CaptureHealth.changed, object: nil, queue: .main) { [weak self] _ in
             Task { @MainActor in self?.captureRefused = CaptureHealth.isRefused }
         }
+        // The timer below notices too; these are sooner.
+        for name in ["com.apple.screenIsLocked", "com.apple.screenIsUnlocked"] {
+            DistributedNotificationCenter.default().addObserver(forName: Notification.Name(name), object: nil, queue: .main) { [weak self] _ in
+                Task { @MainActor in self?.refreshPermissions() }
+            }
+        }
+        updateAwake()
         permissionTimer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.refreshPermissions() }
         }
     }
 
+    private func updateAwake() {
+        awake.apply(Wakefulness(always: keepsAwake, onPower: KeepAwake.onPower, connected: !sessions.isEmpty,
+                                streaming: sessions.values.contains(where: \.isStreaming)))
+    }
+
+    /// Looks at everything devices are told about, and tells them when it changed.
     public func refreshPermissions() {
+        updateAwake()
+        let locked = ScreenLock.system.isLocked()
         let screen = Permissions.screenRecording
         let access = Permissions.accessibility
         // Battery and disk change slowly: once a minute is enough.
@@ -76,16 +103,17 @@ public final class DisplayHost {
             healthDate = Date()
             health = .current()
         }
-        guard screen != screenRecording || access != accessibility || health != before else { return }
+        guard screen != screenRecording || access != accessibility || health != before || locked != self.locked else { return }
         screenRecording = screen
         accessibility = access
+        self.locked = locked
         let status = status
         sessions.values.forEach { $0.push(.status(status)) }
     }
 
     var status: HostStatus {
         HostStatus(macName: macName, version: version, screenRecording: screenRecording, accessibility: accessibility, model: HardwareModel.name,
-                   health: health, actions: SystemAction.allCases.map(\.rawValue))
+                   health: health, actions: SystemAction.allCases.map(\.rawValue), locked: locked)
     }
 
     private func startListener(_ port: UInt16) {
@@ -139,6 +167,7 @@ public final class DisplayHost {
             }
             let session = ClientSession(peer: peer, host: self)
             sessions[ObjectIdentifier(session)] = session
+            updateAwake()
             connected[peer.deviceId] = peer.hello.deviceName
             if let index = devices.firstIndex(where: { $0.id == peer.deviceId }) {
                 devices[index].lastSeen = Date()
@@ -173,6 +202,7 @@ public final class DisplayHost {
 
     func ended(_ session: ClientSession) {
         sessions[ObjectIdentifier(session)] = nil
+        updateAwake()
         if !sessions.values.contains(where: { $0.deviceId == session.deviceId }) {
             connected[session.deviceId] = nil
         }

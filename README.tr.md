@@ -19,17 +19,21 @@ bağlanır.
 
 **Tüm pencereleri görün**
 * Eşleştirilmiş tüm Mac'ler tek rafta; seçiminize göre yerel ağdan ya da Tailscale üzerinden bağlanın
+* Hangi Mac'lere ulaşılabildiğini, pillerini ve boş disk alanlarını bir bakışta görün; birini kilitleyin, uyutun ya da Face ID veya Touch ID ile kilidini açın
+* Prize takılı bir Mac'i uyanık tutun, ona her zaman ulaşın
 * Mac'teki açık pencerelerin canlı küçük resimleriyle genel görünüm ve arama
 * Mac'in ekranları ve uygulamaları: birine dokunun, Mac'te açılsın
 
 **Mac'i kullanır gibi kullanın**
 * Dokunma: tıklamak için dokunun, sağ tık için iki parmakla dokunun, ivmeli kaydırın, sürüklemek için basılı tutup hareket ettirin
+* Küçük düğmeler için görüntünün altında bir trackpad; tam ekranda tüm görüntü trackpad olur
 * iPad'de trackpad ve fare, imleçle birlikte
 * Tüm kısayollarıyla donanım klavyesi ya da ekran klavyesi
 * Geri Al, Kes, Kopyala, Yapıştır, Tümünü Seç, Esc, Tab, ok tuşları ve basılı kalan ⌘ ⌥ ⌃ ⇧ içeren düzenleme çubuğu
 * Pano iki yönde çalışır
 
 **Uygulama değiştirir gibi geçin**
+* Hızlı Aç: bir pencerenin ya da uygulamanın birkaç harfini yazın
 * ⌘1–⌘9 bir pencereye atlar, ⌃Tab ve ⌃⇧Tab sonrakine ve öncekine geçer
 * iPad'de her Mac penceresi, iPad uygulamalarınızın yanında kendi iPad penceresi olabilir
 

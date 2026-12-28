@@ -18,6 +18,10 @@ open source, works on its own, and is also a plugin of
 | Trackpad and mouse on iPad | Pointer moves the Mac pointer, clicks, right click, scrolling |
 | Keyboard | Hardware keyboards with every shortcut; the software keyboard types text |
 | Edit bar | Undo, Cut, Copy, Paste, Select All, arrow keys, and sticky ⌘ ⌥ ⌃ ⇧ for the next key or click |
+| Trackpad | A pad under the picture (or the whole picture in full screen) moves the Mac's pointer; slow is fine, fast goes far |
+| Quick Open | Type a few letters of a window or app |
+| Unlock | The Mac's password, saved behind Face ID or Touch ID, typed by the Mac app at the lock screen only |
+| Staying awake | While a device is connected; always while plugged in, if chosen in the menu |
 | Clipboard | Text goes both ways |
 | iPad windows | Each Mac window can be its own iPad window, side by side with iPad apps |
 | Pairing | QR code (Noise IK, like Remote Code); no account, no server |

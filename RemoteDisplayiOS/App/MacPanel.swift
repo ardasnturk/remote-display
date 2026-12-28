@@ -13,8 +13,20 @@ struct MacPanel: View {
     let open: (ShelfDestination) -> Void
     @State private var monitor = ConnectionMonitor()
     @State private var asked: SystemAction?
+    @State private var unlocker: MacUnlocker
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var colorScheme
+
+    init(model: DisplayModel, mac: PairedMac, isDemo: Bool, setRoute: @escaping (ConnectionRoute) -> Void,
+         acted: @escaping (SystemAction) -> Void, open: @escaping (ShelfDestination) -> Void) {
+        self.model = model
+        self.mac = mac
+        self.isDemo = isDemo
+        self.setRoute = setRoute
+        self.acted = acted
+        self.open = open
+        _unlocker = State(initialValue: MacUnlocker(model: model))
+    }
 
     /// The model may still hold the Mac used before this one.
     private var isCurrent: Bool { model.mac?.id == mac.id }
@@ -81,21 +93,35 @@ struct MacPanel: View {
 
     private var actions: some View {
         HStack(spacing: 12) {
-            ForEach(model.actions, id: \.self) { action in
-                Button { asked = action } label: {
-                    Label(action.title, systemImage: action.symbol)
-                        .font(.subheadline.weight(.medium))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                        .frame(maxWidth: .infinity, minHeight: 46)
-                        .background(rowFill, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-                        .contentShape(Rectangle())
+            // A locked Mac has nothing to lock.
+            if model.isLocked {
+                Button { unlocker.start() } label: {
+                    if unlocker.busy {
+                        actionLabel { ProgressView() }
+                    } else {
+                        actionLabel { Label("Unlock", systemImage: "lock.open.fill") }
+                    }
                 }
-                .buttonStyle(.plain)
+                .disabled(unlocker.busy)
+            }
+            ForEach(model.actions.filter { $0 != .lock || !model.isLocked }, id: \.self) { action in
+                Button { asked = action } label: { actionLabel { Label(action.title, systemImage: action.symbol) } }
             }
         }
+        .buttonStyle(.plain)
+        .unlocking(unlocker, macName: mac.name)
         // Here rather than on the panel, so the question points at the buttons.
         .confirming($asked, on: model) { action, _ in acted(action) }
+    }
+
+    private func actionLabel(@ViewBuilder _ content: () -> some View) -> some View {
+        content()
+            .font(.subheadline.weight(.medium))
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .frame(maxWidth: .infinity, minHeight: 46)
+            .background(rowFill, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .contentShape(Rectangle())
     }
 
     private func failureView(_ message: String) -> some View {

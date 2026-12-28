@@ -284,9 +284,12 @@ public struct HostStatus: Sendable, Hashable, Codable {
     public var health: MacHealth?
     /// The `SystemAction`s this Mac takes; nil from an older Mac app, which must not be sent any.
     public var actions: [String]?
+    /// The Mac is at its lock screen. A Mac that says so also takes `unlock`; nil from an older Mac app.
+    public var locked: Bool?
 
     public init(macName: String, version: String, screenRecording: Bool, accessibility: Bool, model: String? = nil,
-                health: MacHealth? = nil, actions: [String]? = nil) {
+                health: MacHealth? = nil, actions: [String]? = nil, locked: Bool? = nil) {
+        self.locked = locked
         self.health = health
         self.actions = actions
         self.macName = macName

@@ -32,4 +32,20 @@ public enum StreamGeometry {
         guard let macWidth, videoRect.width > 0 else { return 1 }
         return macWidth / Double(videoRect.width)
     }
+
+    /// How far the pointer goes for a finger on the trackpad moving at `speed` (points a second):
+    /// less than the finger when slow, to hit small buttons, and more when fast, to cross the screen.
+    public static func pointerGain(speed: Double) -> Double {
+        min(2.4, 0.6 + max(0, speed - 40) / 450)
+    }
+
+    /// The pointer (0…1 in the picture) after a finger moved by `delta`. It stops at the edges.
+    /// Zoomed in, the picture is larger, so the same finger moves the pointer less far on the Mac.
+    public static func pointer(_ pointer: CGPoint, movedBy delta: CGPoint, in seconds: Double, videoRect: CGRect) -> CGPoint {
+        guard videoRect.width > 0, videoRect.height > 0 else { return pointer }
+        // Two touches may carry the same time.
+        let gain = pointerGain(speed: hypot(delta.x, delta.y) / max(seconds, 1.0 / 240))
+        return CGPoint(x: min(1, max(0, pointer.x + delta.x * gain / videoRect.width)),
+                       y: min(1, max(0, pointer.y + delta.y * gain / videoRect.height)))
+    }
 }

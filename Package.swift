@@ -25,6 +25,7 @@ let package = Package(
         .target(name: "RemoteDisplayHost", dependencies: ["RemoteDisplayKit"]),
         .target(name: "RemoteDisplayClient", dependencies: ["RemoteDisplayKit"], resources: [.process("Resources")]),
         .testTarget(name: "RemoteDisplayKitTests", dependencies: ["RemoteDisplayKit"], resources: [.copy("Fixtures")]),
+        .testTarget(name: "RemoteDisplayHostTests", dependencies: ["RemoteDisplayHost", "RemoteDisplayKit"]),
         .testTarget(name: "RemoteDisplayClientTests", dependencies: ["RemoteDisplayClient", "RemoteDisplayKit"]),
     ],
     swiftLanguageModes: [.v6]

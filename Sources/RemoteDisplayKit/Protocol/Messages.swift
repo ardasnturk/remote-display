@@ -20,6 +20,8 @@ public enum ClientMessage: Sendable, Hashable {
     case ping(Double)
     /// Only for a Mac that lists the action in its status.
     case system(SystemAction)
+    /// The Mac's password, for its lock screen. Only for a Mac whose status says whether it's locked.
+    case unlock(password: String)
 }
 
 /// Mac → iPhone/iPad.
@@ -113,6 +115,7 @@ extension ControlEnvelope where Message == ClientMessage {
         case .clipboard(let text): try encode("clipboard", id, re, Value(value: text))
         case .ping(let time): try encode("ping", id, re, Value(value: time))
         case .system(let action): try encode("system", id, re, Value(value: action))
+        case .unlock(let password): try encode("unlock", id, re, Value(value: password))
         }
     }
 
@@ -139,6 +142,7 @@ extension ControlEnvelope where Message == ClientMessage {
         case "clipboard": message = .clipboard(try payload(Value<String>.self, data).value)
         case "ping": message = .ping(try payload(Value<Double>.self, data).value)
         case "system": message = .system(try payload(Value<SystemAction>.self, data).value)
+        case "unlock": message = .unlock(password: try payload(Value<String>.self, data).value)
         default: throw DisplayError(.invalidRequest, "Unknown message \(header.type).")
         }
         return Self(message, id: header.id, re: header.re)

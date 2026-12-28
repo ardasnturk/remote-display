@@ -34,6 +34,8 @@ public struct DisplayError: Error, Sendable, Hashable, Codable, CustomStringConv
         /// Screen Recording is on, but macOS refuses this running copy of Remote Display, usually
         /// because the app was replaced while it ran. Quitting and opening it again fixes it.
         public static let captureRefused: Code = "captureRefused"
+        /// The Mac stayed locked after its password was typed.
+        public static let unlockFailed: Code = "unlockFailed"
         public static let `internal`: Code = "internal"
     }
 

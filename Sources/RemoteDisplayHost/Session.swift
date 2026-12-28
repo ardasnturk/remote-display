@@ -21,6 +21,8 @@ final class ClientSession: @unchecked Sendable {
         self.host = host
     }
 
+    var isStreaming: Bool { streams.withLock { !$0.isEmpty } }
+
     @MainActor func start() {
         push(.status(host?.status ?? HostStatus(macName: "Mac", version: "", screenRecording: false, accessibility: false)))
         Task.detached(priority: .userInitiated) { [self] in
@@ -186,6 +188,11 @@ final class ClientSession: @unchecked Sendable {
             // Lock is a key press; sleep needs nothing.
             if action == .lock { try requireAccessibility() }
             await action.perform()
+            return nil
+        case .unlock(let password):
+            try requireAccessibility()
+            try await ScreenLock.system.unlock(password: password)
+            await host?.refreshPermissions()
             return nil
         case .ping(let time):
             return .pong(time)

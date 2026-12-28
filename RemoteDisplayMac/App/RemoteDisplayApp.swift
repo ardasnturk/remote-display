@@ -201,6 +201,7 @@ struct MenuPanel: View {
             }
             Divider()
             Toggle("Open at Login", isOn: Binding(get: { model.launchesAtLogin }, set: { model.setLaunchAtLogin($0) }))
+            if let host = model.host { KeepAwakeToggle(host: host) }
             UpdateRow(updater: model.updater)
             HStack {
                 Link("Website", destination: URL(string: "https://remote-display.ardasnturk.com")!)
@@ -226,6 +227,20 @@ struct MenuPanel: View {
         return host.listenerError == nil
             ? String(localized: "Starting…")
             : String(localized: "Remote Display can't open a network port. Quit other copies of it and try again.")
+    }
+}
+
+struct KeepAwakeToggle: View {
+    @Bindable var host: DisplayHost
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Toggle("Keep This Mac Awake", isOn: $host.keepsAwake)
+            Text("While it's plugged in, so your devices can always reach it.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 }
 

@@ -54,6 +54,21 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
     private var velocity = CGPoint.zero
     private var lastMomentumTime: CFTimeInterval = 0
     private var momentumPoint = CGPoint.zero
+    private var momentumRatio = 1.0
+    /// Where the Mac's pointer is, 0…1 in the picture, for the trackpad to move it from.
+    private var pointer = CGPoint(x: 0.5, y: 0.5)
+    /// The demo Mac has no pointer in its picture, so one is drawn here once the trackpad moves it.
+    private lazy var demoPointer: UIImageView = {
+        let configuration = UIImage.SymbolConfiguration(pointSize: 18, weight: .medium)
+        let view = UIImageView(image: UIImage(systemName: "cursorarrow", withConfiguration: configuration))
+        view.tintColor = .white
+        view.layer.shadowOpacity = 0.9
+        view.layer.shadowRadius = 1.5
+        view.layer.shadowOffset = .zero
+        view.isHidden = true
+        addSubview(view)
+        return view
+    }()
     private var lastHover = Date.distantPast
     private var dragging = false
     private var hold = HoldState.none
@@ -85,6 +100,7 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
         zoom = 1
         pan = .zero
         lastTapContent = nil
+        pointer = CGPoint(x: 0.5, y: 0.5)
         onZoomChange?(false)
         setNeedsLayout()
     }
@@ -147,6 +163,7 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
         }
         videoLayer?.frame = frame
         CATransaction.commit()
+        placeDemoPointer()
     }
 
     /// Back to the whole picture.
@@ -190,6 +207,63 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
     /// Mac points per point on screen, so a finger moves content by the same distance.
     private var macPointsPerPoint: Double {
         StreamGeometry.macPointsPerViewPoint(macWidth: macWidth, videoRect: videoRect)
+    }
+
+    // MARK: Trackpad
+
+    private var pointerLocation: CGPoint {
+        let frame = videoRect
+        return CGPoint(x: frame.minX + pointer.x * frame.width, y: frame.minY + pointer.y * frame.height)
+    }
+
+    func movePointer(by delta: CGPoint, in seconds: Double, dragging: Bool) {
+        guard let id = controller?.streamId else { return }
+        pointer = StreamGeometry.pointer(pointer, movedBy: delta, in: seconds, videoRect: videoRect)
+        send(.pointer(PointerInput(streamId: id, action: dragging ? .drag : .move, x: pointer.x, y: pointer.y)))
+        followPointer()
+    }
+
+    /// Zoomed in, the picture moves so the pointer stays in sight.
+    private func followPointer() {
+        if zoom > 1 {
+            let visible = CGRect(x: 0, y: 0, width: bounds.width, height: max(1, bounds.height - keyboardInset))
+            let area = visible.insetBy(dx: min(44, visible.width / 4), dy: min(44, visible.height / 4))
+            let point = pointerLocation
+            pan.x += min(0, area.maxX - point.x) + max(0, area.minX - point.x)
+            pan.y += min(0, area.maxY - point.y) + max(0, area.minY - point.y)
+            applyViewport(animated: false)
+        }
+        if model?.isDemo == true { demoPointer.isHidden = false }
+        placeDemoPointer()
+    }
+
+    private func placeDemoPointer() {
+        guard model?.isDemo == true, !demoPointer.isHidden else { return }
+        // The arrow's tip is at the top left of its picture.
+        demoPointer.frame.origin = CGPoint(x: pointerLocation.x - 4, y: pointerLocation.y - 2)
+        bringSubviewToFront(demoPointer)
+    }
+
+    func clickPointer(_ button: PointerInput.Button) {
+        stopMomentum()
+        lastTapContent = pointer
+        if button == .left { click(at: pointer, location: pointerLocation) } else { rightClick(at: pointer) }
+    }
+
+    func pressPointer(_ down: Bool) {
+        guard let id = controller?.streamId else { return }
+        stopMomentum()
+        let modifiers = down ? model?.takeModifiers() ?? [] : []
+        send(.pointer(PointerInput(streamId: id, action: down ? .down : .up, x: pointer.x, y: pointer.y, modifiers: modifiers)))
+    }
+
+    func scrollAtPointer(_ recognizer: UIPanGestureRecognizer) {
+        // On a whole screen the picture is much smaller than the Mac: scrolling by its scale would race.
+        scroll(recognizer, at: pointerLocation, ratio: min(2.5, macPointsPerPoint))
+    }
+
+    func pinchAtPointer(_ recognizer: UIPinchGestureRecognizer) {
+        pinch(recognizer, at: pointerLocation)
     }
 
     // MARK: Gestures
@@ -265,7 +339,7 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
     /// One Space move per gesture, as soon as the fingers have gone far enough one way.
     private var spaceMoved = false
 
-    @objc private func spaceDragged(_ recognizer: UIPanGestureRecognizer) {
+    @objc func spaceDragged(_ recognizer: UIPanGestureRecognizer) {
         switch recognizer.state {
         case .began:
             stopMomentum()
@@ -303,8 +377,16 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
         stopMomentum()
         becomeFirstResponder()
         let point = recognizer.location(in: self)
-        guard let id = controller?.streamId, let (x, y) = normalized(point) else { return }
-        lastTapContent = CGPoint(x: x, y: y)
+        guard let (x, y) = normalized(point) else { return }
+        pointer = CGPoint(x: x, y: y)
+        lastTapContent = pointer
+        click(at: pointer, location: point)
+    }
+
+    /// Clicks at `content` (0…1); quick clicks at the same `location` in the view count as double and triple.
+    private func click(at content: CGPoint, location point: CGPoint) {
+        guard let id = controller?.streamId else { return }
+        let (x, y) = (content.x, content.y)
         var count = 1
         if let last = lastTap, Date().timeIntervalSince(last.time) < 0.4, hypot(last.point.x - point.x, last.point.y - point.y) < 24 {
             count = min(last.count + 1, 3)
@@ -318,17 +400,26 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
 
     @objc private func rightTapped(_ recognizer: UITapGestureRecognizer) {
         stopMomentum()
-        guard let id = controller?.streamId, let (x, y) = normalized(recognizer.location(in: self)) else { return }
+        guard let (x, y) = normalized(recognizer.location(in: self)) else { return }
+        pointer = CGPoint(x: x, y: y)
+        rightClick(at: pointer)
+    }
+
+    private func rightClick(at content: CGPoint) {
+        guard let id = controller?.streamId else { return }
+        let (x, y) = (content.x, content.y)
         let modifiers = model?.takeModifiers() ?? []
         send(.pointer(PointerInput(streamId: id, action: .down, button: .right, x: x, y: y, modifiers: modifiers)))
         send(.pointer(PointerInput(streamId: id, action: .up, button: .right, x: x, y: y, modifiers: modifiers)))
     }
 
     @objc private func scrolled(_ recognizer: UIPanGestureRecognizer) {
-        guard let id = controller?.streamId else { return }
-        let location = recognizer.location(in: self)
-        guard let (x, y) = normalized(location) ?? normalized(CGPoint(x: videoRect.midX, y: videoRect.midY)) else { return }
-        let ratio = macPointsPerPoint
+        scroll(recognizer, at: recognizer.location(in: self), ratio: macPointsPerPoint)
+    }
+
+    private func scroll(_ recognizer: UIPanGestureRecognizer, at location: CGPoint, ratio: Double) {
+        guard let id = controller?.streamId,
+              let (x, y) = normalized(location) ?? normalized(CGPoint(x: videoRect.midX, y: videoRect.midY)) else { return }
         switch recognizer.state {
         case .began:
             stopMomentum()
@@ -341,7 +432,7 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
             send(.scroll(ScrollInput(streamId: id, x: x, y: y, dx: delta.x * ratio, dy: delta.y * ratio, phase: .changed)))
         case .ended:
             send(.scroll(ScrollInput(streamId: id, x: x, y: y, dx: 0, dy: 0, phase: .ended)))
-            startMomentum(recognizer.velocity(in: self), at: location)
+            startMomentum(recognizer.velocity(in: self), at: location, ratio: ratio)
         case .cancelled, .failed:
             send(.scroll(ScrollInput(streamId: id, x: x, y: y, dx: 0, dy: 0, phase: .cancelled)))
         default:
@@ -446,13 +537,17 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
         guard recognizer.state == .changed || recognizer.state == .began, Date().timeIntervalSince(lastHover) > 1 / 60,
               let id = controller?.streamId, let (x, y) = normalized(recognizer.location(in: self)) else { return }
         lastHover = Date()
+        pointer = CGPoint(x: x, y: y)
         send(.pointer(PointerInput(streamId: id, action: .move, x: x, y: y)))
     }
 
     // MARK: Zoom
 
     @objc private func pinched(_ recognizer: UIPinchGestureRecognizer) {
-        let location = recognizer.location(in: self)
+        pinch(recognizer, at: recognizer.location(in: self))
+    }
+
+    private func pinch(_ recognizer: UIPinchGestureRecognizer, at location: CGPoint) {
         switch recognizer.state {
         case .began:
             stopMomentum()
@@ -506,10 +601,11 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
 
     // MARK: Momentum
 
-    private func startMomentum(_ velocity: CGPoint, at point: CGPoint) {
+    private func startMomentum(_ velocity: CGPoint, at point: CGPoint, ratio: Double) {
         guard hypot(velocity.x, velocity.y) > 150 else { return }
         self.velocity = velocity
         momentumPoint = point
+        momentumRatio = ratio
         lastMomentumTime = CACurrentMediaTime()
         sendMomentum(.began, dx: 0, dy: 0)
         let link = CADisplayLink(target: self, selector: #selector(momentumStep))
@@ -527,11 +623,10 @@ final class StreamUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate, UIPoi
             stopMomentum()
             return
         }
-        let ratio = macPointsPerPoint
-        sendMomentum(.changed, dx: velocity.x * elapsed * ratio, dy: velocity.y * elapsed * ratio)
+        sendMomentum(.changed, dx: velocity.x * elapsed * momentumRatio, dy: velocity.y * elapsed * momentumRatio)
     }
 
-    private func stopMomentum() {
+    func stopMomentum() {
         guard let momentum else { return }
         momentum.invalidate()
         self.momentum = nil

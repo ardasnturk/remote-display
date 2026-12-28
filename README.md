@@ -19,18 +19,21 @@ through Tailscale.
 
 **See every window**
 * Every paired Mac on one shelf, reached over the local network or Tailscale as you choose
-* See at a glance which Macs can be reached, their battery and free disk space; lock one or put it to sleep
+* See at a glance which Macs can be reached, their battery and free disk space; lock one, put it to sleep, or unlock it with Face ID or Touch ID
+* Keep a Mac awake while it's plugged in, so it can always be reached
 * An overview of the Mac's open windows as live thumbnails, with search
 * The Mac's displays, and its apps: tap one to open it on the Mac
 
 **Use it like the Mac**
 * Touch: tap to click, two-finger tap for right click, scroll with momentum, long-press and move to drag
+* A trackpad under the picture for small buttons; in full screen the whole picture is the trackpad
 * Trackpad and mouse on iPad, with the pointer
 * A hardware keyboard with every shortcut, or the software keyboard
 * An edit bar with Undo, Cut, Copy, Paste, Select All, Esc, Tab, the arrows and sticky ⌘ ⌥ ⌃ ⇧
 * The clipboard works both ways
 
 **Switch like apps**
+* Quick Open: type a few letters of a window or app
 * ⌘1 to ⌘9 jump to a window, ⌃Tab and ⌃⇧Tab go to the next and previous one
 * On iPad, each Mac window can be an iPad window of its own, next to your iPad apps
 

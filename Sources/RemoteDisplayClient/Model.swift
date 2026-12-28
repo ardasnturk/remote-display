@@ -249,6 +249,9 @@ public final class DisplayModel {
 
     public func forget(_ mac: PairedMac) {
         store.remove(mac.id)
+        #if os(iOS)
+        MacPasswords(store: store).delete(mac.id)
+        #endif
         if self.mac?.id == mac.id {
             disconnect()
             self.mac = nil
@@ -283,6 +286,7 @@ public final class DisplayModel {
         case .notFound: L("It's no longer on the Mac.")
         case .captureFailed: L("The Mac couldn't show this window.")
         case .captureRefused: L("The Mac isn't letting Remote Display see its screen. Quit Remote Display on the Mac and open it again.")
+        case .unlockFailed: L("The Mac is still locked. Check the password and try again.")
         default: error.message
         }
     }
@@ -367,6 +371,16 @@ public final class DisplayModel {
             lastError = Self.message(error)
             return false
         }
+    }
+
+    /// The Mac is at its lock screen and can be unlocked from here.
+    public var isLocked: Bool { isConnected && status?.locked == true }
+
+    /// Has the Mac type its password at the lock screen, and waits until it's open.
+    func unlock(password: String) async throws {
+        // An older Mac app drops the connection on messages it doesn't know.
+        guard let client, status?.locked != nil else { throw TransportError.closed }
+        _ = try await client.request(.unlock(password: password), timeout: 20)
     }
 
     // MARK: Lists

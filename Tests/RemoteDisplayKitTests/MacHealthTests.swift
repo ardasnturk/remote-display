@@ -10,6 +10,14 @@ struct MacHealthTests {
         #expect(try ControlEnvelope<HostMessage>.decode(envelope.encoded()) == envelope)
     }
 
+    @Test func unlockingRoundTripsAndOldMacsSayNothingAboutTheLock() throws {
+        let envelope = ControlEnvelope<ClientMessage>(.unlock(password: "p ä\"1"), id: 4)
+        #expect(try ControlEnvelope<ClientMessage>.decode(envelope.encoded()) == envelope)
+        let old = Data(#"{"type":"status","payload":{"macName":"Mac","version":"0.2.0","screenRecording":true,"accessibility":true}}"#.utf8)
+        guard case .status(let status) = try ControlEnvelope<HostMessage>.decode(old).message else { Issue.record("not a status"); return }
+        #expect(status.locked == nil)
+    }
+
     @Test(arguments: SystemAction.allCases) func actionsRoundTrip(action: SystemAction) throws {
         let envelope = ControlEnvelope<ClientMessage>(.system(action), id: 3)
         #expect(try ControlEnvelope<ClientMessage>.decode(envelope.encoded()) == envelope)

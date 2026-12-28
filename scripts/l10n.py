@@ -25,7 +25,7 @@ APP_CONTEXT = re.compile(
 )
 CLIENT_CONTEXT = re.compile(r'\bL\(\s*$|\? L\("$')
 SKIP = {"Remote Display", "60 fps", "30 fps", "Mac", "⌘%@"}
-PLIST_KEYS = ["NSCameraUsageDescription", "NSLocalNetworkUsageDescription"]
+PLIST_KEYS = ["NSCameraUsageDescription", "NSFaceIDUsageDescription", "NSLocalNetworkUsageDescription"]
 
 CATALOGS = [
     (["Sources/RemoteDisplayClient"], CLIENT_CONTEXT, "Sources/RemoteDisplayClient/Resources/Localizable.xcstrings"),

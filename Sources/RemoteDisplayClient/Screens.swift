@@ -400,7 +400,10 @@ public struct StreamScreen: View {
     @State private var fullScreen = false
     @State private var holdMenu: HoldMenu?
     @State private var picker: PanePicker?
+    @State private var showsQuickOpen = false
+    @State private var unlocker: MacUnlocker
     @AppStorage(ConnectionInfoView.key) private var showsConnection = false
+    @AppStorage("remoteDisplay.trackpad") private var trackpad = false
 
     static let maximumPanes = 4
 
@@ -409,6 +412,7 @@ public struct StreamScreen: View {
         let pane = Pane(controller: StreamController(target: target, model: model))
         _panes = State(initialValue: [pane])
         _activeId = State(initialValue: pane.id)
+        _unlocker = State(initialValue: MacUnlocker(model: model))
     }
 
     private var activePane: Pane { panes.first { $0.id == activeId } ?? panes[0] }
@@ -435,6 +439,15 @@ public struct StreamScreen: View {
             .onReceive(NotificationCenter.default.publisher(for: .GCKeyboardDidConnect)) { _ in showsEditBar = false }
             .onReceive(NotificationCenter.default.publisher(for: .GCKeyboardDidDisconnect)) { _ in showsEditBar = true }
             .sheet(item: $picker) { pickerSheet($0) }
+            .sheet(isPresented: $showsQuickOpen) {
+                QuickOpenView(model: model) { item in
+                    showsQuickOpen = false
+                    quickOpen(item)
+                }
+            }
+            .unlocking(unlocker, macName: model.mac?.name ?? L("Mac"))
+            .animation(.snappy(duration: 0.3), value: trackpad)
+            .sensoryFeedback(.impact(weight: .light), trigger: trackpad)
             .onChange(of: model.preferences) { _, _ in panes.forEach { $0.controller.applyPreferences() } }
             .onDisappear { panes.forEach { $0.controller.close() } }
             .statusBarHidden()
@@ -444,17 +457,36 @@ public struct StreamScreen: View {
     private var screen: some View {
         ZStack {
             Color.black.ignoresSafeArea()
-            PaneGrid(count: panes.count) { index in
-                paneView(panes[index])
+            GeometryReader { proxy in
+                VStack(spacing: 0) {
+                    PaneGrid(count: panes.count) { index in
+                        paneView(panes[index])
+                    }
+                    if trackpad, !fullScreen {
+                        TrackpadPanel(controller: controller)
+                            .frame(height: TrackpadPanel.height(in: proxy.size.height))
+                            .frame(maxWidth: .infinity)
+                            .padding(.bottom, showsEditBar ? 54 : 0)
+                            .transition(.move(edge: .bottom).combined(with: .opacity))
+                    }
+                }
             }
             .ignoresSafeArea(fullScreen ? .all : .keyboard)
             VStack {
                 Spacer()
                 if showsEditBar, !fullScreen || showsKeyboard {
-                    EditBar(model: model, showsKeyboard: $showsKeyboard)
+                    EditBar(model: model, showsKeyboard: $showsKeyboard, trackpad: $trackpad) { showsQuickOpen = true }
                 } else if showsKeyboard {
                     HideKeyboardButton { showsKeyboard = false }
                 }
+            }
+            if model.isLocked {
+                Button(L("Unlock"), systemImage: "lock.open.fill") { unlocker.start() }
+                    .buttonStyle(.borderedProminent)
+                    .buttonBorderShape(.capsule)
+                    .disabled(unlocker.busy)
+                    .padding(.top, 14)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             }
             if showsConnection {
                 ConnectionInfoView(model: model, controller: controller)
@@ -464,11 +496,12 @@ public struct StreamScreen: View {
             if fullScreen {
                 FullScreenButton(
                     model: model, zoomed: zoomed, showsKeyboard: showsKeyboard,
-                    canAddWindow: panes.count < Self.maximumPanes,
+                    canAddWindow: panes.count < Self.maximumPanes, trackpad: $trackpad,
                     exit: { setFullScreen(false) },
                     toggleKeyboard: { showsKeyboard.toggle() },
                     fit: { controller.view?.resetZoom() },
-                    addWindow: { picker = .add }
+                    addWindow: { picker = .add },
+                    quickOpen: { showsQuickOpen = true }
                 )
             }
             if let holdMenu {
@@ -501,6 +534,8 @@ public struct StreamScreen: View {
                 }
             }
             Section { SpaceButtons(model: model) }
+            Button(L("Quick Open"), systemImage: "magnifyingglass") { showsQuickOpen = true }
+            Toggle(L("Trackpad"), systemImage: TrackpadPanel.symbol, isOn: $trackpad)
             Toggle(L("Edit Bar"), systemImage: "command", isOn: $showsEditBar)
             Toggle(L("Connection Info"), systemImage: "waveform.path.ecg", isOn: $showsConnection)
             Picker(selection: $model.preferences.quality) {
@@ -552,7 +587,8 @@ public struct StreamScreen: View {
         return ZStack {
             StreamRepresentable(
                 controller: pane.controller, model: model, showsKeyboard: showsKeyboard && active,
-                showsEditBar: showsEditBar, isActive: active,
+                // A sheet's own text field has the keyboard then.
+                showsEditBar: showsEditBar, isActive: active && !showsQuickOpen && !unlocker.asks,
                 onActivate: { if activeId != pane.id { activeId = pane.id } },
                 onHold: { hold(pane.id, $0) },
                 onSwitch: { index in
@@ -566,6 +602,10 @@ public struct StreamScreen: View {
                 }
             )
             .opacity(pane.controller.showsPicture ? 1 : 0)
+            // In full screen the whole picture is the trackpad, unless a real one is connected.
+            if trackpad, fullScreen, active, GCMouse.mice().isEmpty {
+                TrackpadRepresentable(controller: pane.controller)
+            }
             stateOverlay(pane.controller)
         }
         .overlay {
@@ -620,6 +660,34 @@ public struct StreamScreen: View {
         let pane = Pane(controller: StreamController(target: target, model: model))
         panes.append(pane)
         activeId = pane.id
+    }
+
+    /// With a whole screen in the pane, windows and apps come to the front on it; otherwise the
+    /// pane shows the window itself.
+    private func quickOpen(_ item: QuickOpenItem) {
+        let onScreen = if case .display = controller.target { true } else { false }
+        let id = activeId
+        switch item {
+        case .display(let display):
+            switchActive(to: .display(display.id))
+        case .window(let window):
+            if onScreen { model.send(.focus(windowId: window.id)) } else { switchActive(to: .window(window.id)) }
+        case .app(let app):
+            Task {
+                await model.launch(app)
+                guard !onScreen else { return }
+                // A large app takes a few seconds to show its first window.
+                for _ in 0..<8 {
+                    if let window = model.windows.first(where: { $0.bundleId == app.bundleId }) {
+                        // Unless something else was chosen meanwhile.
+                        if activeId == id { replace(id, with: .window(window.id)) }
+                        return
+                    }
+                    try? await Task.sleep(for: .milliseconds(700))
+                    await model.refreshWindows()
+                }
+            }
+        }
     }
 
     private func replace(_ id: UUID, with target: StreamTarget) {
@@ -920,10 +988,12 @@ struct FullScreenButton: View {
     var zoomed: Bool
     var showsKeyboard: Bool
     var canAddWindow: Bool
+    @Binding var trackpad: Bool
     var exit: () -> Void
     var toggleKeyboard: () -> Void
     var fit: () -> Void
     var addWindow: () -> Void
+    var quickOpen: () -> Void
     @AppStorage("remoteDisplay.fullScreenButton.x") private var x = 0.94
     @AppStorage("remoteDisplay.fullScreenButton.y") private var y = 0.12
     @State private var drag: CGSize = .zero
@@ -934,6 +1004,8 @@ struct FullScreenButton: View {
                 Button(L("Exit Full Screen"), systemImage: "arrow.down.right.and.arrow.up.left", action: exit)
                 Button(showsKeyboard ? L("Hide Keyboard") : L("Show Keyboard"),
                        systemImage: showsKeyboard ? "keyboard.chevron.compact.down" : "keyboard", action: toggleKeyboard)
+                Button(L("Quick Open"), systemImage: "magnifyingglass", action: quickOpen)
+                Toggle(L("Trackpad"), systemImage: TrackpadPanel.symbol, isOn: $trackpad)
                 if zoomed {
                     Button(L("Fit to Screen"), systemImage: "rectangle.arrowtriangle.2.inward", action: fit)
                 }
@@ -995,6 +1067,8 @@ struct HideKeyboardButton: View {
 struct EditBar: View {
     @Bindable var model: DisplayModel
     @Binding var showsKeyboard: Bool
+    @Binding var trackpad: Bool
+    var quickOpen: () -> Void
 
     var body: some View {
         HStack(spacing: 0) {
@@ -1012,7 +1086,21 @@ struct EditBar: View {
             .padding(.leading, 6)
             .accessibilityLabel(showsKeyboard ? L("Hide Keyboard") : L("Show Keyboard"))
             .sensoryFeedback(.impact(weight: .light), trigger: showsKeyboard)
-            Divider().frame(height: 22).padding(.leading, 6)
+            Button {
+                trackpad.toggle()
+            } label: {
+                Image(systemName: TrackpadPanel.symbol)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(trackpad ? Color.white : Color.primary)
+                    .frame(width: 40, height: 34)
+                    .background(trackpad ? Color.accentColor : Color.clear, in: Capsule())
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(L("Trackpad"))
+            .accessibilityAddTraits(trackpad ? .isSelected : [])
+            key("magnifyingglass", L("Quick Open"), action: quickOpen)
+            Divider().frame(height: 22).padding(.leading, 4)
             keys
         }
         .background(.regularMaterial, in: Capsule())

@@ -13,4 +13,7 @@ pairing and the encrypted channel are the parts that matter most:
   in `~/Library/Application Support/RemoteDisplay/devices.json` (mode 0600).
 * The hub for Remote Code listens on 127.0.0.1 only and needs the token from
   `control.json` (mode 0600).
+* A Mac's password for unlocking is optional. It is kept only in the Keychain of the
+  iPhone or iPad, behind Face ID or Touch ID, and is sent only over the encrypted
+  channel. The Mac types it only at its lock screen, once, and never stores it.
 * Removing a device in the Mac's menu revokes it at once.
