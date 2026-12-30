@@ -1,0 +1,9 @@
+Please update Remote Display on your Mac to 0.5.0 to test the separate video connection.
+https://github.com/ardasnturk/remote-display/releases/tag/v0.5.0
+
+1. Open a window on your local network. Scroll a long page, type and move the pointer while the picture changes.
+2. Try the same actions over Tailscale. With Automatic quality selected, check how quickly the picture recovers when the connection slows down.
+3. Open two panes, switch between them and close one. Check that the other stays responsive.
+4. Briefly interrupt the network while viewing a display. Check whether the picture returns and you can still interact with the Mac.
+
+If you see a freeze, please include the device model, connection type and the numbers shown in Connection Info in your feedback.

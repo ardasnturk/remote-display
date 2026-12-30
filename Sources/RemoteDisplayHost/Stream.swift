@@ -3,12 +3,13 @@ import AppKit
 import ScreenCaptureKit
 import CoreMedia
 import RemoteDisplayKit
+import Synchronization
 
 /// One window or display, captured, coded and sent.
 ///
 /// * Frames are skipped before coding while the socket has a backlog, so nothing waits in line.
 /// * The bitrate follows the backlog: down quickly, up slowly, never over the quality's limit.
-/// * When the picture stops changing, the last frame is coded a few more times at full rate,
+/// * When the picture stops changing, the last frame is coded again at the current rate,
 ///   so a still window sharpens to full detail.
 /// * The window is watched: a new size restarts the encoder, a closed window ends the stream.
 final class WindowStream: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked Sendable {
@@ -29,17 +30,30 @@ final class WindowStream: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked
     private var size = CGSize.zero
     /// The captured area in global points, for mapping input.
     private(set) var frame = CGRect.zero
-    private var bitrate = 8_000_000
+    private struct Image: @unchecked Sendable {
+        // The capture framework owns the pixels. Retain them read-only until submitted.
+        let buffer: CVPixelBuffer
+        let time: CMTime
+    }
+    private let capture = DispatchQueue(label: "remotedisplay.capture", qos: .userInteractive)
+    private let latest = LatestFrame<Image>()
+    private let overwritten = Atomic<Int>(0)
+    private let geometry = Mutex((frame: CGRect.zero, window: MacWindow?.none))
+    private let delivery = Mutex(VideoDelivery())
+    private let streamCount: @Sendable () -> Int
+    private let stalled: @Sendable () -> Void
+    private var pacing: StreamPacing
+    private var active = false
     private var needsKeyframe = true
     private var lastBuffer: CVPixelBuffer?
     private var lastFrameAt = Date.distantPast
     private var refinesLeft = 0
-    private var skipped = 0
     private var timer: DispatchSourceTimer?
     private var ticks = 0
     private var stopped = false
 
-    init(id: UInt32, request: StreamRequest, send: @escaping @Sendable (VideoPacket) -> Void, backlog: @escaping @Sendable () -> Int,
+    init(id: UInt32, request: StreamRequest, remote: Bool, streamCount: @escaping @Sendable () -> Int,
+         stalled: @escaping @Sendable () -> Void, send: @escaping @Sendable (VideoPacket) -> Void, backlog: @escaping @Sendable () -> Int,
          changed: @escaping @Sendable (StreamInfo) -> Void, ended: @escaping @Sendable (StreamEnded) -> Void) {
         self.id = id
         target = request.target
@@ -48,7 +62,9 @@ final class WindowStream: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked
         self.backlog = backlog
         self.changed = changed
         self.ended = ended
-        bitrate = min(request.quality.maximumBitrate, 12_000_000)
+        self.streamCount = streamCount
+        self.stalled = stalled
+        pacing = StreamPacing(request: request, remote: remote, count: streamCount() + 1)
     }
 
     var info: StreamInfo {
@@ -89,27 +105,31 @@ final class WindowStream: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked
             frame = display.frame
             filter = SCContentFilter(display: display, excludingApplications: content.applications.filter { $0.bundleIdentifier == Bundle.main.bundleIdentifier }, exceptingWindows: [])
         }
+        geometry.withLock { $0 = (frame, window) }
         size = pixelSize(for: frame)
         let configuration = configuration()
         let stream = SCStream(filter: filter, configuration: configuration, delegate: self)
-        try stream.addStreamOutput(self, type: .screen, sampleHandlerQueue: queue)
-        try makeEncoder()
         do {
+            try stream.addStreamOutput(self, type: .screen, sampleHandlerQueue: capture)
+            try makeEncoder()
             try await stream.startCapture()
         } catch {
             if let window, let original = originalFrame { WindowControl.setFrame(window, to: original) }
             throw DisplayError(.captureFailed, "The Mac couldn't capture this window: \(error.localizedDescription)")
         }
-        self.stream = stream
-        startTimer()
-        return info
+        return try queue.sync {
+            guard !stopped else { throw DisplayError(.captureFailed, "Capture ended while opening.") }
+            self.stream = stream
+            startTimer()
+            return info
+        }
     }
 
     private func configuration() -> SCStreamConfiguration {
         let configuration = SCStreamConfiguration()
         configuration.width = Int(size.width)
         configuration.height = Int(size.height)
-        configuration.minimumFrameInterval = CMTime(value: 1, timescale: CMTimeScale(max(15, min(request.fps, 60))))
+        configuration.minimumFrameInterval = CMTime(value: 1, timescale: CMTimeScale(pacing.captureFPS))
         configuration.pixelFormat = kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange
         configuration.colorSpaceName = CGColorSpace.sRGB
         configuration.showsCursor = true
@@ -120,12 +140,12 @@ final class WindowStream: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked
     }
 
     /// Pixels to code: the window at the Mac's scale, no larger than the view on the device, at most 4K, even sides.
-    /// A whole display may be up to 2.5 times the view, so it stays sharp when the device zooms in.
+    /// Reserve extra pixels for zoom only when the selected quality allows it.
     private func pixelSize(for frame: CGRect) -> CGSize {
         let macScale = WindowControl.scale(containing: frame)
         var width = frame.width * macScale
         var height = frame.height * macScale
-        let zoomRoom: Double = if case .display = target { 2.5 } else { 1 }
+        let zoomRoom: Double = if case .display = target { request.quality == .high ? 2.5 : 1.25 } else { 1 }
         let viewWidth = request.viewWidth * request.scale * zoomRoom
         let viewHeight = request.viewHeight * request.scale * zoomRoom
         if viewWidth > 0, viewHeight > 0 {
@@ -134,7 +154,7 @@ final class WindowStream: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked
             width *= fit
             height *= fit
         }
-        let limit = min(1, 3840 / max(width, height))
+        let limit = min(1, Double(pacing.longEdge) / max(width, height))
         width *= limit
         height *= limit
         return CGSize(width: max(64, Int(width) & ~1), height: max(64, Int(height) & ~1))
@@ -143,7 +163,7 @@ final class WindowStream: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked
     private func makeEncoder() throws {
         let streamId = id
         let send = self.send
-        encoder = try VideoEncoder(width: Int(size.width), height: Int(size.height), fps: request.fps, bitrate: bitrate) { sample in
+        encoder = try VideoEncoder(width: Int(size.width), height: Int(size.height), fps: pacing.captureFPS, bitrate: pacing.bitrate) { sample in
             if let packet = VideoFormat.packet(from: sample, streamId: streamId) { send(packet) }
         }
         needsKeyframe = true
@@ -152,30 +172,55 @@ final class WindowStream: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked
     // MARK: Frames
 
     func stream(_ stream: SCStream, didOutputSampleBuffer sampleBuffer: CMSampleBuffer, of type: SCStreamOutputType) {
-        guard type == .screen, !stopped,
+        guard type == .screen,
               let attachments = CMSampleBufferGetSampleAttachmentsArray(sampleBuffer, createIfNecessary: false) as? [[SCStreamFrameInfo: Any]],
               let rawStatus = attachments.first?[.status] as? Int, SCFrameStatus(rawValue: rawStatus) == .complete,
               let buffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
-        lastBuffer = buffer
-        lastFrameAt = Date()
-        refinesLeft = 3
-        encode(buffer, time: CMSampleBufferGetPresentationTimeStamp(sampleBuffer))
-    }
-
-    private func encode(_ buffer: CVPixelBuffer, time: CMTime) {
-        guard let encoder, CVPixelBufferGetWidth(buffer) == encoder.width, CVPixelBufferGetHeight(buffer) == encoder.height else { return }
-        // A backlog means the network is slower than the picture: skip this frame and lower the rate.
-        if backlog() > 1_500_000 {
-            skipped += 1
-            if skipped % 10 == 1 {
-                bitrate = max(1_500_000, Int(Double(bitrate) * 0.7))
-                encoder.setBitrate(bitrate)
-            }
+        let image = Image(buffer: buffer, time: CMSampleBufferGetPresentationTimeStamp(sampleBuffer))
+        guard latest.offer(image) else {
+            overwritten.add(1, ordering: .relaxed)
             return
         }
-        let key = needsKeyframe
-        needsKeyframe = false
-        encoder.encode(buffer, time: time, keyframe: key)
+        queue.async { [weak self] in
+            guard let self, !stopped, let image = latest.take() else { return }
+            lastBuffer = image.buffer
+            lastFrameAt = Date()
+            refinesLeft = 2
+            encode(image.buffer, time: image.time)
+        }
+    }
+
+    /// Start only after the host has registered the stream and sent its size.
+    func activate() {
+        queue.async { [self] in
+            guard !stopped else { return }
+            active = true
+            if let lastBuffer { encode(lastBuffer, time: CMClockGetTime(CMClockGetHostTimeClock())) }
+        }
+    }
+
+    func sent(_ stamp: Int64) {
+        delivery.withLock { $0.sent(stamp, at: ProcessInfo.processInfo.systemUptime) }
+    }
+
+    func received(_ stamp: Int64) {
+        delivery.withLock { $0.received(stamp, at: ProcessInfo.processInfo.systemUptime) }
+    }
+
+    func resetDelivery() {
+        delivery.withLock { $0 = VideoDelivery() }
+        requestKeyframe()
+    }
+
+    @discardableResult
+    private func encode(_ buffer: CVPixelBuffer, time: CMTime) -> Bool {
+        guard active, let encoder, CVPixelBufferGetWidth(buffer) == encoder.width, CVPixelBufferGetHeight(buffer) == encoder.height else { return false }
+        let previous = pacing.bitrate
+        let admit = pacing.admit(bytes: backlog(), delivery: delivery.withLock { $0 }, at: ProcessInfo.processInfo.systemUptime)
+        if pacing.bitrate != previous { encoder.setBitrate(pacing.bitrate) }
+        guard admit else { return false }
+        needsKeyframe = !encoder.encode(buffer, time: time, keyframe: needsKeyframe)
+        return !needsKeyframe
     }
 
     func stream(_ stream: SCStream, didStopWithError error: any Error) {
@@ -195,24 +240,28 @@ final class WindowStream: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked
             self.ticks += 1
             self.refineIfStill()
             if self.ticks % 2 == 0 { self.followWindow() }
-            if self.ticks % 4 == 0 { self.raiseBitrate() }
+            if !self.stopped, self.ticks % 4 == 0 { self.adapt() }
         }
         timer.resume()
         self.timer = timer
     }
 
     private func refineIfStill() {
-        guard refinesLeft > 0, Date().timeIntervalSince(lastFrameAt) > 0.3, let lastBuffer, backlog() < 300_000 else { return }
-        refinesLeft -= 1
-        if refinesLeft == 2 { encoder?.setBitrate(request.quality.maximumBitrate) }
-        encode(lastBuffer, time: CMClockGetTime(CMClockGetHostTimeClock()))
-        if refinesLeft == 0 { encoder?.setBitrate(bitrate) }
+        guard refinesLeft > 0 || needsKeyframe, Date().timeIntervalSince(lastFrameAt) > 0.3, let lastBuffer else { return }
+        if encode(lastBuffer, time: CMClockGetTime(CMClockGetHostTimeClock())) { refinesLeft = max(0, refinesLeft - 1) }
     }
 
-    private func raiseBitrate() {
-        guard backlog() < 200_000, bitrate < request.quality.maximumBitrate else { return }
-        bitrate = min(request.quality.maximumBitrate, Int(Double(bitrate) * 1.15) + 500_000)
-        encoder?.setBitrate(bitrate)
+    private func adapt() {
+        let now = ProcessInfo.processInfo.systemUptime
+        if delivery.withLock({ $0.stalled(at: now) }) { stalled() }
+        let previous = pacing
+        pacing.configure(request: request, count: streamCount())
+        pacing.tick(at: now, overwritten: overwritten.exchange(0, ordering: .relaxed))
+        if previous.longEdge != pacing.longEdge || previous.captureFPS != pacing.captureFPS {
+            let newSize = pixelSize(for: frame)
+            if newSize != size || previous.captureFPS != pacing.captureFPS { return resize(to: newSize) }
+        }
+        if previous.bitrate != pacing.bitrate { encoder?.setBitrate(pacing.bitrate) }
     }
 
     private func followWindow() {
@@ -223,6 +272,7 @@ final class WindowStream: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked
         }
         frame = current.frame
         window?.frame = Rect(current.frame)
+        geometry.withLock { $0 = (frame, window) }
         let newSize = pixelSize(for: current.frame)
         guard abs(newSize.width - size.width) > 2 || abs(newSize.height - size.height) > 2 else { return }
         resize(to: newSize)
@@ -231,9 +281,14 @@ final class WindowStream: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked
     private func resize(to newSize: CGSize) {
         size = newSize
         lastBuffer = nil
-        try? makeEncoder()
-        let configuration = configuration()
-        stream?.updateConfiguration(configuration) { _ in }
+        do { try makeEncoder() } catch {
+            finish(StreamEnded(streamId: id, reason: .failed, message: error.localizedDescription))
+            return
+        }
+        stream?.updateConfiguration(configuration()) { [weak self] error in
+            guard let self, let error else { return }
+            queue.async { [self] in finish(StreamEnded(streamId: id, reason: .failed, message: error.localizedDescription)) }
+        }
         changed(info)
     }
 
@@ -241,16 +296,16 @@ final class WindowStream: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked
 
     func update(_ update: StreamUpdate) {
         queue.async { [self] in
+            guard !stopped else { return }
+            let previous = pacing
             if let width = update.viewWidth { request.viewWidth = width }
             if let height = update.viewHeight { request.viewHeight = height }
             if let scale = update.scale { request.scale = scale }
             if let fit = update.fit { request.fit = fit }
             if let fps = update.fps { request.fps = fps }
-            if let quality = update.quality {
-                request.quality = quality
-                bitrate = min(bitrate, quality.maximumBitrate)
-                encoder?.setBitrate(bitrate)
-            }
+            if let quality = update.quality { request.quality = quality }
+            pacing.configure(request: request, count: streamCount())
+            if previous.bitrate != pacing.bitrate { encoder?.setBitrate(pacing.bitrate) }
             if request.fit, let window, update.viewWidth != nil || update.viewHeight != nil, Permissions.accessibility {
                 if originalFrame == nil { originalFrame = window.frame.cgRect }
                 WindowControl.resize(window, to: CGSize(width: request.viewWidth, height: request.viewHeight))
@@ -259,7 +314,7 @@ final class WindowStream: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked
                 WindowControl.setFrame(window, to: original)
             }
             let newSize = pixelSize(for: frame)
-            if newSize != size || update.fps != nil { resize(to: newSize) }
+            if newSize != size || pacing.captureFPS != previous.captureFPS { resize(to: newSize) }
         }
     }
 
@@ -272,20 +327,23 @@ final class WindowStream: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked
 
     /// Where `(x, y)` in the stream (0…1) is on the Mac, in global points.
     func point(x: Double, y: Double) -> CGPoint {
-        queue.sync {
-            CGPoint(x: frame.minX + min(max(x, 0), 1) * frame.width, y: frame.minY + min(max(y, 0), 1) * frame.height)
+        geometry.withLock { snapshot in
+            let frame = snapshot.frame
+            return CGPoint(x: frame.minX + min(max(x, 0), 1) * frame.width, y: frame.minY + min(max(y, 0), 1) * frame.height)
         }
     }
 
-    var macWindow: MacWindow? { queue.sync { window } }
+    var macWindow: MacWindow? { geometry.withLock { $0.window } }
 
     func stop() {
+        latest.stop()
         queue.async { [self] in finish(nil) }
     }
 
     private func finish(_ reason: StreamEnded?) {
         guard !stopped else { return }
         stopped = true
+        latest.stop()
         timer?.cancel()
         timer = nil
         let stream = self.stream

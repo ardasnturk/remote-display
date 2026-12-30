@@ -29,3 +29,12 @@ struct ConnectOrderTests {
         #expect(tailscale[0].delay == .zero)
     }
 }
+
+extension ConnectOrderTests {
+    @Test func tailscaleHintsNeverWinALocalOnlyRace() {
+        let hints = ["100.100.10.7", "mac.example.ts.net", "fd7a:115c:a1e0::123", "192.168.1.30"]
+            .map { HostAddress(host: $0, kind: .hint) }
+        #expect(DisplayClient.schedule(hints, route: .local).map(\.host) == ["192.168.1.30"])
+        #expect(DisplayClient.schedule(hints, route: .tailscale).count == 3)
+    }
+}

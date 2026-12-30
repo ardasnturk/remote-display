@@ -449,6 +449,7 @@ public struct StreamScreen: View {
             .animation(.snappy(duration: 0.3), value: trackpad)
             .sensoryFeedback(.impact(weight: .light), trigger: trackpad)
             .onChange(of: model.preferences) { _, _ in panes.forEach { $0.controller.applyPreferences() } }
+            .onAppear { panes.forEach { $0.controller.appear() } }
             .onDisappear { panes.forEach { $0.controller.close() } }
             .statusBarHidden()
             .persistentSystemOverlays(.hidden)
@@ -643,7 +644,7 @@ public struct StreamScreen: View {
         case .ended(let message):
             VStack(spacing: 12) {
                 Text(message).foregroundStyle(.white).multilineTextAlignment(.center)
-                Button(L("Try Again")) { Task { await controller.open() } }.buttonStyle(.borderedProminent)
+                Button(L("Try Again")) { Task { await controller.retry() } }.buttonStyle(.borderedProminent)
             }
             .padding()
         default:

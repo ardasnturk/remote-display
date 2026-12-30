@@ -55,6 +55,14 @@ public struct HostAddress: Sendable, Hashable, Codable {
         case local, tailscale, magicDNS, hint
     }
 
+    /// Numeric addresses supplied as pairing hints can also use the tailnet.
+    public static func isTailscaleHost(_ host: String) -> Bool {
+        let name = host.lowercased().split(separator: "%").first ?? ""
+        if name.hasSuffix(".ts.net") || name.hasPrefix("fd7a:115c:a1e0:") { return true }
+        let parts = name.split(separator: ".")
+        return parts.count == 4 && parts[0] == "100" && (64...127).contains(Int(parts[1]) ?? -1)
+    }
+
     public var host: String
     public var kind: Kind
 

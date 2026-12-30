@@ -16,6 +16,8 @@ public struct ClientHello: Sendable, Hashable, Codable {
     public var platform: String
     public var appVersion: String
     public var timestamp: Date
+    /// A second, independently authenticated connection for an existing session.
+    public var videoSession: Data?
 
     public init(mode: Mode, pairingToken: String? = nil, deviceName: String, platform: String, appVersion: String, timestamp: Date = Date()) {
         protocolVersion = DisplayProtocol.version
@@ -35,6 +37,7 @@ public struct ServerHello: Sendable, Hashable, Codable {
     public var macName: String
     public var macId: String
     public var serverTime: Date
+    public var supportsVideoChannel: Bool?
     public var error: DisplayError?
 
     public init(accepted: Bool, macName: String, macId: String, serverTime: Date = Date(), error: DisplayError? = nil) {
@@ -119,7 +122,7 @@ public enum SecureHandshake {
 
     /// Mac side: reads message 1, asks `authorize`, answers with message 2.
     public static func respond(
-        over transport: any FrameTransport, identity: IdentityKeyPair, macName: String,
+        over transport: any FrameTransport, identity: IdentityKeyPair, macName: String, supportsVideoChannel: Bool = false,
         authorize: @Sendable (_ publicKey: Data, _ hello: ClientHello) async -> HandshakeDecision
     ) async throws -> AuthenticatedPeer {
         let frame: Data
@@ -164,7 +167,8 @@ public enum SecureHandshake {
         case .accept: accepted = true
         case .reject(let reason): error = reason
         }
-        let reply = ServerHello(accepted: accepted, macName: macName, macId: identity.fingerprint, error: error)
+        var reply = ServerHello(accepted: accepted, macName: macName, macId: identity.fingerprint, error: error)
+        if supportsVideoChannel { reply.supportsVideoChannel = true }
         let (message2, keys) = try responder.writeMessage2(payload: try DisplayJSON.encode(reply))
         transport.send(Data([FrameType.handshakeResponse.rawValue]) + message2)
         guard accepted, let hello else {

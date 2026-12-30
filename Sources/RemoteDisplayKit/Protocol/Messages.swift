@@ -198,6 +198,17 @@ extension ControlEnvelope where Message == HostMessage {
     }
 }
 
+/// The only upstream message on the optional video connection.
+public struct VideoReceipt: Codable, Sendable {
+    public let streamId: UInt32
+    public let timestamp: Int64
+
+    public init(_ packet: VideoPacket) {
+        streamId = packet.streamId
+        timestamp = packet.timestamp
+    }
+}
+
 /// A coded video frame. Parameter sets come with every keyframe.
 public struct VideoPacket: Sendable, Hashable {
     public enum Codec: UInt8, Sendable { case h264 = 1, hevc = 2 }

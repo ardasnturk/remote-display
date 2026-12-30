@@ -29,6 +29,7 @@ struct StreamWindow: View {
         }
         .onAppear {
             if controller == nil { controller = StreamController(target: target, model: model) }
+            controller?.appear()
         }
         .onDisappear { controller?.close() }
     }
@@ -49,10 +50,7 @@ struct StreamWindow: View {
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: 360)
                 Button("Reconnect") {
-                    Task {
-                        await model.reconnect()
-                        await controller.open()
-                    }
+                    Task { await controller.retry() }
                 }
                 .keyboardShortcut(.defaultAction)
             }

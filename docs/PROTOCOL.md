@@ -8,10 +8,9 @@ the handshake is encrypted. `DisplayProtocol.version` is 1.
 * The Mac listens on port 47900, or the next free port up to 47919.
 * It advertises Bonjour `_remotedisplay._tcp` with TXT `id=<macId>` and `v=1`.
   `macId` is the first bytes of SHA-256 of the Mac's public key (`KeyFingerprint.identifier`).
-* The device tries every address it knows at once (local network, Tailscale
-  `100.64.0.0/10`, the MagicDNS name, the last address that worked), 120 ms
-  apart, plus a Bonjour lookup for the Mac's id. The first connection that
-  finishes the handshake wins.
+* Automatic tries local addresses and Bonjour first. Tailscale addresses
+  follow after 1.5 seconds. Attempts within each group start 120 ms apart.
+  The first ready TCP connection wins. A chosen route excludes the other group.
 
 ## Framing
 
@@ -46,8 +45,25 @@ Message 1 carries a JSON `ClientHello`:
 * `platform` is `iOS`, `iPadOS` or `macOS` (a Mac using another Mac).
 
 Message 2 carries a JSON `ServerHello`: `{ "protocolVersion", "accepted", "macName", "macId",
-"serverTime", "error"? }`. When `accepted` is false, `error` says why and the Mac closes
+"serverTime", "supportsVideoChannel"?, "error"? }`. When `accepted` is false, `error` says why and the Mac closes
 the connection.
+
+### Optional video connection
+
+When the Mac advertises `supportsVideoChannel: true`, the viewer can open another
+TCP connection to the same endpoint before requesting a stream. This connection
+uses its own handshake and counters. Its `connect` hello includes `videoSession`,
+the base64 handshake hash of the active control connection. The host matches
+both the authenticated device key and the hash. The video connection cannot
+execute control messages.
+
+The Mac sends normal video packets on this connection. In the reverse direction
+each encrypted frame contains only a UTF-8 JSON receipt with `streamId` and the
+original `timestamp`. Delivery time uses the Mac's monotonic clock. The control
+connection stays available for input and requests. If the video connection
+fails or receipts stop for three seconds with frames outstanding, the Mac sends
+a new keyframe and continues on the control connection. Older peers use one
+connection throughout.
 
 ## Pairing code
 
@@ -65,7 +81,7 @@ a link whose key is its own.
 
 ## Messages
 
-Each decrypted frame starts with a kind byte:
+Except for video receipts, each decrypted frame starts with a kind byte:
 
 * `0x01`: a control message, UTF-8 JSON
 * `0x02`: a video packet
@@ -137,5 +153,8 @@ streamId (UInt32) ‖ codec (1: 0 = H.264, 1 = HEVC) ‖ flags (1) ‖ timestamp
 `flags & 1` marks a keyframe. Keyframes carry the SPS and PPS. All integers are
 big-endian. The device shows each frame as soon as it decodes it.
 
-The Mac keeps the socket backlog small: above 1.5 MB queued it skips frames and
-lowers the bitrate, and it raises the bitrate again while the backlog stays empty.
+The Mac keeps only the newest waiting image before encoding. It skips capture
+frames when the socket backlog exceeds about 50 ms of target bitrate (minimum
+16 KiB) or too many frames await receipts. Persistent congestion or encoder
+overload reduces resolution first and then frame rate. Stable motion allows
+gradual recovery. Concurrent streams share a session budget.

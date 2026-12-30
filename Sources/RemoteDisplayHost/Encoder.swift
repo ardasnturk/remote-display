@@ -40,6 +40,7 @@ final class VideoEncoder: @unchecked Sendable {
             kVTCompressionPropertyKey_AllowFrameReordering: false,
             kVTCompressionPropertyKey_ExpectedFrameRate: fps,
             kVTCompressionPropertyKey_MaxKeyFrameIntervalDuration: 20,
+            kVTCompressionPropertyKey_MaxFrameDelayCount: 1,
             kVTCompressionPropertyKey_AverageBitRate: bitrate,
             kVTCompressionPropertyKey_MaximizePowerEfficiency: false,
         ]
@@ -63,16 +64,17 @@ final class VideoEncoder: @unchecked Sendable {
         }
     }
 
-    func encode(_ buffer: CVPixelBuffer, time: CMTime, keyframe: Bool) {
+    func encode(_ buffer: CVPixelBuffer, time: CMTime, keyframe: Bool) -> Bool {
         lock.withLock {
-            guard let session else { return }
+            guard let session else { return false }
             let options: CFDictionary? = keyframe ? [kVTEncodeFrameOptionKey_ForceKeyFrame: true] as CFDictionary : nil
             let output = self.output
-            VTCompressionSessionEncodeFrame(session, imageBuffer: buffer, presentationTimeStamp: time, duration: .invalid,
+            let status = VTCompressionSessionEncodeFrame(session, imageBuffer: buffer, presentationTimeStamp: time, duration: .invalid,
                                             frameProperties: options, infoFlagsOut: nil) { status, _, sample in
                 guard status == noErr, let sample else { return }
                 output(sample)
             }
+            return status == noErr
         }
     }
 }

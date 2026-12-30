@@ -153,8 +153,10 @@ public final class DisplayHost {
     }
 
     private func accept(_ connection: NWConnection) async {
+        // Also observe terminal states when the request loop is busy handling input.
+        let (termination, signal) = AsyncStream<Void>.makeStream()
         do {
-            try await TCPFrameTransport.ready(connection, timeout: 10)
+            try await TCPFrameTransport.ready(connection, timeout: 10) { signal.finish() }
         } catch {
             return
         }
@@ -162,8 +164,13 @@ public final class DisplayHost {
         let identity = self.identity
         let name = macName
         do {
-            let peer = try await SecureHandshake.respond(over: transport, identity: identity, macName: name) { key, hello in
+            let peer = try await SecureHandshake.respond(over: transport, identity: identity, macName: name, supportsVideoChannel: true) { key, hello in
                 await self.authorize(key, hello)
+            }
+            if let binding = peer.hello.videoSession {
+                guard let owner = sessions.values.first(where: { $0.matches(key: peer.publicKey, binding: binding) }),
+                      owner.attachVideo(peer.channel) else { peer.channel.close(); return }
+                return
             }
             let session = ClientSession(peer: peer, host: self)
             sessions[ObjectIdentifier(session)] = session
@@ -175,6 +182,10 @@ public final class DisplayHost {
                 saveDevices()
             }
             session.start()
+            Task { [weak session] in
+                for await _ in termination {}
+                session?.close()
+            }
         } catch {
             // Refused or broken handshakes end here.
         }
@@ -182,6 +193,11 @@ public final class DisplayHost {
 
     private func authorize(_ key: Data, _ hello: ClientHello) -> HandshakeDecision {
         let id = KeyFingerprint.identifier(for: key)
+        if let binding = hello.videoSession {
+            guard hello.mode == .connect, sessions.values.contains(where: { $0.matches(key: key, binding: binding) }) else {
+                return .reject(DisplayError(.unauthorized, "No matching session."))
+            }
+        }
         switch hello.mode {
         case .connect:
             guard devices.contains(where: { $0.id == id && $0.publicKey == key }) else {

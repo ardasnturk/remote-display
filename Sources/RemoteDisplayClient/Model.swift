@@ -119,6 +119,7 @@ public final class DisplayModel {
     @ObservationIgnored private(set) var client: (any DisplayConnection)?
     /// Counts connection attempts, so an answer to an earlier one can't replace a later choice.
     @ObservationIgnored private var attempt = 0
+    @ObservationIgnored private var lastRecovery: ContinuousClock.Instant?
     @ObservationIgnored private var listening: Task<Void, Never>?
     @ObservationIgnored private var iconRequests = Set<String>()
     @ObservationIgnored private var thumbnailRequests = Set<UInt32>()
@@ -309,9 +310,33 @@ public final class DisplayModel {
             }
             guard let self, self.client === client else { return }
             self.client = nil
-            // Open streams say so and offer to reconnect, instead of freezing on the last picture.
+            let interrupted = self.streams.live
             self.streams.removeAll()
             self.state = .failed(L("The connection to the Mac was lost."))
+            if client is DisplayClient, !interrupted.isEmpty {
+                self.recover(interrupted, from: client.mac.id)
+            }
+        }
+    }
+
+    /// One retry for an unexpected drop while viewing. Explicit disconnects,
+    /// route changes and choosing a different Mac supersede this attempt.
+    private func recover(_ interrupted: [StreamController], from macID: String) {
+        let token = attempt
+        Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(400))
+            guard let self, attempt == token, mac?.id == macID,
+                  interrupted.contains(where: { $0.canResume }) else { return }
+            #if os(iOS)
+            guard UIApplication.shared.applicationState != .background else { return }
+            #endif
+            if let lastRecovery, ContinuousClock.now - lastRecovery < .seconds(10) { return }
+            lastRecovery = .now
+            await reconnect()
+            for stream in interrupted {
+                guard mac?.id == macID, isConnected, attempt == token + 1 else { return }
+                if stream.canResume { await stream.open() }
+            }
         }
     }
 
@@ -533,6 +558,8 @@ public final class DisplayModel {
     func remove(_ id: UInt32) {
         controllers[id] = nil
     }
+
+    var live: [StreamController] { controllers.values.compactMap(\.value) }
 
     func removeAll() {
         controllers.values.forEach { $0.value?.connectionLost() }

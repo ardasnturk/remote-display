@@ -32,6 +32,7 @@ public final class TCPFrameTransport: FrameTransport {
 
     public let connection: NWConnection
     public let peerDescription: String
+    private let closed = Atomic<Bool>(false)
     private let queued = Atomic<Int>(0)
     private let failure = Mutex<TransportError?>(nil)
 
@@ -60,20 +61,26 @@ public final class TCPFrameTransport: FrameTransport {
         tcp.connectionTimeout = Int(timeout.rounded(.up))
         tcp.enableKeepalive = true
         tcp.keepaliveIdle = 10
+        tcp.keepaliveInterval = 3
+        tcp.keepaliveCount = 3
         let parameters = NWParameters(tls: nil, tcp: tcp)
         parameters.serviceClass = .interactiveVideo
         return parameters
     }
 
     /// Starts `connection` and waits for `.ready`.
-    public static func ready(_ connection: NWConnection, timeout: Double = 6) async throws {
+    public static func ready(_ connection: NWConnection, timeout: Double = 6, terminated: (@Sendable () -> Void)? = nil) async throws {
         let once = ResumeOnce<Void>()
         connection.stateUpdateHandler = { state in
             switch state {
             case .ready: once.resume(with: .success(()))
-            case .failed(let error): once.resume(with: .failure(TransportError.failed(error.localizedDescription)))
+            case .failed(let error):
+                once.resume(with: .failure(TransportError.failed(error.localizedDescription)))
+                terminated?()
             case .waiting(let error): once.resume(with: .failure(TransportError.failed(error.localizedDescription)))
-            case .cancelled: once.resume(with: .failure(TransportError.closed))
+            case .cancelled:
+                once.resume(with: .failure(TransportError.closed))
+                terminated?()
             default: break
             }
         }
@@ -98,6 +105,7 @@ public final class TCPFrameTransport: FrameTransport {
     public var queuedBytes: Int { queued.load(ordering: .relaxed) }
 
     public func send(_ frame: Data) {
+        guard !closed.load(ordering: .relaxed) else { return }
         var header = Data(count: 4)
         let length = UInt32(frame.count).bigEndian
         withUnsafeBytes(of: length) { header.replaceSubrange(0..<4, with: $0) }
@@ -109,7 +117,7 @@ public final class TCPFrameTransport: FrameTransport {
                 self.queued.subtract(size, ordering: .relaxed)
                 if let error {
                     self.failure.withLock { $0 = $0 ?? .failed(error.localizedDescription) }
-                    self.connection.cancel()
+                    self.close()
                 }
             })
         }
@@ -141,6 +149,7 @@ public final class TCPFrameTransport: FrameTransport {
     }
 
     public func close() {
+        guard !closed.exchange(true, ordering: .relaxed) else { return }
         connection.cancel()
     }
 }

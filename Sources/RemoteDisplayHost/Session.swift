@@ -8,8 +8,12 @@ final class ClientSession: @unchecked Sendable {
     let deviceId: String
     let deviceName: String
     private let channel: SecureChannel
+    private let video = Mutex<SecureChannel?>(nil)
+    private let remote: Bool
+    private let ended = Atomic<Bool>(false)
     private weak var host: DisplayHost?
     private let streams = Mutex<[UInt32: WindowStream]>([:])
+    private var catalogWorker: Task<Void, Never>?
     private let nextStream = Atomic<UInt32>(1)
     private var scrollRemainder = (0.0, 0.0)
     private var windowWatcher: Task<Void, Never>?
@@ -19,29 +23,88 @@ final class ClientSession: @unchecked Sendable {
         deviceName = peer.hello.deviceName
         channel = peer.channel
         self.host = host
+        if let tcp = channel.transport as? TCPFrameTransport, case .hostPort(let address, _) = tcp.connection.endpoint {
+            remote = HostAddress.isTailscaleHost(String(describing: address))
+        } else {
+            remote = false
+        }
     }
 
     var isStreaming: Bool { streams.withLock { !$0.isEmpty } }
 
+    func matches(key: Data, binding: Data) -> Bool {
+        !ended.load(ordering: .acquiring) && channel.remoteStaticKey == key && channel.handshakeHash == binding
+    }
+
+    /// A video socket belongs to exactly one already authenticated control session.
+    @MainActor func attachVideo(_ socket: SecureChannel) -> Bool {
+        guard !isStreaming, !ended.load(ordering: .acquiring), video.withLock({ current in
+            guard current == nil else { return false }
+            current = socket
+            return true
+        }) else { return false }
+        Task.detached(priority: .userInitiated) { [weak self] in
+            do {
+                while true {
+                    let data = try await socket.receive()
+                    let receipt = try DisplayJSON.decode(VideoReceipt.self, from: data)
+                    self?.stream(receipt.streamId)?.received(receipt.timestamp)
+                }
+            } catch {
+                self?.detachVideo(socket)
+            }
+        }
+        return true
+    }
+
+    private func detachVideo(_ socket: SecureChannel) {
+        let removed = video.withLock { current in
+            guard current === socket else { return false }
+            current = nil
+            return true
+        }
+        guard removed else { return }
+        socket.close()
+        // Resume on the control connection with a fresh independently decodable picture.
+        streams.withLock { Array($0.values) }.forEach { $0.resetDelivery() }
+    }
+
     @MainActor func start() {
         push(.status(host?.status ?? HostStatus(macName: "Mac", version: "", screenRecording: false, accessibility: false)))
+        let (queries, inbox) = AsyncStream.makeStream(of: ControlEnvelope<ClientMessage>.self, bufferingPolicy: .bufferingOldest(128))
+        catalogWorker = Task.detached(priority: .utility) { [weak self] in
+            for await query in queries {
+                guard !Task.isCancelled, let self, !ended.load(ordering: .acquiring) else { return }
+                await handle(query)
+            }
+        }
         Task.detached(priority: .userInitiated) { [self] in
+            defer { inbox.finish() }
             do {
                 while true {
                     let plaintext = try await channel.receive()
                     guard case .control(let json) = try Packet.decode(plaintext) else { continue }
                     let envelope = try ControlEnvelope<ClientMessage>.decode(json)
-                    await handle(envelope)
+                    guard !ended.load(ordering: .acquiring) else { return }
+                    switch envelope.message {
+                    case .listWindows, .listApps, .thumbnail, .appIcon:
+                        // Listing windows and capturing thumbnails must not block input.
+                        if case .dropped = inbox.yield(envelope), let id = envelope.id {
+                            reply(.error(DisplayError(.internal, "Too many pending catalog requests.")), re: id)
+                        }
+                    default:
+                        await handle(envelope)
+                    }
                 }
             } catch {
-                await end()
+                await close()
             }
         }
         windowWatcher = Task { [weak self] in
             var last: [UInt32: Rect] = [:]
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(1.5))
-                guard let self, Permissions.screenRecording else { continue }
+                guard !Task.isCancelled, let self, Permissions.screenRecording else { continue }
                 let current = (CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? [])
                     .filter { ($0[kCGWindowLayer as String] as? Int) == 0 }
                     .reduce(into: [UInt32: Rect]()) { map, info in
@@ -61,18 +124,29 @@ final class ClientSession: @unchecked Sendable {
 
     private func reply(_ message: HostMessage, re: UInt32?) {
         guard let data = try? ControlEnvelope(message, re: re).encoded() else { return }
-        try? channel.send(Packet.control(data).encoded())
+        do { try channel.send(Packet.control(data).encoded()) }
+        catch { Task { @MainActor in close() } }
     }
 
     private func sendVideo(_ packet: VideoPacket) {
-        try? channel.send(Packet.video(packet).encoded())
+        guard let stream = stream(packet.streamId), !ended.load(ordering: .acquiring) else { return }
+        let socket = video.withLock { $0 }
+        if socket != nil { stream.sent(packet.timestamp) }
+        do { try (socket ?? channel).send(Packet.video(packet).encoded()) }
+        catch {
+            if let socket { detachVideo(socket) }
+            else { Task { @MainActor in close() } }
+        }
     }
 
-    func close() {
-        channel.close()
-    }
-
-    @MainActor private func end() {
+    @MainActor func close() {
+        guard !ended.exchange(true, ordering: .acquiringAndReleasing) else { return }
+        let socket = video.withLock { current in
+            defer { current = nil }
+            return current
+        }
+        socket?.close()
+        catalogWorker?.cancel()
         windowWatcher?.cancel()
         let open = streams.withLock { streams in
             defer { streams.removeAll() }
@@ -89,6 +163,7 @@ final class ClientSession: @unchecked Sendable {
         do {
             if let answer = try await answer(envelope.message) {
                 if envelope.id != nil { reply(answer, re: envelope.id) }
+                if case .streamStarted(let info) = answer { stream(info.streamId)?.activate() }
             } else if envelope.id != nil {
                 reply(.ok, re: envelope.id)
             }
@@ -124,9 +199,17 @@ final class ClientSession: @unchecked Sendable {
         case .openStream(let request):
             let id = nextStream.add(1, ordering: .relaxed).oldValue
             let stream = WindowStream(
-                id: id, request: request,
+                id: id, request: request, remote: remote,
+                streamCount: { [weak self] in self?.streams.withLock { $0.count } ?? 0 },
+                stalled: { [weak self] in
+                    guard let self, let socket = self.video.withLock({ $0 }) else { return }
+                    self.detachVideo(socket)
+                },
                 send: { [weak self] in self?.sendVideo($0) },
-                backlog: { [weak self] in self?.channel.queuedBytes ?? 0 },
+                backlog: { [weak self] in
+                    guard let self else { return 0 }
+                    return (self.video.withLock { $0 } ?? self.channel).queuedBytes
+                },
                 changed: { [weak self] in self?.push(.streamUpdated($0)) },
                 ended: { [weak self] ended in
                     self?.streams.withLock { $0[ended.streamId] = nil }
@@ -134,7 +217,12 @@ final class ClientSession: @unchecked Sendable {
                 }
             )
             let info = try await stream.start()
-            streams.withLock { $0[id] = stream }
+            let added = streams.withLock { streams in
+                guard !ended.load(ordering: .acquiring) else { return false }
+                streams[id] = stream
+                return true
+            }
+            guard added else { stream.stop(); throw TransportError.closed }
             return .streamStarted(info)
         case .updateStream(let update):
             stream(update.streamId)?.update(update)

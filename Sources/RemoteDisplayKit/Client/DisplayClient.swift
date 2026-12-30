@@ -76,19 +76,27 @@ public final class DisplayClient: Sendable {
     public let address: String
     public let macName: String
     private let channel: SecureChannel
+    private let videoChannel: SecureChannel?
+    var hasVideoChannel: Bool { videoChannel?.isClosed == false }
     private let nextId = Atomic<UInt32>(1)
     private let pending = Mutex<[UInt32: CheckedContinuation<HostMessage, Error>]>([:])
-    private let videoHandlers = Mutex<[UInt32: @Sendable (VideoPacket) -> Void]>([:])
+    private struct VideoState: Sendable {
+        var handlers: [UInt32: @Sendable (VideoPacket) -> Void] = [:]
+        var missed: Set<UInt32> = []
+        var usingControl = false
+    }
+    private let videoState = Mutex(VideoState())
     private let pushes: AsyncStream<HostMessage>.Continuation
     /// Messages the Mac sends on its own (`windowsChanged`, `clipboard`, `streamEnded`, `status`…).
     public let events: AsyncStream<HostMessage>
     private let closed = Atomic<Bool>(false)
 
-    private init(mac: PairedMac, address: String, macName: String, channel: SecureChannel) {
+    private init(mac: PairedMac, address: String, macName: String, channel: SecureChannel, video: SecureChannel?) {
         self.mac = mac
         self.address = address
         self.macName = macName
         self.channel = channel
+        self.videoChannel = video
         (events, pushes) = AsyncStream.makeStream(of: HostMessage.self, bufferingPolicy: .bufferingNewest(64))
     }
 
@@ -99,7 +107,7 @@ public final class DisplayClient: Sendable {
         _ pairing: PairingPayload, identity: IdentityKeyPair, device: DeviceInfo, hints: [String] = []
     ) async throws -> DisplayClient {
         guard var mac = PairedMac(pairing: pairing) else { throw PairingPayload.ParseError.invalidPayload }
-        mac.addresses = hints.map { HostAddress(host: $0, kind: .hint) } + mac.addresses
+        mac.addresses = hints.map { HostAddress(host: $0, kind: HostAddress.isTailscaleHost($0) ? .tailscale : .hint) } + mac.addresses
         return try await connect(to: mac, identity: identity, device: device, mode: .pair, token: pairing.token)
     }
 
@@ -111,7 +119,9 @@ public final class DisplayClient: Sendable {
     /// A chosen `route` leaves the other addresses out, and Tailscale then needn't wait.
     static func schedule(_ addresses: [HostAddress], route: ConnectionRoute = .automatic) -> [(host: String, delay: Duration)] {
         var seen = Set<String>()
-        let unique = addresses.filter { seen.insert($0.host).inserted }
+        let unique = addresses.filter { seen.insert($0.host).inserted }.map { address in
+            HostAddress.isTailscaleHost(address.host) ? HostAddress(host: address.host, kind: .tailscale) : address
+        }
         let local = route == .tailscale ? [] : unique.filter { !$0.kind.isTailscale }
         let remote = route == .local ? [] : unique.filter { $0.kind.isTailscale }
         let remoteStart = route == .tailscale ? .zero : tailscaleDelay
@@ -139,7 +149,23 @@ public final class DisplayClient: Sendable {
             named.addresses.insert(HostAddress(host: host, kind: mac.addresses.first { $0.host == host }?.kind ?? .local), at: 0)
             named.addresses.removeAll { $0.kind == .hint && $0.host != host }
         }
-        let client = DisplayClient(mac: named, address: host, macName: server.macName, channel: channel)
+        var video: SecureChannel?
+        if server.supportsVideoChannel == true {
+            let endpoint = transport.connection.currentPath?.remoteEndpoint ?? transport.connection.endpoint
+            var secondary = ClientHello(mode: .connect, deviceName: device.name, platform: device.platform, appVersion: device.appVersion)
+            secondary.videoSession = channel.handshakeHash
+            if let tcp = try? await TCPFrameTransport.connect(to: endpoint, timeout: 2) {
+                let request = secondary
+                do {
+                    video = try await withTimeout(seconds: 3) {
+                        try await SecureHandshake.initiate(over: tcp, identity: identity, macPublicKey: mac.publicKey, hello: request).channel
+                    }
+                } catch {
+                    tcp.close()
+                }
+            }
+        }
+        let client = DisplayClient(mac: named, address: host, macName: server.macName, channel: channel, video: video)
         client.startReading()
         return client
     }
@@ -152,7 +178,7 @@ public final class DisplayClient: Sendable {
     }
 
     static func path(to host: String, of mac: PairedMac) -> ConnectionPath {
-        mac.addresses.contains { $0.host == host && $0.kind.isTailscale } ? .tailscale : .local
+        HostAddress.isTailscaleHost(host) || mac.addresses.contains { $0.host == host && $0.kind.isTailscale } ? .tailscale : .local
     }
 
     public var path: ConnectionPath? { Self.path(to: address, of: mac) }
@@ -225,13 +251,28 @@ public final class DisplayClient: Sendable {
     // MARK: Messages
 
     private func startReading() {
+        if let videoChannel {
+            Task.detached(priority: .userInitiated) { [self] in
+                do {
+                    while true {
+                        let bytes = try await videoChannel.receive()
+                        guard case .video(let packet) = try Packet.decode(bytes) else { throw TransportError.closed }
+                        try videoChannel.send(DisplayJSON.encode(VideoReceipt(packet)))
+                        deliver(packet, onControl: false)
+                    }
+                } catch {
+                    // Only the media connection ended. The host resumes on the main one.
+                    videoChannel.close()
+                }
+            }
+        }
         Task.detached(priority: .userInitiated) { [self] in
             do {
                 while true {
                     let plaintext = try await channel.receive()
                     switch try Packet.decode(plaintext) {
                     case .video(let packet):
-                        videoHandlers.withLock { $0[packet.streamId] }?(packet)
+                        deliver(packet, onControl: true)
                     case .control(let json):
                         let envelope = try ControlEnvelope<HostMessage>.decode(json)
                         if let re = envelope.re, let waiter = pending.withLock({ $0.removeValue(forKey: re) }) {
@@ -240,6 +281,9 @@ public final class DisplayClient: Sendable {
                             } else {
                                 waiter.resume(returning: envelope.message)
                             }
+                        } else if envelope.re != nil, case .streamStarted(let late) = envelope.message {
+                            // An open request timed out or was cancelled before its reply.
+                            send(.closeStream(streamId: late.streamId))
                         } else {
                             pushes.yield(envelope.message)
                         }
@@ -254,6 +298,8 @@ public final class DisplayClient: Sendable {
     private func finish(_ error: Error) {
         guard !closed.exchange(true, ordering: .relaxed) else { return }
         channel.close()
+        videoChannel?.close()
+        videoState.withLock { $0 = VideoState() }
         let waiters = pending.withLock { pending in
             defer { pending.removeAll() }
             return Array(pending.values)
@@ -289,11 +335,15 @@ public final class DisplayClient: Sendable {
     private func waitForAnswer(id: UInt32, data: Data, timeout: Double) async throws -> HostMessage {
         try await withTimeout(seconds: timeout) { [self] in
             try await withCheckedThrowingContinuation { continuation in
-                guard !isClosed else {
+                let installed = pending.withLock { requests in
+                    guard !isClosed, !Task.isCancelled else { return false }
+                    requests[id] = continuation
+                    return true
+                }
+                guard installed else {
                     continuation.resume(throwing: TransportError.closed)
                     return
                 }
-                pending.withLock { $0[id] = continuation }
                 do {
                     try channel.send(Packet.control(data).encoded())
                 } catch {
@@ -303,9 +353,28 @@ public final class DisplayClient: Sendable {
         }
     }
 
+    private func deliver(_ packet: VideoPacket, onControl: Bool) {
+        let handler = videoState.withLock { state -> (@Sendable (VideoPacket) -> Void)? in
+            if onControl { state.usingControl = true }
+            guard onControl || !state.usingControl else { return nil }
+            // Video on the independent connection can beat streamStarted.
+            let handler = state.handlers[packet.streamId]
+            if handler == nil {
+                if state.missed.count >= 32 { state.missed.removeAll() }
+                state.missed.insert(packet.streamId)
+            }
+            return handler
+        }
+        handler?(packet)
+    }
+
     /// Video for `streamId` goes to `handler`, on the reading thread.
     public func onVideo(_ streamId: UInt32, _ handler: (@Sendable (VideoPacket) -> Void)?) {
-        videoHandlers.withLock { $0[streamId] = handler }
+        let missed = videoState.withLock { state in
+            state.handlers[streamId] = handler
+            return state.missed.remove(streamId) != nil
+        }
+        if missed, handler != nil { send(.requestKeyframe(streamId: streamId)) }
     }
 
     public func close() {

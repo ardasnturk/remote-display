@@ -5,6 +5,18 @@ All notable changes to Remote Display are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-12-30
+
+### Changed
+- Video and controls use separate encrypted connections when both devices run 0.5.0. Video can continue over the original connection if the second one drops.
+- The Mac keeps the newest waiting frame and adapts bitrate, resolution and frame rate to delivery delays, encoder load and the number of open streams.
+- Pointer input no longer waits for video encoding or window thumbnails.
+
+### Fixed
+- Closing a window or losing a connection stops the associated streams and releases the display wake assertion.
+- The viewer tries to reconnect once after an unexpected disconnect with an open stream.
+- Local-only mode filters Tailscale addresses supplied as pairing hints.
+
 ## [0.4.0] — 2026-12-28
 
 ### Added

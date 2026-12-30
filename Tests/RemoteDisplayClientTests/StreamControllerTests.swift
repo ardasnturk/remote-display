@@ -74,3 +74,70 @@ import RemoteDisplayKit
         #expect(controller.streamId == nil)
     }
 }
+
+@MainActor @Suite(.serialized) struct StreamLifetimeTests {
+    @Test func lateLayoutDoesNotReopenAClosedView() async {
+        let fake = FakeConnection()
+        let model = await connectedModel(fake)
+        let controller = StreamController(target: .display(1), model: model)
+        controller.viewSizeChanged(CGSize(width: 800, height: 600), scale: 2)
+        controller.close()
+        controller.viewSizeChanged(CGSize(width: 900, height: 600), scale: 2)
+        await settle()
+        #expect(fake.openedStreams == 0)
+        controller.appear()
+        await settle()
+        #expect(fake.openedStreams == 1)
+    }
+
+    @Test func onlyOneOpenAndOneCloseEvenWhenTheViewIsDiscarded() async {
+        let fake = FakeConnection(openDelay: .milliseconds(75))
+        let model = await connectedModel(fake)
+        var controller: StreamController? = StreamController(target: .display(1), model: model)
+        controller?.viewSizeChanged(CGSize(width: 900, height: 600), scale: 2)
+        await settle(20)
+        await controller?.open()
+        await settle(100)
+        await controller?.open()
+        #expect(fake.openedStreams == 1)
+        controller = nil
+        #expect(fake.messages.filter { $0 == .closeStream(streamId: 1) }.count == 1)
+    }
+
+    @Test func lateOpenCannotCloseAStreamOnTheNextMac() async {
+        let old = FakeConnection(openDelay: .milliseconds(100))
+        let model = await connectedModel(old)
+        let controller = StreamController(target: .display(1), model: model)
+        let opening = Task { await controller.open() }
+        await settle(20)
+        let next = FakeConnection(id: "next")
+        await model.run { next }
+        await opening.value
+        #expect(old.messages.contains(.closeStream(streamId: 1)))
+        #expect(!next.messages.contains(.closeStream(streamId: 1)))
+        #expect(!controller.acceptsInput)
+    }
+}
+
+extension StreamLifetimeTests {
+    @Test func onlyVisibleStreamsResumeOnAReplacementConnection() async {
+        let old = FakeConnection()
+        let model = await connectedModel(old)
+        let visible = StreamController(target: .display(1), model: model)
+        let closed = StreamController(target: .window(2), model: model)
+        await visible.open()
+        await closed.open()
+        old.drop()
+        await settle()
+        closed.close()
+        #expect(visible.canResume)
+        #expect(!closed.canResume)
+        let next = FakeConnection()
+        await model.run { next }
+        await visible.retry()
+        await closed.retry()
+        #expect(next.openedStreams == 1)
+        #expect(visible.acceptsInput)
+        #expect(!closed.acceptsInput)
+    }
+}
